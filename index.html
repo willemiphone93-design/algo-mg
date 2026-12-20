@@ -112,6 +112,8 @@ h2{font-size:15px;color:var(--mut);margin:22px 0 6px;font-weight:700}
 .nu em{font-style:normal;color:var(--mut);font-size:14px;min-width:48px}
 .sres{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--soft);box-shadow:0 2px 12px rgba(0,0,0,.10)}
 #sres{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2}
+#sres .sres p{max-height:4.6em;overflow-y:auto}
+html{scroll-padding-bottom:220px}
 .sres .sv{font-size:28px;font-weight:700;line-height:1.1}.sres p{margin:6px 0 0}
 .sres.l0{border-left:6px solid #2b8a3e}.sres.l1{border-left:6px solid #e67700}.sres.l2{border-left:6px solid var(--al)}
 .vb{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px}
@@ -125,6 +127,18 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .tb button svg{width:24px;height:24px}
 .tb button[aria-current=page]{color:var(--pr)}
 @media(prefers-reduced-motion:no-preference){.qbox,.res{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+.dot.tri{background:#495057;border-radius:2px;transform:rotate(45deg)}
+.oblk{margin:18px 0}.oblk h4{margin:0 0 8px;font-size:15px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line,#dee2e6);border-radius:10px}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}.tbl.c3{min-width:520px}
+.tbl:not(.c3) tbody th{width:32%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line,#dee2e6)}
+.tbl thead th{background:var(--soft,#f1f3f5);font-size:12px;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0}
+.tbl tbody th{font-weight:600;min-width:110px}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.bl{margin:0;padding-left:20px;line-height:1.5}.bl li{margin:4px 0}
+.toc{margin-top:8px}
 </style>
 </head>
 <body>
@@ -139,6 +153,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 <nav class="tb" aria-label="Navigation"><div>
  <button data-v="fiches" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Fiches</button>
  <button data-v="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>Scores</button>
+ <button data-v="outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M9 3v18"/></svg>Outils</button>
 </div></nav>
 
 
@@ -294,6 +309,13 @@ const SRC = {
   doul: ["SFETD / AFSOS – Opioïdes (recherche)", G("SFETD recommandations opioïdes douleur chronique")],
   palli: ["SFAP / HAS – Soins palliatifs (recherche)", G("site:has-sante.fr soins palliatifs fin de vie médicaments")],
   certif: ["Ameli – Certificats et arrêts de travail (recherche)", G("ameli professionnels arrêt de travail certificat médical")],
+  gpr: ["Site GPR – Médicaments et insuffisance rénale", "https://sitegpr.com"],
+  crat: ["CRAT – Centre de référence sur les agents tératogènes", "https://www.lecrat.fr"],
+  ains: ["ANSM – AINS et grossesse", "https://ansm.sante.fr/actualites/anti-inflammatoires-non-steroidiens-ains-chez-les-femmes-enceintes-ameliorer-linformation-sur-les-risques-pour-un-meilleur-usage"],
+  thes: ["ANSM – Thésaurus des interactions médicamenteuses", G("ANSM thésaurus des interactions médicamenteuses")],
+  iono: ["Troubles hydroélectrolytiques : conduite à tenir (recherche)", G("hyponatrémie conduite à tenir médecin généraliste correction 10 mmol")],
+  bio: ["Repères biologiques (ESC 2021-2023 IC, MTEV 2019, HAS) – recherche", G("NT-proBNP seuil 125 ambulatoire insuffisance cardiaque ESC")],
+  ecg: ["ESC – Lecture de l'ECG et SCA (recherche)", G("ECG critères sus-décalage ST ESC 2023 syndrome coronarien aigu")],
 };
 
 const FICHES = [
@@ -1703,6 +1725,213 @@ const SVAL = {
  pa:["fr","Unité utilisée par la HAS et l'INCa (repérage BPCO, dépistage du cancer du poumon)."]
 };
 
+// ---------- Prescription et conversions ----------
+SCAT.presc = "Prescription et conversions";
+const OPI = [["Morphine orale (mg/24 h)",1],["Morphine SC (mg/24 h)",2],["Morphine IV (mg/24 h)",3],["Oxycodone orale (mg/24 h)",2],["Hydromorphone orale (mg/24 h)",7.5],["Fentanyl transdermique (µg/h)",2.4],["Tramadol oral (mg/24 h)",0.2],["Codéine orale (mg/24 h)",1/6],["Tapentadol oral (mg/24 h)",0.4]];
+const COR = [["Prednisone",5],["Prednisolone",5],["Méthylprednisolone",4],["Hydrocortisone",20],["Dexaméthasone",0.75],["Bétaméthasone",0.75]];
+SCORES.push(
+{id:"opioides", cat:"presc", t:"Équivalences d'opioïdes (rotation)", k:"morphine oxycodone fentanyl tramadol équivalence rotation conversion", src:"doul",
+ f:[{id:"de",l:"Opioïde actuel",o:OPI.map((o,i)=>[o[0],i])},{id:"dose",l:"Dose actuelle",n:1,u:"mg/24 h ou µg/h"},{id:"vers",l:"Nouvel opioïde",o:OPI.map((o,i)=>[o[0],i])}],
+ note:"Ratios usuels des tables françaises (morphine orale = référence). Variabilité individuelle importante : réduire de 25 à 50 % la dose calculée lors d'une rotation, puis titrer. Fentanyl : 25 µg/h ≈ 60 mg/24 h de morphine orale.",
+ calc:v=>{ if(v.de===undefined||v.vers===undefined||!(v.dose>0)) return null; const me=v.dose*OPI[v.de][1], eq=me/OPI[v.vers][1], u=v.vers===5?"µg/h":"mg/24 h";
+  const f=x=>x>=20?Math.round(x):Math.round(x*10)/10;
+  return {v:f(eq)+" "+u,t:`Équivalent morphine orale : ${f(me)} mg/24 h. Dose de départ conseillée après réduction de 25 à 50 % : ${f(eq*0.5)} à ${f(eq*0.75)} ${u}, avec interdoses d'opioïde à libération immédiate (1/10 à 1/6 de la dose journalière).`+(v.vers===5?" Patch : arrondir au dosage disponible (12, 25, 37,5, 50, 75, 100 µg/h) et prévoir les interdoses en morphine orale à libération immédiate.":"")+(v.vers===6&&eq>400?" Tramadol : maximum 400 mg/j.":"")+(v.vers===7&&eq>240?" Codéine : maximum habituel 240 mg/j.":""),lv:me>=120?1:0}; }},
+{id:"corticoides", cat:"presc", t:"Équivalences de corticoïdes", k:"prednisone prednisolone méthylprednisolone hydrocortisone dexaméthasone équivalence", src:null,
+ f:[{id:"de",l:"Corticoïde actuel",o:COR.map((o,i)=>[o[0],i])},{id:"dose",l:"Dose",n:1,u:"mg/j"},{id:"vers",l:"Convertir en",o:COR.map((o,i)=>[o[0],i])}],
+ note:"Équivalences d'activité anti-inflammatoire : 5 mg de prednisone = 5 mg de prednisolone = 4 mg de méthylprednisolone = 20 mg d'hydrocortisone = 0,75 mg de dexaméthasone ou de bétaméthasone. L'activité minéralocorticoïde et la durée d'action diffèrent.",
+ calc:v=>{ if(v.de===undefined||v.vers===undefined||!(v.dose>0)) return null; const eq=v.dose/COR[v.de][1]*COR[v.vers][1], p=v.dose/COR[v.de][1]*5;
+  return {v:(Math.round(eq*100)/100)+" mg/j",t:`Soit ${Math.round(p*10)/10} mg/j d'équivalent prednisone.`+(p>=7.5?" ≥ 7,5 mg/j d'équivalent prednisone : prévention de l'ostéoporose si > 3 mois, décroissance progressive à l'arrêt.":""),lv:p>=7.5?1:0}; }}
+);
+SVAL.opioides=["fr","Ratios d'équivalence des référentiels français (AFSOS, SFETD) ; réduction de dose lors de la rotation."];
+SVAL.corticoides=["ou","Équivalences pharmacologiques usuelles (activité anti-inflammatoire), reprises dans les RCP et le Vidal."];
+
+// ===== OUTILS DE RÉFÉRENCE =====
+// Bloc : {h, rows:[[col1,col2(,col3)]], cols:[...]} tableau ; {h, items:[...]} liste.
+const OUTILS = [
+{id:"rein", t:"Adaptation des doses à la fonction rénale", k:"insuffisance rénale DFG clairance posologie metformine AOD antibiotiques", src:["gpr"],
+ intro:"Valeurs indicatives d'après les RCP. Les seuils des RCP sont souvent exprimés en clairance de Cockcroft-Gault (ml/min), notamment pour les AOD. Vérifiez toujours le RCP ou le site GPR, surtout chez le sujet âgé ou fragile.",
+ blocks:[
+ {h:"Diabète", cols:["Médicament","Adaptation"], rows:[
+  ["Metformine","DFG 45-59 : max 2 g/j ; 30-44 : max 1 g/j ; entre 30 et 59, dose initiale au plus égale à la moitié de la dose maximale ; < 30 : contre-indiquée. Arrêt si déshydratation ou produit de contraste iodé (DFG < 60)."],
+  ["Gliflozines (iSGLT2)","Dapagliflozine : initiation possible si DFG ≥ 25 (IC, MRC), empagliflozine ≥ 20 ; effet hypoglycémiant réduit si DFG < 45."],
+  ["Sitagliptine","DFG 30-44 : 50 mg/j ; < 30 : 25 mg/j."],
+  ["Sulfamides (gliclazide)","Risque d'hypoglycémie ; contre-indiqués en insuffisance rénale sévère (< 30)."],
+  ["Analogues du GLP-1","Pas d'adaptation ; non recommandés en insuffisance rénale terminale."],
+  ["Insuline","Besoins diminués : réduire les doses, risque d'hypoglycémie."]]},
+ {h:"Anticoagulants", cols:["Médicament","Adaptation (clairance de Cockcroft-Gault)"], rows:[
+  ["Apixaban (FA)","2,5 mg × 2 si 2 critères parmi âge ≥ 80 ans, poids ≤ 60 kg, créatinine ≥ 133 µmol/L ; ou si ClCr 15-29 ; < 15 : contre-indiqué."],
+  ["Rivaroxaban (FA)","ClCr 15-49 : 15 mg/j ; < 15 : contre-indiqué."],
+  ["Édoxaban (FA)","ClCr 15-50 : 30 mg/j ; < 15 : contre-indiqué."],
+  ["Dabigatran","ClCr 30-50 : 110 mg × 2 à envisager ; < 30 : contre-indiqué."],
+  ["Énoxaparine","ClCr 15-30 : dose curative réduite à 100 UI/kg une fois par jour, dose préventive 2 000 UI/j ; < 15 : non recommandée. Surveiller l'activité anti-Xa."]]},
+ {h:"Cardiovasculaire", cols:["Médicament","Adaptation"], rows:[
+  ["IEC, ARA2","Pas de contre-indication liée au DFG ; débuter à faible dose ; créatinine et kaliémie à 1-2 semaines (hausse de créatinine < 30 % acceptable)."],
+  ["Spironolactone, éplérénone","Éviter si DFG < 30 ou K > 5 mmol/L."],
+  ["Thiazidiques","Peu efficaces si DFG < 30 (préférer un diurétique de l'anse)."],
+  ["Digoxine","Réduire la dose ; digoxinémie."],
+  ["Rosuvastatine","DFG 30-60 : débuter à 5 mg, 40 mg contre-indiqué ; < 30 : contre-indiquée. Atorvastatine : pas d'adaptation."]]},
+ {h:"Antalgiques, rhumatologie", cols:["Médicament","Adaptation"], rows:[
+  ["Paracétamol","ClCr < 10 : intervalle d'au moins 8 h."],
+  ["AINS","Éviter si DFG < 60 et contre-indiqués si < 30 ; jamais avec IEC/ARA2 + diurétique."],
+  ["Tramadol","ClCr < 30 : intervalle 12 h, max 200 mg/j ; < 10 : contre-indiqué."],
+  ["Morphine, codéine","DFG < 30 : éviter (métabolites actifs) ; préférer oxycodone à dose réduite ou fentanyl."],
+  ["Gabapentine","ClCr 30-49 : 300-900 mg/j ; 15-29 : 150-600 mg/j ; < 15 : 150-300 mg/j."],
+  ["Prégabaline","ClCr 30-59 : 75-300 mg/j ; 15-29 : 25-150 mg/j ; < 15 : 25-75 mg/j."],
+  ["Colchicine","DFG 30-50 : dose réduite (max 1 mg/j, prudence) ; < 30 : contre-indiquée."],
+  ["Allopurinol","Débuter à 100 mg/j (50 mg si DFG < 30), augmenter par paliers selon l'uricémie."],
+  ["Méthotrexate (faible dose)","DFG 30-59 : réduire la dose ; < 30 : contre-indiqué."],
+  ["Bisphosphonates","Alendronate : non recommandé si ClCr < 35 ; zolédronate : contre-indiqué si < 35 ; risédronate : contre-indiqué si < 30."]]},
+ {h:"Anti-infectieux", cols:["Médicament","Adaptation"], rows:[
+  ["Amoxicilline (± acide clavulanique)","ClCr 10-30 : max 500 mg × 2/j (RCP) ; < 10 : 500 mg/j."],
+  ["Nitrofurantoïne","Contre-indiquée si ClCr < 45."],
+  ["Fosfomycine-trométamol","Contre-indiquée si ClCr < 10."],
+  ["Ciprofloxacine","ClCr 30-60 : 250-500 mg/12 h ; < 30 : 250-500 mg/24 h."],
+  ["Lévofloxacine (500 mg/j)","ClCr 20-50 : 500 mg puis 250 mg/24 h ; 10-19 : 500 mg puis 125 mg/24 h."],
+  ["Cotrimoxazole","ClCr 15-30 : demi-dose ; < 15 : contre-indiqué."],
+  ["Clarithromycine","ClCr < 30 : demi-dose."],
+  ["Valaciclovir (zona, 1 g × 3)","ClCr 30-49 : 1 g × 2 ; 10-29 : 1 g/j ; < 10 : 500 mg/j."],
+  ["Oseltamivir (traitement)","ClCr 30-60 : 30 mg × 2 ; 10-30 : 30 mg/j."]]},
+ {h:"Autres", items:["Lithium : avis spécialisé, éviter en cas d'insuffisance rénale.","Baclofène : réduire fortement la dose (risque d'encéphalopathie).","Produits de contraste iodés : prévention (hydratation) si DFG < 30 ; arrêt de la metformine.","Gadolinium : éviter les produits linéaires si DFG < 30."]}]},
+
+{id:"grossesse-med", t:"Médicaments : grossesse et allaitement", k:"grossesse allaitement CRAT tératogène médicament enceinte", src:["crat","ains"],
+ intro:"Repères d'après le CRAT. Toujours vérifier sur lecrat.fr, qui est mis à jour en continu, et adapter au terme.",
+ blocks:[
+ {h:"Antalgiques et anti-inflammatoires", cols:["Médicament","Grossesse","Allaitement"], rows:[
+  ["Paracétamol","Possible à tout terme (dose minimale efficace, durée courte)","Possible"],
+  ["AINS (ibuprofène, kétoprofène…)","Éviter avant 24 SA (prescription ponctuelle seulement) ; contre-indiqués à partir du 6e mois, même en prise unique (ANSM)","Ibuprofène possible en cure courte"],
+  ["Aspirine ≤ 100 mg/j","Possible si indication (prévention de la prééclampsie)","Possible"],
+  ["Codéine, tramadol","Prise ponctuelle possible ; usage prolongé en fin de grossesse : syndrome de sevrage néonatal","Codéine contre-indiquée ; tramadol en prise ponctuelle"],
+  ["Morphine","Possible si nécessaire (surveillance du nouveau-né)","Possible en usage court"],
+  ["Triptans (sumatriptan)","Possible","Possible"]]},
+ {h:"Anti-infectieux", cols:["Médicament","Grossesse","Allaitement"], rows:[
+  ["Amoxicilline (± clavulanate), céphalosporines","Possible","Possible"],
+  ["Azithromycine, pristinamycine","Possible","Possible"],
+  ["Nitrofurantoïne, fosfomycine, pivmécillinam","Possible (cures courtes)","Possible (nitrofurantoïne : éviter si nouveau-né < 1 mois ou déficit en G6PD)"],
+  ["Métronidazole","Possible","Possible"],
+  ["Fluoroquinolones","À éviter ; possible si pas d'alternative","Possible si nécessaire"],
+  ["Cotrimoxazole","À éviter au 1er trimestre (antifolate) et en fin de grossesse ; possible si indispensable","Éviter si prématuré, ictère ou déficit en G6PD"],
+  ["Doxycycline","Possible en cure courte si indication (HAS 2025, Lyme)","Possible en cure courte"],
+  ["Azolés","Préférer un traitement local ; éviter le fluconazole oral","Possible"],
+  ["Valaciclovir, aciclovir","Possible","Possible"]]},
+ {h:"Cardiovasculaire, thrombose", cols:["Médicament","Grossesse","Allaitement"], rows:[
+  ["IEC, ARA2","Contre-indiqués aux 2e et 3e trimestres ; arrêter dès la grossesse connue","Énalapril, captopril possibles"],
+  ["Labétalol, nifédipine, alpha-méthyldopa","Antihypertenseurs de référence","Possible"],
+  ["Statines","Arrêter","Éviter"],
+  ["AVK","Contre-indiqués (embryopathie entre 6 et 12 SA) : relais par HBPM","Warfarine possible"],
+  ["AOD","Contre-indiqués","Contre-indiqués"],
+  ["HBPM","Possible","Possible"]]},
+ {h:"Psychotropes et neurologie", cols:["Médicament","Grossesse","Allaitement"], rows:[
+  ["Sertraline, (es)citalopram","Possibles ; sertraline en 1re intention","Sertraline préférée"],
+  ["Paroxétine","Éviter au 1er trimestre","Possible"],
+  ["Benzodiazépines","Prise ponctuelle ; éviter l'usage prolongé en fin de grossesse","Prise ponctuelle (oxazépam)"],
+  ["Valproate","Contre-indiqué (sauf exception encadrée)","Avis spécialisé"],
+  ["Lamotrigine, lévétiracétam","Possibles, suivi spécialisé","Possibles"],
+  ["Lithium","Avis spécialisé","Déconseillé"]]},
+ {h:"Autres", cols:["Médicament","Grossesse","Allaitement"], rows:[
+  ["Isotrétinoïne, méthotrexate, mycophénolate","Contre-indiqués (tératogènes)","Contre-indiqués"],
+  ["Lévothyroxine","Possible : augmenter la dose de 20 à 30 % dès le début","Possible"],
+  ["Insuline ; metformine","Insuline de référence ; metformine possible","Possible"],
+  ["Cétirizine, loratadine, desloratadine","Possible","Possible"],
+  ["Corticoïdes (prednisone, prednisolone), corticoïdes inhalés, salbutamol","Possible","Possible"],
+  ["Oméprazole, antiacides","Possible","Possible"],
+  ["Doxylamine-pyridoxine, métoclopramide","Possible","Métoclopramide en cure courte"],
+  ["Substituts nicotiniques","Possible (préférables au tabac)","Possible"],
+  ["Vaccins vivants (ROR, varicelle)","Contre-indiqués","ROR possible"]]}]},
+
+{id:"interactions", t:"Interactions médicamenteuses majeures", k:"interactions contre-indication association déconseillée thésaurus ANSM", src:["thes"],
+ intro:"Sélection des interactions les plus fréquentes en médecine générale (CI : contre-indication ; AD : association déconseillée ; PE : précaution d'emploi), d'après le Thésaurus de l'ANSM. Pour toute association, vérifiez le thésaurus ou une base de données (Thériaque, Vidal).",
+ blocks:[
+ {h:"Risque hémorragique", cols:["Association","Risque et conduite"], rows:[
+  ["AVK + miconazole (même en gel buccal)","CI : hémorragies graves"],
+  ["AVK + aspirine à dose antalgique ou anti-inflammatoire ; AVK + AINS","Aspirine : CI ou AD selon la dose et les antécédents d'ulcère ; AINS : AD. Risque hémorragique"],
+  ["AOD + AINS ou antiagrégant","AD ou PE : hémorragie (sauf indication cardiologique)"],
+  ["AOD + inhibiteurs ou inducteurs puissants (kétoconazole, itraconazole, rifampicine, carbamazépine, millepertuis)","AD ou CI selon l'AOD"],
+  ["Clopidogrel + oméprazole ou ésoméprazole","AD : baisse d'efficacité du clopidogrel (préférer pantoprazole)"]]},
+ {h:"Rein et potassium", cols:["Association","Risque et conduite"], rows:[
+  ["IEC ou ARA2 + spironolactone, éplérénone, amiloride ou potassium","Hyperkaliémie : kaliémie, éviter si DFG < 30"],
+  ["IEC + ARA2 (double blocage)","AD : hyperkaliémie, insuffisance rénale"],
+  ["AINS + IEC/ARA2 + diurétique","Insuffisance rénale aiguë (« triple whammy ») : éviter"],
+  ["Lithium + diurétiques, IEC/ARA2, AINS","AD : surdosage en lithium (lithémie)"],
+  ["Méthotrexate + cotrimoxazole ; méthotrexate + AINS","CI ou AD : toxicité hématologique"]]},
+ {h:"Cœur et QT", cols:["Association","Risque et conduite"], rows:[
+  ["Deux médicaments torsadogènes (citalopram, escitalopram, hydroxyzine, dompéridone, méthadone, antipsychotiques, macrolides IV, antiarythmiques…)","CI ou AD : torsades de pointes ; ECG, kaliémie"],
+  ["IPDE5 (sildénafil, tadalafil) + dérivés nitrés","CI : hypotension sévère"],
+  ["Bêtabloquant + vérapamil ou diltiazem","AD ou PE : bradycardie, BAV"],
+  ["Simvastatine + clarithromycine, itraconazole ; simvastatine + amiodarone (> 20 mg)","CI ou PE : rhabdomyolyse"],
+  ["Colchicine + macrolides (sauf spiramycine), pristinamycine","CI : toxicité de la colchicine"]]},
+ {h:"Système nerveux", cols:["Association","Risque et conduite"], rows:[
+  ["Opioïdes + benzodiazépines, gabapentinoïdes, alcool","Dépression respiratoire : éviter ou réduire les doses"],
+  ["ISRS + IMAO, linézolide ; ISRS + tramadol, triptans","CI (IMAO) / PE : syndrome sérotoninergique"],
+  ["Tamoxifène + fluoxétine, paroxétine","AD : baisse d'efficacité du tamoxifène"],
+  ["Fluoroquinolones + corticoïdes","PE : tendinopathies (surtout sujet âgé)"]]},
+ {h:"Contraception et inducteurs", cols:["Association","Risque et conduite"], rows:[
+  ["Contraception hormonale + inducteurs (carbamazépine, phénytoïne, topiramate ≥ 200 mg, rifampicine, millepertuis, éfavirenz)","AD : échec de contraception ; préférer un DIU"],
+  ["Millepertuis + AVK, AOD, ciclosporine, antirétroviraux","CI : baisse d'efficacité"]]},
+ {h:"Absorption (espacer les prises)", items:["Lévothyroxine : à distance du fer, du calcium, des IPP et des chélateurs (≥ 2 à 4 h).","Cyclines et fluoroquinolones : à distance du fer, du calcium, du magnésium, de l'aluminium (≥ 2 h).","Bisphosphonates oraux : à jeun, 30 min avant toute autre prise."]},
+ {h:"Uricémie et immunosuppresseurs", items:["Allopurinol ou fébuxostat + azathioprine ou mercaptopurine : AD (allopurinol, adaptation spécialisée) ou CI (fébuxostat) : toxicité médullaire."]}]},
+
+{id:"bilan-hep-interp", t:"Interpréter un bilan hépatique", k:"transaminases ASAT ALAT GGT PAL bilirubine cytolyse cholestase", src:["transa"],
+ blocks:[
+ {h:"Profils", cols:["Profil","Orientation"], rows:[
+  ["Cytolyse ALAT > ASAT, < 5 N","MASLD, médicaments, hépatites B ou C chroniques, hémochromatose, auto-immunité, maladie cœliaque"],
+  ["ASAT > ALAT (rapport > 2) + GGT élevées","Alcool ; aussi cirrhose, origine musculaire (CPK)"],
+  ["Cytolyse > 10-20 N","Hépatite aiguë virale (A, B, E), médicamenteuse (paracétamol), ischémique : avis rapide, TP"],
+  ["PAL + GGT élevées (cholestase)","Échographie : voies biliaires dilatées (obstacle : lithiase, tumeur) ou non (médicaments, CBP : anti-mitochondries, CSP)"],
+  ["GGT isolées","Alcool, médicaments inducteurs, MASLD, surpoids : souvent sans gravité"],
+  ["PAL isolées (GGT normales)","Origine osseuse (Paget, métastases, croissance), grossesse"],
+  ["Bilirubine libre isolée","Maladie de Gilbert (fréquente, bénigne), hémolyse (haptoglobine, LDH, réticulocytes)"]]},
+ {h:"Signes de gravité", items:["TP < 50 % (insuffisance hépatocellulaire), encéphalopathie : urgence.","Ictère avec fièvre et douleur : angiocholite (urgence)."]}]},
+
+{id:"iono-interp", t:"Interpréter un ionogramme", k:"natrémie kaliémie potassium sodium calcium hyperkaliémie hyponatrémie hypokaliémie hypercalcémie bicarbonates", src:["iono"],
+ blocks:[
+ {h:"Sodium", cols:["Anomalie","Conduite"], rows:[
+  ["Hyponatrémie < 135 mmol/L","Évaluer la volémie et l'osmolalité ; causes fréquentes : thiazidiques, ISRS, potomanie, SIADH, insuffisance cardiaque, cirrhose, hypothyroïdie, insuffisance surrénale."],
+  ["Hyponatrémie < 125 ou symptomatique (confusion, chutes, convulsions)","Urgence. Correction lente : ≤ 8 à 10 mmol/L par 24 h (risque de démyélinisation osmotique)."],
+  ["Hypernatrémie > 145 mmol/L","Déshydratation intracellulaire (sujet âgé) : réhydratation progressive ; > 160 : hospitalisation."]]},
+ {h:"Potassium", cols:["Anomalie","Conduite"], rows:[
+  ["Hypokaliémie < 3,5 mmol/L","Diurétiques, vomissements, diarrhée, laxatifs ; ECG ; supplémentation orale ; vérifier la magnésémie."],
+  ["Hypokaliémie < 2,5 ou signes ECG","Urgence (troubles du rythme)."],
+  ["Hyperkaliémie","Voir la fiche Hyperkaliémie (vérifier l'absence d'hémolyse)."]]},
+ {h:"Calcium et autres", cols:["Anomalie","Conduite"], rows:[
+  ["Hypercalcémie > 2,60 mmol/L (calcémie corrigée)","Doser la PTH : élevée ou normale = hyperparathyroïdie primaire ; basse = cancer, myélome, vitamine D, granulomatose. > 3,5 mmol/L ou signes cliniques : urgence."],
+  ["Hypocalcémie < 2,20 mmol/L","Carence en vitamine D, hypoparathyroïdie (post-thyroïdectomie), hypomagnésémie, insuffisance rénale."],
+  ["Bicarbonates bas (< 22)","Acidose métabolique : diarrhée, insuffisance rénale, acidocétose, metformine (lactates)."],
+  ["Bicarbonates élevés (> 30)","Alcalose métabolique : vomissements, diurétiques ; ou compensation d'une hypercapnie (BPCO)."]]}]},
+
+{id:"bio-reperes", t:"Repères biologiques courants", k:"CRP VS D-dimères BNP NT-proBNP TSH ferritine HbA1c lipase CPK RAC protéinurie seuils", src:["bio"],
+ blocks:[
+ {h:"Marqueurs", cols:["Examen","Repères"], rows:[
+  ["CRP","< 5 mg/L normale ; > 100 : infection bactérienne probable (non spécifique). VS : moins utile, augmente avec l'âge."],
+  ["D-dimères","Négatifs < 500 µg/L, ou < âge × 10 après 50 ans : excluent une MTEV si probabilité faible ou intermédiaire."],
+  ["NT-proBNP / BNP (ambulatoire, symptômes chroniques)","NT-proBNP < 125 pg/mL ou BNP < 35 pg/mL : IC peu probable. En situation aiguë : NT-proBNP < 300, BNP < 100."],
+  ["Troponine","Pas de dosage en ville devant une douleur thoracique aiguë : orientation directe (15)."],
+  ["TSH","Normale 0,4-4 mUI/L environ ; grossesse : cibles par trimestre (< 2,5 au 1er trimestre selon les sociétés)."],
+  ["Ferritine","< 30 µg/L : carence martiale ; hyperferritinémie (> 200 F, > 300 H) : coefficient de saturation de la transferrine (> 45 % : hémochromatose ; normal : syndrome métabolique, alcool, inflammation)."],
+  ["HbA1c","≥ 6,5 % à deux reprises : diabète. Peu fiable si anémie, hémoglobinopathie, insuffisance rénale sévère."],
+  ["Glycémie à jeun","≥ 1,26 g/L à deux reprises : diabète ; 1,10-1,25 : hyperglycémie modérée."],
+  ["Lipase","> 3 N + douleur typique : pancréatite aiguë."],
+  ["CPK","Élevées : effort, chute, statine, hypothyroïdie ; > 5 N avec myalgies sous statine : arrêter."]]},
+ {h:"Urines", cols:["Examen","Repères"], rows:[
+  ["Bandelette urinaire","Leucocytes et nitrites négatifs : forte valeur prédictive négative d'infection (femme, cystite)."],
+  ["Rapport albuminurie/créatininurie (RAC)","A1 < 3 mg/mmol ; A2 3-30 ; A3 > 30."],
+  ["Rapport protéinurie/créatininurie (RPC)","Normal < 15 mg/mmol ; > 300 mg/mmol (≈ 3 g/24 h) : protéinurie néphrotique. Grossesse : ≥ 30 mg/mmol."],
+  ["ECBU","Leucocyturie ≥ 10⁴/ml. Bactériurie significative (SPILF) : ≥ 10³ UFC/ml pour E. coli et S. saprophyticus, et pour tout germe chez l'homme ; ≥ 10⁴ UFC/ml pour les autres germes chez la femme."]]}]},
+
+{id:"ecg", t:"Lecture de l'ECG", k:"ECG électrocardiogramme lecture ST BAV QT fibrillation", src:["ecg"],
+ blocks:[
+ {h:"Lecture systématique", items:["Rythme : sinusal (P avant chaque QRS, positive en D2) ?","Fréquence : 300 / nombre de grands carreaux entre deux R (normal 60-100/min).","Axe : QRS positif en D1 et aVF = normal (−30° à +90°).","PR 120-200 ms ; QRS < 120 ms ; QTc < 450 ms (H), < 460 ms (F).","ST : sus- ou sous-décalage ; ondes T (inversion, amplitude) ; ondes Q pathologiques.","Hypertrophie ventriculaire gauche : indice de Sokolow (SV1 + RV5 ou V6) > 35 mm."]},
+ {h:"Anomalies qui imposent une prise en charge urgente", cols:["Anomalie","Conduite"], rows:[
+  ["Sus-décalage du ST ≥ 1 mm dans 2 dérivations contiguës (en V2-V3 : ≥ 2,5 mm chez l'homme < 40 ans, ≥ 2 mm ≥ 40 ans, ≥ 1,5 mm chez la femme), ou bloc de branche gauche avec douleur évocatrice (ESC 2023)","SCA avec sus-décalage : appeler le 15 ; aspirine 150 à 300 mg per os en l'absence de contre-indication, en accord avec le régulateur"],
+  ["Sous-décalage du ST ou T négatives avec douleur","SCA sans sus-décalage : 15"],
+  ["BAV du 2e degré Mobitz II ou BAV complet","Urgence (risque d'asystolie)"],
+  ["Tachycardie à QRS larges","Tachycardie ventriculaire jusqu'à preuve du contraire : 15"],
+  ["FA ou flutter rapide mal toléré","Urgence"],
+  ["QTc > 500 ms","Arrêter les médicaments allongeant le QT, corriger K et Mg, avis cardiologique"],
+  ["Ondes T pointues, QRS larges","Hyperkaliémie : kaliémie en urgence"],
+  ["Aspect de Brugada, pré-excitation (WPW) avec syncope ou palpitations","Avis cardiologique rapide"]]},
+ {h:"Variantes souvent bénignes", items:["Bradycardie sinusale du sportif, BAV 1, bloc de branche droit incomplet, repolarisation précoce du sujet jeune : à interpréter selon le contexte."]}]},
+];
+
 </script>
 <script>
 {
@@ -1712,7 +1941,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=store.get("algo-favs",[]), filt=store.get("algo-filt","all"), weight=store.get("algo-poids",""), scat=store.get("algo-scat","all");
-const byId=Object.fromEntries(FICHES.map(f=>[f.id,f])), scById=Object.fromEntries(SCORES.map(s=>[s.id,s]));
+const byId=Object.fromEntries(FICHES.map(f=>[f.id,f])), scById=Object.fromEntries(SCORES.map(s=>[s.id,s])), otById=Object.fromEntries(OUTILS.map(o=>[o.id,o]));
+const otTxt=o=>o.t+" "+o.k+" "+o.blocks.map(b=>(b.h||"")+" "+(b.rows||[]).flat().join(" ")+" "+(b.items||[]).join(" ")).join(" ");
 const words=s=>norm(s).split(/\s+/).filter(Boolean);
 const match=(txt,ws)=>{const t=norm(txt);return ws.every(w=>t.includes(w));};
 const linkSrc=k=>SRC[k]?`<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])} ↗</a>`:"";
@@ -1732,19 +1962,22 @@ function list(){
     .map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${esc(l)}</button>`).join("");
   let body="";
   const scs=ws.length?SCORES.filter(s=>match(s.t+" "+s.k,ws)):[];
-  if(!fs.length&&!scs.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
+  const ots=ws.length?OUTILS.filter(o=>match(otTxt(o),ws)):[];
+  if(!fs.length&&!scs.length&&!ots.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
   if(ws.length&&fs.length){ body+=`<h2>Fiches · ${fs.length}</h2><ul class="list">${fs.map(row).join("")}</ul>`; }
   else for(const [k,v] of Object.entries(SP)){
     const g=fs.filter(f=>f.sp===k); if(!g.length) continue;
     body+=`<h2>${esc(v[0])} · ${g.length}</h2><ul class="list">${g.map(row).join("")}</ul>`;
   }
   if(scs.length) body+=`<h2>Scores · ${scs.length}</h2><ul class="list">${scs.map(srow).join("")}</ul>`;
+  if(ots.length) body+=`<h2>Outils · ${ots.length}</h2><ul class="list">${ots.map(orow).join("")}</ul>`;
   app.innerHTML=`<div class="chips" role="toolbar" aria-label="Spécialités">${chips}</div>${body}
   <p class="warnbox">${FICHES.length} fiches et ${SCORES.length} scores. Aide à la décision destinée aux professionnels de santé : elle ne remplace pas le jugement clinique. Vérifiez la source, les contre-indications, les interactions et l'adaptation à la fonction rénale. Contenu vérifié le 20 décembre 2026 ; chaque fiche indique son niveau de relecture.</p>`;
 }
 const row=f=>{const v=SP[f.sp];return `<li><div class="rw"><button class="item" data-id="${f.id}"><span class="dot" style="background:${v[1]}"></span><span class="tt">${esc(f.t)}${filt==="all"||filt==="fav"?`<span class="sp">${esc(v[0])}</span>`:""}</span></button><button class="star" data-star="${f.id}" aria-pressed="${favs.includes(f.id)}" aria-label="Favori : ${esc(f.t)}">★</button></div></li>`;};
 const VL={fr:["Recommandé en France","HAS ou société savante française"],eu:["Reco. européenne","Recommandation européenne ou internationale"],ou:["Outil validé","Validé dans la littérature, sans recommandation française qui le cite"]};
 const badge=s=>SVAL[s.id]?`<span class="vb ${SVAL[s.id][0]}">${VL[SVAL[s.id][0]][0]}</span>`:"";
+const orow=o=>`<li><div class="rw"><button class="item" data-ot="${o.id}"><span class="dot tri"></span><span class="tt">${esc(o.t)}<span class="sp">Outil de référence</span></span></button><button class="star" data-star="${"o:"+o.id}" aria-pressed="${favs.includes("o:"+o.id)}" aria-label="Favori : ${esc(o.t)}">★</button></div></li>`;
 const srow=s=>`<li><div class="rw"><button class="item" data-sc="${s.id}"><span class="dot sq"></span><span class="tt">${esc(s.t)}<span class="sp">${badge(s)} ${esc(SCAT[s.cat])}</span></span></button><button class="star" data-star="${"s:"+s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori : ${esc(s.t)}">★</button></div></li>`;
 
 /* ---------- Fiche ---------- */
@@ -1810,11 +2043,11 @@ function fieldHtml(s,fd){
 }
 function scoreRes(s){
   let r=null; try{ r=s.calc(Object.fromEntries(Object.entries(sv[s.id]||{}).filter(([k])=>k[0]!=="_"))); }catch(e){ r=null; }
-  return r?`<div class="sres l${r.lv}" aria-live="polite"><div class="sv">${esc(String(r.v).replace(/(\d)\.(\d)/g,"$1,$2"))}</div><p>${esc(r.t)}</p></div>`:`<div class="sres" aria-live="polite"><p class="mut">Complétez les champs pour obtenir le résultat.</p></div>`;
+  return r?`<div class="sres l${r.lv}" aria-live="polite"><div class="sv">${esc(String(r.v).replace(/(\d)\.(\d)/g,"$1,$2"))}</div><p>${esc(String(r.t).replace(/(\d)\.(\d)/g,"$1,$2"))}</p></div>`:`<div class="sres" aria-live="polite"><p class="mut">Complétez les champs pour obtenir le résultat.</p></div>`;
 }
 function score(id){
   const s=scById[id]; if(!s) return scores();
-  view="score"; setTabs("scores"); chrome(true);
+  view="score"; setTabs(s.cat==="presc"?"outils":"scores"); chrome(true);
   let h=`<div class="fh"><div style="flex:1"><span class="tag"><span class="dot sq"></span>${esc(SCAT[s.cat])}</span><h3>${esc(s.t)}</h3></div><button class="star" data-star="s:${s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori">★</button></div>`;
   if(SVAL[s.id]) h+=`<p class="val ${SVAL[s.id][0]}"><b>${VL[SVAL[s.id][0]][1]}</b> · ${esc(SVAL[s.id][1])}</p>`;
   if(s.note) h+=`<p class="snote">${esc(s.note)}</p>`;
@@ -1827,12 +2060,42 @@ function score(id){
 }
 const setV=(s,k,val,raw)=>{ sv[s.id]=sv[s.id]||{}; if(val===undefined) delete sv[s.id][k]; else sv[s.id][k]=val; if(raw!==undefined) sv[s.id]["_"+k]=raw; $("#sres").innerHTML=scoreRes(s); };
 
+/* ---------- Outils ---------- */
+function outils(){
+  view="outils"; setTabs("outils"); chrome(false,"Rechercher : metformine, AINS, potassium, QT…");
+  const ws=words(q.value.trim());
+  const os=OUTILS.filter(o=>!ws.length||match(otTxt(o),ws));
+  const pres=SCORES.filter(s=>s.cat==="presc");
+  let body=os.length?`<h2>Outils de référence · ${os.length}</h2><ul class="list">${os.map(orow).join("")}</ul>`:`<p class="empty">Aucun outil ne correspond.</p>`;
+  if(!ws.length&&pres.length) body+=`<h2>Calculateurs de prescription · ${pres.length}</h2><ul class="list">${pres.map(srow).join("")}</ul>`;
+  app.innerHTML=body+`<p class="warnbox">Tableaux de repères issus des RCP, du CRAT, du thésaurus ANSM et des référentiels cités. Ils ne sont pas exhaustifs : vérifiez la source pour chaque prescription.</p>`;
+}
+function cell(c){ return esc(c).replace(/\n/g,"<br>"); }
+function outil(id){
+  const o=otById[id]; if(!o) return outils();
+  view="outil"; setTabs("outils"); chrome(true);
+  let h=`<div class="fh"><div style="flex:1"><span class="tag"><span class="dot tri"></span>Outil de référence</span><h3>${esc(o.t)}</h3></div><button class="star" data-star="o:${o.id}" aria-pressed="${favs.includes("o:"+o.id)}" aria-label="Favori">★</button></div>`;
+  if(o.intro) h+=`<p class="snote">${esc(o.intro)}</p>`;
+  if(o.blocks.length>2) h+=`<div class="chips toc">${o.blocks.map((b,i)=>`<button class="chip" data-jump="ob${i}">${esc(b.h)}</button>`).join("")}</div>`;
+  o.blocks.forEach((b,i)=>{
+    h+=`<section class="oblk" id="ob${i}"><h4>${esc(b.h)}</h4>`;
+    if(b.rows) h+=`<div class="tw"><table class="tbl${(b.cols||[]).length>2?" c3":""}"><thead><tr>${(b.cols||[]).map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${cell(c)}</td>`:`<th scope="row">${cell(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if(b.items) h+=`<ul class="bl">${b.items.map(x=>`<li>${cell(x)}</li>`).join("")}</ul>`;
+    h+=`</section>`;
+  });
+  if(o.src&&o.src.length) h+=`<div class="src"><h4>Sources</h4>${o.src.map(linkSrc).join("")}</div>`;
+  h+=`<p class="ver">Repères vérifiés le 20 décembre 2026 sur les sources citées. Non exhaustif : confirmez dans le RCP ou la source avant de prescrire.</p>`;
+  app.innerHTML=h;
+}
+
 /* ---------- Routage ---------- */
 const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
 addEventListener("resize",hh);
 function route(){ hh();
   const hsh=decodeURIComponent(location.hash.slice(1));
   if(hsh==="scores"){ cur=null; scores(); }
+  else if(hsh==="outils"){ cur=null; outils(); }
+  else if(hsh.startsWith("outil-")&&otById[hsh.slice(6)]){ cur=null; outil(hsh.slice(6)); }
   else if(hsh.startsWith("score-")&&scById[hsh.slice(6)]){ cur=null; score(hsh.slice(6)); }
   else if(byId[hsh]){ if(cur!==hsh){cur=hsh;path=[];tab="cat";} fiche(hsh); }
   else { cur=null; list(); }
@@ -1846,6 +2109,8 @@ app.addEventListener("click",e=>{
   if(t.dataset.scat){ scat=t.dataset.scat; store.set("algo-scat",scat); scores(); return; }
   if(t.dataset.id){ go(t.dataset.id); return; }
   if(t.dataset.sc){ go("score-"+t.dataset.sc); return; }
+  if(t.dataset.ot){ go("outil-"+t.dataset.ot); return; }
+  if(t.dataset.jump){ const el=document.getElementById(t.dataset.jump); if(el) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-8,behavior:"smooth"}); return; }
   if(t.dataset.tab){ tab=t.dataset.tab; fiche(cur); return; }
   if(t.dataset.opt){ path.push(+t.dataset.opt); fiche(cur); return; }
   if(t.dataset.step){ path=path.slice(0,+t.dataset.step); fiche(cur); return; }
@@ -1862,8 +2127,8 @@ app.addEventListener("input",e=>{ const el=e.target;
   if(el.id==="poids"){ weight=el.value; store.set("algo-poids",weight); const pos=el.selectionStart; fiche(cur); const p=$("#poids"); p.focus(); try{p.setSelectionRange(pos,pos)}catch(_){} return; }
   if(el.dataset.k&&el.inputMode==="decimal"){ const s=scById[location.hash.slice(7)]; const n=parseFloat(el.value.replace(",",".")); setV(s,el.dataset.k,isFinite(n)?n:undefined,el.value); }
 });
-q.addEventListener("input",()=>view==="scores"?scores():list());
-$("#back").addEventListener("click",()=>go(view==="score"?"scores":""));
+q.addEventListener("input",()=>view==="scores"?scores():view==="outils"?outils():list());
+$("#back").addEventListener("click",()=>{ if(view==="score"){ const s=scById[location.hash.slice(7)]; go(s&&s.cat==="presc"?"outils":"scores"); } else go(view==="outil"?"outils":""); });
 $("#home").addEventListener("click",()=>{ q.value=""; go(""); });
 document.querySelectorAll(".tb button").forEach(b=>b.addEventListener("click",()=>{ q.value=""; go(b.dataset.v==="fiches"?"":b.dataset.v); }));
 addEventListener("hashchange",route);
