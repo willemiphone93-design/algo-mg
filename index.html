@@ -139,6 +139,23 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
 .bl{margin:0;padding-left:20px;line-height:1.5}.bl li{margin:4px 0}
 .toc{margin-top:8px}
+
+.dot.circ{background:#0b7285;border-radius:50%}
+.selbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;min-height:40px}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--pr);font-weight:600}
+.addl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.addl .chip{height:auto;min-height:40px;padding:8px 14px;white-space:normal;text-align:left}
+.rlist{list-style:none;padding:0;margin:8px 0}
+.rc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.rh{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.rh b{font-size:16px}
+.ub{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff4e6;color:#a34700}.ub.u2{background:var(--albg);color:var(--al)}
+.rm{margin:6px 0 0;font-size:14px;color:var(--mut)}.rn{margin:6px 0 8px;font-size:14px}
+.dt{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px;background:var(--card)}
+.dt summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.dt[open]{padding-bottom:10px}
+.item.st{cursor:default}.pill.sm{flex:none;align-self:center;margin-right:8px}
+.warnbox.al{border-color:var(--al);background:var(--albg)}
 </style>
 </head>
 <body>
@@ -154,6 +171,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
  <button data-v="fiches" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Fiches</button>
  <button data-v="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>Scores</button>
  <button data-v="outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M9 3v18"/></svg>Outils</button>
+ <button data-v="semio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>Sémio</button>
 </div></nav>
 
 
@@ -1932,6 +1950,400 @@ const OUTILS = [
  {h:"Variantes souvent bénignes", items:["Bradycardie sinusale du sportif, BAV 1, bloc de branche droit incomplet, repolarisation précoce du sujet jeune : à interpréter selon le contexte."]}]},
 ];
 
+// ===== SÉMIOLOGIE =====
+// SIGNES : {id, sys, t, d (définition, comment le caractériser), c (causes principales), a (signes d'alarme)}
+// SYND : {id, t, s:{signe:poids 1-3}, f (fiche liée), u (0 ville, 1 avis rapide, 2 urgence), n (examen clé)}
+const SSYS={gen:"Signes généraux",cv:"Cœur et vaisseaux",resp:"Respiratoire",dig:"Digestif",uro:"Urologie, néphrologie",neuro:"Neurologie",loco:"Appareil locomoteur",peau:"Peau et muqueuses",orl:"ORL et ophtalmologie",psy:"Psychiatrie",gyn:"Gynécologie, obstétrique",endo:"Endocrinologie, métabolisme",ped:"Nourrisson et enfant"};
+const SIGNES=[
+// --- Généraux
+{id:"fievre",sys:"gen",t:"Fièvre",d:"Température centrale ≥ 38 °C au repos. Préciser la durée (aiguë, prolongée > 3 semaines), la courbe, les frissons, le terrain (âge, immunodépression, voyage).",c:["Infections virales et bactériennes","Maladies inflammatoires (Horton, PPR, lupus)","Cancers et hémopathies","Thrombose veineuse, médicaments"],a:"Purpura, troubles de conscience, hypotension, polypnée, nourrisson < 3 mois, neutropénie, retour de zone d'endémie palustre."},
+{id:"frissons",sys:"gen",t:"Frissons",d:"Sensation de froid avec tremblements incontrôlables, souvent lors de la montée thermique. Évoquent une bactériémie.",c:["Pyélonéphrite, angiocholite, pneumonie","Paludisme","Bactériémie sur cathéter ou endocardite"],a:"Frissons + hypotension ou marbrures : sepsis."},
+{id:"amaig",sys:"gen",t:"Amaigrissement",d:"Perte de poids involontaire ≥ 5 % en 1 mois ou ≥ 10 % en 6 mois. Préciser l'appétit conservé ou non.",c:["Cancers","Dépression, troubles cognitifs","Hyperthyroïdie, diabète déséquilibré (appétit conservé)","Infections chroniques (tuberculose, VIH)","Maladies digestives (malabsorption, MICI)"],a:"Amaigrissement + adénopathies, sueurs nocturnes ou signes digestifs : bilan rapide."},
+{id:"asthenie",sys:"gen",t:"Asthénie",d:"Fatigue persistante non améliorée par le repos. Distinguer asthénie physique (matinale ou vespérale), psychique et sexuelle.",c:["Dépression, troubles anxieux, troubles du sommeil","Anémie, hypothyroïdie, diabète","Infections (post-virale, mononucléose)","Cancers, insuffisance cardiaque ou rénale","Médicaments"],a:"Asthénie + amaigrissement, fièvre ou sueurs nocturnes."},
+{id:"sueurs",sys:"gen",t:"Sueurs nocturnes",d:"Sueurs abondantes nocturnes obligeant à changer de linge.",c:["Lymphome, tuberculose","Infections chroniques, endocardite","Ménopause, hyperthyroïdie","Médicaments (antidépresseurs), hypoglycémies nocturnes"],a:"Avec amaigrissement et fièvre : symptômes B (lymphome)."},
+{id:"anorexie",sys:"gen",t:"Perte d'appétit",d:"Diminution des apports alimentaires. Chez la personne âgée, rechercher une dénutrition.",c:["Infections, cancers","Dépression, troubles cognitifs","Médicaments, troubles bucco-dentaires","Insuffisance d'organe"],a:"Associée à un amaigrissement rapide ou une dysphagie."},
+{id:"adeno",sys:"gen",t:"Adénopathie",d:"Ganglion > 1 cm (> 0,5 cm en épitrochléen, > 2 cm en inguinal). Préciser le siège, la taille, la consistance, la sensibilité, la mobilité, le caractère localisé ou généralisé.",c:["Infections locales (angine, plaie)","Mononucléose, toxoplasmose, VIH","Lymphome, leucémie","Métastase d'un cancer (sus-claviculaire)","Sarcoïdose, lupus"],a:"Sus-claviculaire, dure, fixée, > 2 cm, évolution > 4-6 semaines, signes généraux."},
+{id:"paleur",sys:"gen",t:"Pâleur",d:"Décoloration cutanée et muqueuse (conjonctives, paumes). Évoque une anémie.",c:["Anémie (carence martiale, saignement, hémolyse)","Malaise vagal, choc","Hypothyroïdie"],a:"Pâleur + dyspnée, tachycardie, malaise : anémie mal tolérée ; méléna."},
+{id:"oedeme",sys:"gen",t:"Œdèmes des membres inférieurs",d:"Gonflement prenant le godet. Préciser bilatéral ou unilatéral, mou ou dur, horaire (vespéral).",c:["Insuffisance cardiaque","Syndrome néphrotique, insuffisance rénale","Cirrhose, dénutrition","Insuffisance veineuse","Médicaments (inhibiteurs calciques, AINS, corticoïdes)"],a:"Unilatéral douloureux : thrombose veineuse ; œdème + dyspnée."},
+{id:"deshyd",sys:"gen",t:"Déshydratation",d:"Pli cutané, sécheresse des muqueuses, soif, hypotension orthostatique, oligurie, perte de poids aiguë.",c:["Diarrhée, vomissements","Fièvre, canicule, apports insuffisants (personne âgée)","Diabète déséquilibré, diurétiques"],a:"Perte de poids > 10 % (enfant), troubles de conscience, collapsus."},
+{id:"polyuro",sys:"gen",t:"Polyurie et polydipsie",d:"Diurèse > 3 L/24 h avec soif intense.",c:["Diabète sucré (déséquilibré ou inaugural)","Hypercalcémie","Diabète insipide, potomanie","Lithium"],a:"Avec amaigrissement, vomissements, douleur abdominale : acidocétose."},
+{id:"chute",sys:"gen",t:"Chutes répétées",d:"Chute = se retrouver involontairement au sol. Répétées : ≥ 2 en 12 mois.",c:["Troubles de la marche et de l'équilibre","Hypotension orthostatique, médicaments (psychotropes, antihypertenseurs)","Troubles cognitifs, Parkinson","Troubles visuels, sarcopénie"],a:"Station au sol prolongée, fracture, chute avec perte de connaissance."},
+// --- Cœur et vaisseaux
+{id:"dthor",sys:"cv",t:"Douleur thoracique",d:"Préciser le siège, le type (constrictive, en coup de poignard), l'irradiation, la durée, le déclenchement (effort, respiration, position, palpation), les signes associés.",c:["Syndrome coronarien","Embolie pulmonaire, pneumothorax, pneumopathie","Dissection aortique, péricardite","RGO, douleur pariétale, anxiété"],a:"Douleur constrictive > 20 min, irradiation bras ou mâchoire, sueurs, dyspnée, syncope, asymétrie tensionnelle : appeler le 15."},
+{id:"dthor-eff",sys:"cv",t:"Douleur thoracique d'effort",d:"Douleur rétrosternale constrictive survenant à l'effort, cédant en moins de 5 min au repos ou à la trinitrine.",c:["Angor stable (syndrome coronarien chronique)","Rétrécissement aortique","Cardiomyopathie hypertrophique"],a:"Angor de repos ou d'aggravation rapide : SCA."},
+{id:"palpit",sys:"cv",t:"Palpitations",d:"Perception anormale des battements cardiaques. Préciser régulier ou irrégulier, début et fin brusques ou progressifs, tolérance.",c:["Extrasystoles","Fibrillation atriale, flutter","Tachycardie jonctionnelle (début et fin brusques)","Anxiété, hyperthyroïdie, anémie, caféine"],a:"Syncope, douleur thoracique, dyspnée, cardiopathie connue, mort subite familiale."},
+{id:"syncope",sys:"cv",t:"Perte de connaissance brève",d:"Perte de connaissance brutale, brève, avec retour rapide à la conscience. Rechercher les prodromes, la position, l'effort, les mouvements, la confusion après.",c:["Syncope vasovagale (prodromes, debout, chaleur)","Hypotension orthostatique","Trouble du rythme ou de conduction","Rétrécissement aortique, embolie pulmonaire","Diagnostics différentiels : épilepsie, hypoglycémie"],a:"Syncope d'effort ou en décubitus, palpitations, cardiopathie, ECG anormal, mort subite familiale."},
+{id:"tachy",sys:"cv",t:"Tachycardie",d:"Fréquence cardiaque > 100/min au repos.",c:["Fièvre, anémie, déshydratation, douleur, anxiété","Fibrillation atriale, tachycardie supraventriculaire","Embolie pulmonaire, sepsis","Hyperthyroïdie"],a:"FC > 120 avec hypotension, marbrures ou douleur thoracique."},
+{id:"hypoTA",sys:"cv",t:"Hypotension, malaise orthostatique",d:"Baisse de la PAS ≥ 20 mmHg ou de la PAD ≥ 10 mmHg dans les 3 minutes après le passage debout.",c:["Médicaments (antihypertenseurs, alphabloquants, psychotropes)","Déshydratation, hémorragie","Dysautonomie (Parkinson, diabète)","Insuffisance surrénale"],a:"PAS < 90 mmHg, marbrures, confusion : choc."},
+{id:"htasev",sys:"cv",t:"Pression artérielle très élevée",d:"PA ≥ 180/110 mmHg. Rechercher une souffrance d'organe (neurologique, cardiaque, rénale, visuelle).",c:["HTA non contrôlée ou arrêt du traitement","Douleur, anxiété","Prééclampsie (grossesse)","HTA secondaire"],a:"Céphalées, troubles visuels, douleur thoracique, déficit neurologique, grossesse : urgence hypertensive."},
+{id:"turg",sys:"cv",t:"Turgescence jugulaire",d:"Veines jugulaires distendues en position demi-assise à 45°. Reflux hépatojugulaire.",c:["Insuffisance cardiaque droite ou globale","Embolie pulmonaire grave, tamponnade"],a:"Avec hypotension et dyspnée : tamponnade, embolie pulmonaire grave."},
+{id:"claud",sys:"cv",t:"Claudication intermittente",d:"Douleur à type de crampe du mollet (ou de la fesse, de la cuisse) survenant à la marche et cédant à l'arrêt en quelques minutes.",c:["Artériopathie des membres inférieurs","Canal lombaire étroit (claudication neurologique, soulagée par l'antéflexion)"],a:"Douleur de décubitus, troubles trophiques, membre froid et pâle : ischémie critique ou aiguë."},
+{id:"mollet",sys:"cv",t:"Mollet douloureux et gonflé (unilatéral)",d:"Œdème unilatéral, douleur, chaleur, perte du ballant du mollet. Mesurer la différence de circonférence.",c:["Thrombose veineuse profonde","Rupture de kyste poplité","Érysipèle, hématome, déchirure musculaire"],a:"Dyspnée, douleur thoracique : embolie pulmonaire."},
+{id:"ischaig",sys:"cv",t:"Membre froid, pâle et douloureux",d:"Douleur brutale, pâleur, froideur, abolition des pouls, puis troubles sensitivo-moteurs.",c:["Ischémie aiguë (embolie, thrombose artérielle)"],a:"Urgence vasculaire : 15."},
+{id:"souffle",sys:"cv",t:"Souffle cardiaque",d:"Préciser le temps (systolique, diastolique), le siège, l'irradiation, l'intensité, le caractère nouveau.",c:["Rétrécissement aortique (systolique, foyer aortique, irradiant aux carotides)","Insuffisance mitrale","Souffle fonctionnel (enfant, fièvre, anémie, grossesse)","Endocardite"],a:"Souffle + fièvre : endocardite. Souffle + syncope ou angor : rétrécissement aortique serré."},
+// --- Respiratoire
+{id:"dyspnee",sys:"resp",t:"Dyspnée",d:"Gêne respiratoire. Préciser aiguë ou chronique, d'effort ou de repos (échelle mMRC, NYHA), l'orthopnée, les bruits associés (sibilants, crépitants, stridor).",c:["Asthme, BPCO","Insuffisance cardiaque","Pneumonie, embolie pulmonaire, pneumothorax","Anémie, obésité, déconditionnement, anxiété"],a:"FR > 30, SpO2 < 90 %, tirage, parole impossible, cyanose, troubles de conscience."},
+{id:"orthopnee",sys:"resp",t:"Orthopnée",d:"Dyspnée en décubitus, obligeant à dormir surélevé (nombre d'oreillers). Dyspnée paroxystique nocturne.",c:["Insuffisance cardiaque gauche","BPCO évoluée, obésité","Paralysie diaphragmatique"],a:"Avec crépitants bilatéraux et désaturation : œdème aigu du poumon."},
+{id:"toux",sys:"resp",t:"Toux",d:"Préciser aiguë (< 3 semaines) ou chronique (> 8 semaines), sèche ou productive, horaire, facteurs déclenchants, tabac, médicaments (IEC).",c:["Infections respiratoires virales","Asthme, BPCO, rhinite (écoulement postérieur)","RGO, IEC","Coqueluche, cancer bronchique, tuberculose, insuffisance cardiaque"],a:"Hémoptysie, amaigrissement, tabagisme > 40 ans avec toux modifiée, dyspnée."},
+{id:"expecto",sys:"resp",t:"Expectoration purulente",d:"Crachats jaunes ou verts. Noter le volume, l'aspect, l'évolution.",c:["Exacerbation de BPCO, bronchite","Pneumonie","Dilatations des bronches"],a:"Fièvre élevée, dyspnée, désaturation."},
+{id:"hemopt",sys:"resp",t:"Hémoptysie",d:"Rejet de sang rouge par la bouche lors d'un effort de toux. Éliminer une épistaxis ou une hématémèse.",c:["Cancer bronchique","Embolie pulmonaire","Tuberculose, pneumonie","Dilatations des bronches, anticoagulants"],a:"Hémoptysie de grande abondance, dyspnée, anticoagulation : urgence."},
+{id:"sibil",sys:"resp",t:"Sibilants",d:"Bruits continus aigus, surtout expiratoires, traduisant une obstruction bronchique.",c:["Asthme","BPCO","Bronchiolite (nourrisson)","Insuffisance cardiaque (pseudo-asthme cardiaque)"],a:"Silence auscultatoire, parole difficile, SpO2 < 92 % : asthme aigu grave."},
+{id:"crepit",sys:"resp",t:"Crépitants",d:"Bruits discontinus fins inspiratoires.",c:["Pneumonie (localisés, unilatéraux)","Œdème pulmonaire (bilatéraux, bases)","Fibrose pulmonaire (secs, « velcro »)"],a:"Avec désaturation ou polypnée."},
+{id:"douleur-resp",sys:"resp",t:"Douleur thoracique augmentée par la respiration",d:"Douleur latérale ou basithoracique majorée par l'inspiration profonde et la toux.",c:["Pleurésie, pneumonie","Embolie pulmonaire","Pneumothorax","Péricardite (soulagée penché en avant)","Douleur pariétale (reproduite à la palpation)"],a:"Dyspnée, tachycardie, désaturation."},
+{id:"stridor",sys:"resp",t:"Stridor",d:"Bruit inspiratoire aigu, témoin d'une obstruction des voies aériennes supérieures.",c:["Laryngite (enfant)","Corps étranger","Épiglottite, œdème de Quincke","Anaphylaxie"],a:"Toujours une urgence potentielle : 15 si détresse."},
+{id:"ronflement",sys:"resp",t:"Ronflements et apnées constatées",d:"Ronflements sonores, pauses respiratoires rapportées par l'entourage, sommeil non réparateur.",c:["Syndrome d'apnées obstructives du sommeil","Obésité, rétrognathie, hypertrophie amygdalienne (enfant)"],a:"Somnolence au volant."},
+{id:"somnolence",sys:"resp",t:"Somnolence diurne excessive",d:"Endormissements involontaires dans la journée (échelle d'Epworth > 10).",c:["Apnées du sommeil","Privation de sommeil, médicaments sédatifs","Dépression, hypothyroïdie","Narcolepsie"],a:"Accidents ou presque-accidents de la route."},
+// --- Digestif
+{id:"dabdo",sys:"dig",t:"Douleur abdominale aiguë",d:"Préciser le siège, le mode de début (brutal ou progressif), le type, l'irradiation, les signes associés (fièvre, vomissements, arrêt du transit).",c:["Appendicite, cholécystite, diverticulite","Colique néphrétique, pyélonéphrite","Gastro-entérite","Occlusion, perforation, pancréatite","Grossesse extra-utérine, torsion d'annexe"],a:"Défense, contracture, état de choc, arrêt des matières et des gaz, femme en âge de procréer (β-hCG)."},
+{id:"depig",sys:"dig",t:"Épigastralgie",d:"Douleur du creux épigastrique. Préciser le rythme avec les repas, les brûlures, la prise d'AINS.",c:["Dyspepsie, ulcère gastroduodénal (H. pylori, AINS)","RGO","Pancréatite (transfixiante)","Infarctus inférieur (à évoquer)"],a:"Hématémèse, méléna, amaigrissement, dysphagie, vomissements répétés, > 60 ans."},
+{id:"fid",sys:"dig",t:"Douleur de la fosse iliaque droite",d:"Douleur au point de McBurney, défense, douleur à la décompression.",c:["Appendicite","Adénolymphite mésentérique (enfant)","Iléite (Crohn)","Pathologie annexielle, GEU","Colique néphrétique droite"],a:"Fièvre, défense : avis chirurgical."},
+{id:"fig",sys:"dig",t:"Douleur de la fosse iliaque gauche",d:"Douleur localisée en fosse iliaque gauche, souvent avec fièvre chez le sujet de plus de 50 ans.",c:["Diverticulite sigmoïdienne","Colite infectieuse ou ischémique","Pathologie annexielle","Colique néphrétique gauche"],a:"Défense généralisée, sepsis, immunodépression."},
+{id:"hcd",sys:"dig",t:"Douleur de l'hypochondre droit",d:"Douleur sous-costale droite, signe de Murphy (inhibition inspiratoire à la palpation).",c:["Colique hépatique, cholécystite","Angiocholite (douleur, fièvre, ictère)","Hépatite","Pyélonéphrite droite, pneumonie basale droite"],a:"Fièvre et ictère : angiocholite (urgence)."},
+{id:"nausee",sys:"dig",t:"Nausées et vomissements",d:"Préciser aigus ou chroniques, alimentaires ou bilieux, le contexte (grossesse, médicaments, céphalées).",c:["Gastro-entérite, intoxication alimentaire","Grossesse","Migraine, vertige","Occlusion, pancréatite, cholécystite","Hypertension intracrânienne, médicaments"],a:"Vomissements fécaloïdes, sang, déshydratation, céphalées en jet, raideur de nuque."},
+{id:"diarr",sys:"dig",t:"Diarrhée",d:"≥ 3 selles molles ou liquides par jour. Préciser aiguë (< 2 semaines) ou chronique (> 4 semaines), voyage, antibiotiques, nombre de cas dans l'entourage.",c:["Gastro-entérite virale","Toxi-infection alimentaire","Colite post-antibiotique (C. difficile)","Chronique : côlon irritable, MICI, maladie cœliaque, hyperthyroïdie, cancer colorectal"],a:"Déshydratation, sang, fièvre élevée, personne âgée, immunodépression."},
+{id:"diarrsang",sys:"dig",t:"Diarrhée sanglante",d:"Selles diarrhéiques avec sang rouge, parfois glaires et pus.",c:["Colite infectieuse invasive (Shigella, Campylobacter, E. coli entérohémorragique)","MICI (rectocolite hémorragique, Crohn)","Colite ischémique (sujet âgé)"],a:"Fièvre, altération de l'état général, enfant (syndrome hémolytique et urémique)."},
+{id:"constip",sys:"dig",t:"Constipation",d:"Selles rares (< 3/semaine) ou difficiles. Préciser ancienne ou récente.",c:["Constipation fonctionnelle, alimentation, sédentarité","Médicaments (opioïdes, anticholinergiques, fer)","Hypothyroïdie, hypercalcémie","Cancer colorectal (récente après 50 ans)"],a:"Constipation récente > 50 ans, rectorragie, amaigrissement, anémie : coloscopie."},
+{id:"rectorr",sys:"dig",t:"Rectorragie",d:"Émission de sang rouge par l'anus.",c:["Hémorroïdes, fissure anale","Cancer colorectal, polype","Diverticules, MICI, colite ischémique"],a:"Abondante, mal tolérée, > 50 ans, anémie, troubles du transit : coloscopie."},
+{id:"melena",sys:"dig",t:"Méléna ou hématémèse",d:"Méléna : selles noires, goudronneuses, fétides. Hématémèse : vomissement de sang.",c:["Ulcère gastroduodénal (AINS, aspirine, anticoagulants)","Varices œsophagiennes (cirrhose)","Œsophagite, syndrome de Mallory-Weiss","Cancer gastrique"],a:"Urgence : 15 si malaise, tachycardie, hypotension."},
+{id:"dysphagie",sys:"dig",t:"Dysphagie",d:"Sensation de blocage des aliments lors de la déglutition. Préciser solides puis liquides (organique) ou les deux d'emblée (fonctionnelle).",c:["Cancer de l'œsophage","Œsophagite peptique ou à éosinophiles","Achalasie","Causes neurologiques (AVC, Parkinson, SLA)"],a:"Toute dysphagie récente : endoscopie rapide."},
+{id:"pyrosis",sys:"dig",t:"Pyrosis",d:"Brûlure rétrosternale ascendante, post-prandiale, favorisée par l'antéflexion et le décubitus. Régurgitations acides.",c:["Reflux gastro-œsophagien","Hernie hiatale","Grossesse"],a:"Dysphagie, amaigrissement, anémie, hémorragie, > 50 ans au premier épisode."},
+{id:"ballon",sys:"dig",t:"Ballonnements et douleurs soulagées par la selle",d:"Inconfort abdominal chronique, variations du transit, soulagement par l'émission de selles ou de gaz.",c:["Syndrome de l'intestin irritable","Maladie cœliaque, intolérance au lactose","Constipation"],a:"Début > 50 ans, rectorragie, amaigrissement, réveil nocturne, antécédent familial de cancer colorectal."},
+{id:"ictere",sys:"dig",t:"Ictère",d:"Coloration jaune des conjonctives et de la peau. Urines foncées et selles décolorées : ictère cholestatique.",c:["Hépatite virale, alcoolique ou médicamenteuse","Obstacle biliaire (lithiase, cancer du pancréas)","Hémolyse, maladie de Gilbert (bilirubine libre)","Cirrhose"],a:"Fièvre et douleur (angiocholite), ictère indolore progressif chez le sujet âgé (cancer du pancréas), confusion ou TP bas."},
+{id:"ascite",sys:"dig",t:"Ascite",d:"Augmentation du volume de l'abdomen, matité déclive des flancs, signe du flot.",c:["Cirrhose","Carcinose péritonéale","Insuffisance cardiaque droite","Syndrome néphrotique"],a:"Fièvre, douleur abdominale (infection du liquide d'ascite), encéphalopathie."},
+{id:"hepatomeg",sys:"dig",t:"Hépatomégalie",d:"Flèche hépatique > 12 cm sur la ligne médioclaviculaire. Préciser le bord (mousse ou tranchant), la consistance, la sensibilité.",c:["Stéatose (MASLD, alcool)","Cirrhose","Insuffisance cardiaque droite (foie cardiaque, douloureux)","Métastases, hépatocarcinome"],a:"Foie dur et irrégulier, ictère, amaigrissement."},
+{id:"splenomeg",sys:"dig",t:"Splénomégalie",d:"Rate palpable sous le rebord costal gauche (normalement non palpable).",c:["Hypertension portale (cirrhose)","Hémopathies (lymphome, leucémie, myéloprolifératif)","Infections (mononucléose, paludisme, endocardite)","Hémolyse"],a:"Avec fièvre, adénopathies, anomalies de la NFS : avis rapide."},
+{id:"defense",sys:"dig",t:"Défense ou contracture abdominale",d:"Défense : contraction réflexe à la palpation. Contracture : ventre de bois, permanente, douloureuse.",c:["Péritonite (appendicite, perforation d'ulcère, diverticulite)","Cholécystite, pancréatite"],a:"Urgence chirurgicale."},
+{id:"occlusion",sys:"dig",t:"Arrêt des matières et des gaz",d:"Absence de selles et de gaz, ballonnement, vomissements, douleurs abdominales.",c:["Occlusion sur bride (antécédent chirurgical)","Cancer colique, volvulus","Fécalome (sujet âgé)","Hernie étranglée (palper les orifices herniaires)"],a:"Urgence chirurgicale."},
+{id:"proct",sys:"dig",t:"Douleur anale",d:"Douleur à la défécation (fissure), douleur permanente avec tuméfaction (thrombose hémorroïdaire, abcès).",c:["Fissure anale","Thrombose hémorroïdaire externe","Abcès de la marge anale","IST (anite)"],a:"Fièvre, tuméfaction inflammatoire : abcès (drainage chirurgical)."},
+// --- Uro-néphro
+{id:"brulmict",sys:"uro",t:"Brûlures mictionnelles",d:"Douleur ou brûlure à la miction.",c:["Cystite","Urétrite (IST)","Prostatite (homme)","Vaginite, mycose"],a:"Fièvre, douleur lombaire : pyélonéphrite. Homme : infection urinaire masculine."},
+{id:"pollak",sys:"uro",t:"Pollakiurie et urgenturie",d:"Mictions fréquentes (> 8/jour) ; besoin urgent difficile à différer.",c:["Cystite","Hyperactivité vésicale","Hypertrophie bénigne de la prostate","Diabète (polyurie)","Grossesse"],a:"Hématurie, fièvre."},
+{id:"hematurie",sys:"uro",t:"Hématurie",d:"Urines rouges (macroscopique) ou ≥ 10 hématies/mm³ (microscopique). Préciser initiale, terminale ou totale, caillots, signes associés.",c:["Infection urinaire","Lithiase urinaire","Cancer de la vessie ou du rein (tabac)","Néphropathie glomérulaire (avec protéinurie, HTA)","Hypertrophie de la prostate"],a:"Hématurie macroscopique sans infection après 40 ans ou chez un fumeur : cystoscopie et uroscanner."},
+{id:"dlomb",sys:"uro",t:"Douleur lombaire unilatérale",d:"Douleur de la fosse lombaire, irradiant vers les organes génitaux (colique néphrétique) ; percussion douloureuse.",c:["Colique néphrétique","Pyélonéphrite","Infarctus rénal, dissection aortique (rare)","Douleur rachidienne"],a:"Fièvre (pyélonéphrite obstructive), anurie, rein unique, grossesse : urgence."},
+{id:"dysurie",sys:"uro",t:"Dysurie, jet faible",d:"Difficulté à uriner, jet faible, poussée abdominale, gouttes retardataires, sensation de vidange incomplète.",c:["Hypertrophie bénigne de la prostate","Sténose urétrale","Cancer de la prostate","Vessie neurologique, médicaments anticholinergiques"],a:"Rétention aiguë (globe vésical douloureux) : sondage."},
+{id:"globe",sys:"uro",t:"Rétention urinaire (globe vésical)",d:"Matité sus-pubienne convexe, douloureuse, envie impérieuse sans pouvoir uriner.",c:["Hypertrophie bénigne de la prostate","Médicaments (anticholinergiques, opioïdes)","Fécalome, prostatite","Compression médullaire"],a:"Avec déficit moteur ou anesthésie en selle : compression médullaire ou queue de cheval."},
+{id:"oligurie",sys:"uro",t:"Oligurie",d:"Diurèse < 500 mL/24 h.",c:["Déshydratation, hypovolémie","Insuffisance rénale aiguë (médicaments, AINS, IEC)","Obstacle (rétention, lithiase)"],a:"Anurie : urgence."},
+{id:"ecoul",sys:"uro",t:"Écoulement urétral",d:"Écoulement purulent ou clair par le méat urétral, souvent avec brûlures.",c:["Gonococcie (purulent)","Chlamydia, Mycoplasma genitalium (clair)","Trichomonas"],a:"Fièvre, douleur testiculaire (orchi-épididymite)."},
+{id:"dscrot",sys:"uro",t:"Douleur testiculaire",d:"Préciser le début (brutal ou progressif), la fièvre, les signes urinaires, le reflexe crémastérien.",c:["Torsion du cordon (adolescent, début brutal)","Orchi-épididymite (IST, infection urinaire)","Hernie inguinale étranglée","Tumeur (masse indolore)"],a:"Douleur brutale chez l'enfant ou l'adulte jeune : torsion jusqu'à preuve du contraire, chirurgie dans les 6 heures."},
+{id:"incont",sys:"uro",t:"Fuites urinaires",d:"Préciser à l'effort (toux, rire), par urgenturie ou mixtes.",c:["Incontinence d'effort (post-partum, ménopause)","Hyperactivité vésicale","Infection urinaire","Regorgement (rétention)"],a:"Avec déficit neurologique ou anesthésie en selle."},
+{id:"edsex",sys:"uro",t:"Troubles de l'érection",d:"Incapacité persistante à obtenir ou maintenir une érection suffisante.",c:["Facteurs de risque cardiovasculaire (diabète, tabac, HTA)","Médicaments (bêtabloquants, antidépresseurs)","Dépression, anxiété","Hypogonadisme"],a:"Marqueur de maladie coronarienne : évaluer le risque cardiovasculaire."},
+// --- Neuro
+{id:"cephal",sys:"neuro",t:"Céphalée",d:"Préciser le mode d'installation, l'ancienneté, le siège, le type (pulsatile, en étau), la durée des crises, les signes associés, la réponse aux antalgiques.",c:["Céphalée de tension","Migraine","Céphalée par abus médicamenteux","Sinusite, infection virale","Hypertension, Horton (> 50 ans)"],a:"Brutale, inhabituelle, progressive, fièvre, signe neurologique, > 50 ans, cancer, immunodépression, grossesse."},
+{id:"cephbrut",sys:"neuro",t:"Céphalée brutale (en coup de tonnerre)",d:"Céphalée intense atteignant son maximum en moins d'une minute.",c:["Hémorragie méningée","Dissection artérielle","Syndrome de vasoconstriction cérébrale réversible","Thrombose veineuse cérébrale"],a:"Urgence : 15, scanner cérébral."},
+{id:"raideur",sys:"neuro",t:"Raideur de nuque",d:"Résistance douloureuse à la flexion passive de la nuque (signes de Kernig et Brudzinski).",c:["Méningite","Hémorragie méningée"],a:"Toujours une urgence."},
+{id:"deficit",sys:"neuro",t:"Déficit moteur ou sensitif unilatéral",d:"Faiblesse ou engourdissement d'un hémicorps (face, bras, jambe), brutal ou progressif. Noter l'heure de début.",c:["AVC ischémique ou hémorragique, AIT","Tumeur cérébrale (progressif)","Migraine avec aura","Hypoglycémie"],a:"Brutal : appeler le 15 (FAST), noter l'heure de début."},
+{id:"aphasie",sys:"neuro",t:"Trouble du langage",d:"Manque du mot, paraphasies, troubles de la compréhension, de survenue brutale ou progressive.",c:["AVC, AIT","Migraine avec aura","Maladie neurodégénérative (progressif)"],a:"Brutal : 15."},
+{id:"paralfac",sys:"neuro",t:"Paralysie faciale",d:"Asymétrie du visage. Périphérique : atteinte de tout l'hémiface (y compris le front, impossibilité de fermer l'œil). Centrale : bas du visage seulement.",c:["Paralysie faciale a frigore (Bell)","AVC (centrale)","Zona auriculaire, Lyme, otite"],a:"Paralysie centrale ou autres signes neurologiques : AVC (15)."},
+{id:"paresth",sys:"neuro",t:"Paresthésies, fourmillements",d:"Préciser la topographie (main, pieds en chaussettes, tronculaire, radiculaire), le caractère nocturne.",c:["Syndrome du canal carpien","Polyneuropathie (diabète, alcool, carence B12)","Radiculopathie","Hyperventilation, sclérose en plaques"],a:"Extension ascendante rapide (Guillain-Barré), déficit moteur."},
+{id:"dneuro",sys:"neuro",t:"Douleur neuropathique (brûlure, décharges)",d:"Brûlures, décharges électriques, allodynie dans un territoire nerveux (questionnaire DN4 ≥ 4).",c:["Neuropathie diabétique","Douleur post-zostérienne","Radiculopathie","Névralgie du trijumeau"],a:"Déficit moteur progressif."},
+{id:"vertige",sys:"neuro",t:"Vertige",d:"Illusion de mouvement (rotatoire). Préciser déclenché par la position (VPPB), prolongé (névrite), avec surdité (Ménière), signes neurologiques.",c:["VPPB (brefs, positionnels)","Névrite vestibulaire (prolongé, plusieurs jours)","Maladie de Ménière (surdité, acouphènes)","AVC vertébrobasilaire"],a:"Céphalée, signe neurologique, impossibilité de tenir debout, nystagmus vertical : AVC (HINTS)."},
+{id:"confus",sys:"neuro",t:"Confusion",d:"Trouble aigu et fluctuant de l'attention et de la vigilance, désorientation, inversion du rythme veille-sommeil.",c:["Infection (urinaire, pulmonaire)","Médicaments (psychotropes, anticholinergiques, opioïdes)","Déshydratation, hyponatrémie, hypoglycémie, hypercalcémie","Rétention urinaire, fécalome, douleur","AVC, hématome sous-dural"],a:"Fièvre avec raideur, signe focal, chute, anticoagulants."},
+{id:"convuls",sys:"neuro",t:"Crise convulsive",d:"Perte de connaissance avec mouvements tonico-cloniques, morsure latérale de langue, confusion post-critique.",c:["Épilepsie","Sevrage alcoolique ou en benzodiazépines","Hypoglycémie, hyponatrémie","AVC, tumeur, méningo-encéphalite","Convulsion fébrile (enfant 6 mois - 5 ans)"],a:"Crise > 5 minutes, crises répétées, fièvre, déficit, première crise : 15 ou urgences."},
+{id:"tremb",sys:"neuro",t:"Tremblement",d:"Préciser de repos (parkinsonien), d'attitude ou d'action (essentiel), unilatéral ou bilatéral.",c:["Tremblement essentiel (attitude, familial, amélioré par l'alcool)","Maladie de Parkinson (repos, asymétrique)","Hyperthyroïdie, médicaments (lithium, valproate, salbutamol)","Sevrage alcoolique"],a:"Signes associés rapides (chutes précoces, troubles cognitifs)."},
+{id:"akinesie",sys:"neuro",t:"Lenteur et raideur des mouvements",d:"Akinésie (lenteur, micrographie, perte du ballant du bras), rigidité en roue dentée.",c:["Maladie de Parkinson","Syndrome parkinsonien médicamenteux (neuroleptiques, métoclopramide)","Autres syndromes parkinsoniens"],a:"Chutes précoces, troubles cognitifs précoces : syndrome parkinsonien atypique."},
+{id:"marche",sys:"neuro",t:"Trouble de la marche ou de l'équilibre",d:"Observer la marche (petits pas, élargissement du polygone, steppage, fauchage), le Romberg, l'appui unipodal.",c:["Parkinson, hydrocéphalie à pression normale","Neuropathie, myélopathie","AVC, cérébelleux (alcool)","Arthrose, sarcopénie, peur de tomber"],a:"Installation rapide, troubles sphinctériens, déficit."},
+{id:"memoire",sys:"neuro",t:"Troubles de la mémoire",d:"Oublis des faits récents, répétitions, difficultés dans la vie quotidienne. Interroger l'entourage.",c:["Maladie d'Alzheimer et apparentées","Dépression, anxiété","Médicaments (benzodiazépines, anticholinergiques)","Hypothyroïdie, carence en B12, hématome sous-dural"],a:"Installation rapide (semaines), signes focaux, céphalées : imagerie rapide."},
+{id:"diplopie",sys:"neuro",t:"Vision double (diplopie)",d:"Préciser monoculaire (cause oculaire) ou binoculaire (disparaît à l'occlusion d'un œil, cause neurologique).",c:["Paralysie oculomotrice (diabète, anévrisme)","Myasthénie (fluctuante)","AVC du tronc cérébral","Maladie de Basedow"],a:"Diplopie binoculaire brutale, avec céphalée ou mydriase : anévrisme (urgence)."},
+{id:"faibprox",sys:"neuro",t:"Faiblesse musculaire proximale",d:"Difficulté à se lever d'une chaise, à monter les escaliers, à lever les bras.",c:["Myopathie (statines, corticoïdes, hypothyroïdie)","Myosite inflammatoire","Myasthénie","Hypokaliémie"],a:"Troubles de la déglutition ou respiratoires."},
+{id:"anossel",sys:"neuro",t:"Anesthésie en selle, troubles sphinctériens",d:"Hypoesthésie périnéale, rétention ou incontinence urinaire ou fécale.",c:["Syndrome de la queue de cheval (hernie discale massive)","Compression médullaire (métastase)"],a:"Urgence neurochirurgicale."},
+// --- Locomoteur
+{id:"lombalg",sys:"loco",t:"Lombalgie",d:"Douleur lombaire. Préciser mécanique (aggravée par l'effort, soulagée au repos) ou inflammatoire (nocturne, raideur matinale > 30 min).",c:["Lombalgie commune","Hernie discale","Tassement vertébral ostéoporotique","Spondyloarthrite (inflammatoire, < 45 ans)","Spondylodiscite, métastase"],a:"Âge < 20 ou > 50 ans au début, cancer, fièvre, amaigrissement, douleur nocturne non mécanique, déficit, corticothérapie."},
+{id:"radic",sys:"loco",t:"Douleur radiculaire du membre inférieur",d:"Douleur descendant sous le genou dans un territoire (L5 : dos du pied, gros orteil ; S1 : plante, bord externe du pied). Signe de Lasègue.",c:["Hernie discale","Canal lombaire étroit","Rarement : tumeur, infection"],a:"Déficit moteur, sciatique hyperalgique, troubles sphinctériens."},
+{id:"cervic",sys:"loco",t:"Cervicalgie ou névralgie cervicobrachiale",d:"Douleur cervicale, irradiation dans le membre supérieur selon un territoire radiculaire (C5 à C8).",c:["Cervicarthrose, hernie discale cervicale","Torticolis","Rarement : métastase, infection, myélopathie"],a:"Signes de myélopathie (troubles de la marche, signes pyramidaux), fièvre, traumatisme."},
+{id:"monoarth",sys:"loco",t:"Monoarthrite (une articulation chaude et gonflée)",d:"Articulation gonflée, chaude, douloureuse, avec épanchement.",c:["Arthrite septique","Goutte (1re métatarsophalangienne), chondrocalcinose","Arthrite réactionnelle","Poussée d'arthrose"],a:"Fièvre, prothèse, immunodépression : arthrite septique jusqu'à preuve du contraire (ponction)."},
+{id:"polyarth",sys:"loco",t:"Polyarthralgies ou polyarthrite",d:"Douleurs ou gonflements de plusieurs articulations. Préciser le caractère inflammatoire, la symétrie, les petites articulations.",c:["Polyarthrite rhumatoïde (mains, symétrique)","Arthrites virales (parvovirus, hépatites)","Spondyloarthrite, rhumatisme psoriasique","Lupus, PPR (sujet âgé)"],a:"Fièvre, altération de l'état général, signes cutanés ou rénaux."},
+{id:"raidmat",sys:"loco",t:"Raideur matinale prolongée",d:"Raideur articulaire au réveil durant plus de 30 minutes, signe d'inflammation.",c:["Polyarthrite rhumatoïde","Spondyloarthrite","Pseudo-polyarthrite rhizomélique"],a:"Avec céphalée temporale ou troubles visuels : Horton."},
+{id:"ceintures",sys:"loco",t:"Douleurs des épaules et des hanches (ceintures)",d:"Douleurs inflammatoires bilatérales des ceintures scapulaire et pelvienne, raideur matinale, après 50 ans.",c:["Pseudo-polyarthrite rhizomélique","Polyarthrite rhumatoïde du sujet âgé","Myopathie (statines), hypothyroïdie"],a:"Céphalée, claudication de la mâchoire, troubles visuels : Horton (urgence ophtalmologique)."},
+{id:"epaule",sys:"loco",t:"Épaule douloureuse",d:"Préciser mécanique ou inflammatoire, mobilité passive conservée (tendinopathie) ou limitée (capsulite, arthrose).",c:["Tendinopathie de la coiffe des rotateurs","Capsulite rétractile","Arthrose, PPR","Douleur projetée (cardiaque, diaphragmatique)"],a:"Fièvre, traumatisme avec impotence, perte de mobilité brutale."},
+{id:"genou",sys:"loco",t:"Genou douloureux",d:"Préciser traumatique ou non, épanchement, blocage, dérobement, mécanique ou inflammatoire.",c:["Arthrose","Lésion méniscale ou ligamentaire (traumatique)","Arthrite (goutte, chondrocalcinose, septique)","Syndrome rotulien (jeune)"],a:"Impossibilité d'appui (Ottawa), fièvre, épanchement chaud."},
+{id:"cheville",sys:"loco",t:"Traumatisme de la cheville",d:"Mécanisme en inversion, œdème, ecchymose, capacité d'appui. Palper les zones des critères d'Ottawa.",c:["Entorse du ligament collatéral latéral","Fracture malléolaire ou du 5e métatarsien","Rupture du tendon d'Achille"],a:"Critères d'Ottawa positifs : radiographie."},
+{id:"myalg",sys:"loco",t:"Douleurs musculaires",d:"Préciser diffuses ou localisées, à l'effort, avec faiblesse ou non. Doser les CPK.",c:["Viroses (grippe)","Statines","Hypothyroïdie","Fibromyalgie, PPR","Rhabdomyolyse"],a:"Urines foncées (rhabdomyolyse), faiblesse importante."},
+{id:"douldiff",sys:"loco",t:"Douleurs diffuses chroniques",d:"Douleurs multiples > 3 mois, fatigue, sommeil non réparateur, examen articulaire normal.",c:["Fibromyalgie","Dépression, anxiété","Hypothyroïdie, carence en vitamine D","PPR, myopathie"],a:"Anomalie biologique (VS, CRP, CPK) ou signes généraux."},
+{id:"fracture-fr",sys:"loco",t:"Fracture après traumatisme minime",d:"Fracture survenant après une chute de sa hauteur ou moins (poignet, vertèbre, col du fémur, humérus).",c:["Ostéoporose","Métastase osseuse, myélome"],a:"Fracture vertébrale sans traumatisme, douleur nocturne, hypercalcémie."},
+// --- Peau
+{id:"erytheme",sys:"peau",t:"Placard rouge, chaud et douloureux d'un membre",d:"Placard érythémateux, œdémateux, chaud, à bords nets, souvent de la jambe, avec fièvre.",c:["Érysipèle (dermohypodermite)","Thrombose veineuse","Eczéma de contact, dermite de stase"],a:"Nécrose, crépitation, douleur intense, extension rapide : fasciite nécrosante (urgence)."},
+{id:"vesicules",sys:"peau",t:"Vésicules",d:"Petites élévations remplies de liquide clair. Préciser la topographie (unilatérale en bande, péribuccale, diffuse).",c:["Zona (métamérique, unilatéral)","Herpès","Varicelle (diffuse, enfant)","Eczéma, impétigo bulleux"],a:"Zona ophtalmique, immunodépression, nouveau-né."},
+{id:"purpura",sys:"peau",t:"Purpura",d:"Taches rouges ou violacées ne s'effaçant pas à la vitropression.",c:["Purpura fulminans (méningocoque)","Thrombopénie (PTI, médicaments, hémopathie)","Vascularite","Purpura sénile, corticoïdes"],a:"Purpura + fièvre : purpura fulminans, céftriaxone et 15. Purpura muqueux : thrombopénie sévère."},
+{id:"prurit",sys:"peau",t:"Prurit",d:"Démangeaisons. Préciser localisé ou généralisé, avec ou sans lésions cutanées, prurit familial (gale), nocturne.",c:["Dermatite atopique, eczéma, urticaire","Gale (familial, nocturne, espaces interdigitaux)","Xérose (sujet âgé)","Cholestase, insuffisance rénale, hémopathie, médicaments"],a:"Prurit généralisé sans lésion avec signes généraux : hémopathie (lymphome)."},
+{id:"urtic",sys:"peau",t:"Plaques ortiées fugaces",d:"Papules ou plaques œdémateuses, prurigineuses, migratrices, disparaissant en moins de 24 h.",c:["Urticaire aiguë (virale, médicamenteuse, alimentaire)","Urticaire chronique spontanée","Anaphylaxie (si signes associés)"],a:"Œdème de la gorge, dyspnée, hypotension, signes digestifs : anaphylaxie (adrénaline IM)."},
+{id:"exanth",sys:"peau",t:"Éruption fébrile diffuse",d:"Exanthème maculopapuleux généralisé avec fièvre. Préciser l'aspect (morbilliforme, scarlatiniforme, roséoliforme), l'énanthème, les médicaments.",c:["Viroses (rougeole, roséole, mononucléose, parvovirus)","Scarlatine","Toxidermie médicamenteuse","Primo-infection VIH, syphilis secondaire"],a:"Décollement cutané, atteinte muqueuse, fièvre élevée (DRESS, Stevens-Johnson), purpura."},
+{id:"eczema",sys:"peau",t:"Plaques sèches, rouges et prurigineuses",d:"Lésions érythémateuses mal limitées, vésiculeuses ou suintantes en aigu, sèches et épaissies en chronique.",c:["Dermatite atopique","Eczéma de contact","Psoriasis (plaques bien limitées, squames épaisses)","Mycose (bordure active, guérison centrale)"],a:"Surinfection (croûtes jaunâtres), eczéma herpétique (vésicules ombiliquées, fièvre)."},
+{id:"squames",sys:"peau",t:"Plaques rouges bien limitées et squameuses",d:"Plaques érythématosquameuses épaisses, bien limitées, coudes, genoux, cuir chevelu, ongles.",c:["Psoriasis","Dermatite séborrhéique","Mycose (dermatophytie)","Pityriasis rosé de Gibert"],a:"Érythrodermie, pustules diffuses, fièvre."},
+{id:"croutes",sys:"peau",t:"Croûtes jaunâtres (mélicériques)",d:"Érosions recouvertes de croûtes jaune miel, souvent péri-orificielles chez l'enfant.",c:["Impétigo","Surinfection d'eczéma, d'une gale"],a:"Lésions étendues, fièvre, nouveau-né."},
+{id:"pigm",sys:"peau",t:"Lésion pigmentée qui change",d:"Critères ABCDE : Asymétrie, Bords irréguliers, Couleur inhomogène, Diamètre > 6 mm, Évolution. Signe du « vilain petit canard ».",c:["Mélanome","Nævus atypique","Kératose séborrhéique","Carcinome basocellulaire pigmenté"],a:"Toute lésion qui évolue ou saigne : dermatologue rapidement."},
+{id:"ulcerpeau",sys:"peau",t:"Ulcère de jambe",d:"Perte de substance chronique. Préciser le siège (malléolaire interne : veineux), l'aspect (creusant, nécrotique : artériel), les pouls, l'IPS.",c:["Insuffisance veineuse","Artériopathie (IPS < 0,9)","Angiodermite nécrotique (HTA, diabète)","Pied diabétique (neuropathique)"],a:"Ischémie, infection profonde (ostéite), nécrose."},
+{id:"migrant",sys:"peau",t:"Érythème annulaire qui s'étend",d:"Macule rouge s'étendant en anneau autour d'une piqûre de tique, ≥ 5 cm, quelques jours à semaines après la piqûre.",c:["Érythème migrant (maladie de Lyme)","Réaction à la piqûre (< 5 cm, < 48 h)","Mycose (dermatophytie, bordure squameuse)"],a:"Lésions multiples, paralysie faciale, arthrite, troubles du rythme : Lyme disséminé."},
+{id:"chute-cheveux",sys:"peau",t:"Chute de cheveux",d:"Préciser diffuse (effluvium) ou en plaques (pelade), cicatricielle ou non.",c:["Effluvium télogène (post-partum, fièvre, stress)","Alopécie androgénétique","Pelade","Carence martiale, dysthyroïdie"],a:"Alopécie cicatricielle, signes de virilisation."},
+// --- ORL et ophtalmologie
+{id:"odyno",sys:"orl",t:"Mal de gorge (odynophagie)",d:"Douleur pharyngée à la déglutition. Examiner amygdales, voile, cou.",c:["Angine virale","Angine à streptocoque (score de McIsaac, TDR)","Mononucléose","Phlegmon péri-amygdalien"],a:"Trismus, voile bombant, hypersalivation, dyspnée : phlegmon, épiglottite."},
+{id:"otalgie",sys:"orl",t:"Douleur d'oreille",d:"Otoscopie : tympan bombant et rouge (OMA), conduit inflammatoire (otite externe), tympan normal (otalgie réflexe).",c:["Otite moyenne aiguë","Otite externe","Otalgie réflexe (dentaire, ATM, pharynx)"],a:"Décollement du pavillon (mastoïdite), paralysie faciale, vertige."},
+{id:"rhinorr",sys:"orl",t:"Rhinorrhée et obstruction nasale",d:"Préciser claire ou purulente, uni ou bilatérale, saisonnière, durée.",c:["Rhinopharyngite","Rhinite allergique (éternuements, prurit)","Sinusite (purulente, douleur)","Polypes, déviation septale, tumeur (unilatéral)"],a:"Unilatéral persistant avec épistaxis ; œdème orbitaire."},
+{id:"dfaciale",sys:"orl",t:"Douleur faciale ou sinusienne",d:"Douleur sous-orbitaire ou frontale, augmentée tête penchée en avant, avec rhinorrhée purulente.",c:["Sinusite maxillaire ou frontale","Névralgie du trijumeau (décharges brèves)","Douleur dentaire","Horton (temporale, > 50 ans)"],a:"Œdème orbitaire, troubles visuels, céphalée intense : sinusite compliquée."},
+{id:"epistax",sys:"orl",t:"Épistaxis",d:"Saignement nasal. Préciser uni ou bilatéral, abondance, retentissement, traitement anticoagulant.",c:["Tache vasculaire (antérieure)","HTA, anticoagulants, antiagrégants","Trouble de l'hémostase","Tumeur (unilatérale récidivante)"],a:"Abondante, mal tolérée, postérieure, anticoagulant avec INR élevé."},
+{id:"dysphonie",sys:"orl",t:"Dysphonie",d:"Modification de la voix. Préciser aiguë (laryngite) ou persistante > 3 semaines.",c:["Laryngite aiguë","Nodules (forçage vocal)","Cancer du larynx (tabac, alcool)","Paralysie récurrentielle (thyroïde, poumon)"],a:"Dysphonie > 3 semaines chez un fumeur : laryngoscopie."},
+{id:"hypoac",sys:"orl",t:"Baisse d'audition",d:"Préciser brutale ou progressive, uni ou bilatérale ; otoscopie, test de Weber et Rinne.",c:["Bouchon de cérumen, otite séromuqueuse","Presbyacousie","Surdité brutale (urgence)","Neurinome (unilatérale progressive)"],a:"Surdité brutale de perception : ORL en urgence (< 48 h)."},
+{id:"acouph",sys:"orl",t:"Acouphènes",d:"Bruits perçus sans source extérieure. Préciser uni ou bilatéraux, pulsatiles, avec surdité ou vertige.",c:["Presbyacousie, traumatisme sonore","Maladie de Ménière","Médicaments ototoxiques","Pulsatiles : cause vasculaire"],a:"Unilatéraux avec surdité (neurinome), pulsatiles."},
+{id:"oeilrouge",sys:"orl",t:"Œil rouge",d:"Préciser douloureux ou non, baisse de vision, sécrétions, cercle périkératique, photophobie.",c:["Conjonctivite (non douloureux, vision normale)","Hémorragie sous-conjonctivale","Kératite, uvéite, glaucome aigu (douloureux)","Sclérite, corps étranger"],a:"Douleur, baisse d'acuité visuelle, photophobie, pupille anormale : ophtalmologiste en urgence."},
+{id:"bav",sys:"orl",t:"Baisse de la vision",d:"Préciser brutale ou progressive, uni ou bilatérale, douloureuse ou non, métamorphopsies.",c:["Cataracte, DMLA (progressive)","Occlusion vasculaire rétinienne, décollement de rétine (brutale)","Glaucome aigu, uvéite (douloureuse)","Horton, névrite optique"],a:"Baisse brutale : ophtalmologiste en urgence. > 50 ans avec céphalée : Horton."},
+{id:"secretion",sys:"orl",t:"Sécrétions oculaires",d:"Préciser purulentes (bactérienne), claires (virale), filantes et prurit (allergique).",c:["Conjonctivite bactérienne, virale ou allergique","Dacryocystite (nourrisson : imperforation du canal lacrymal)"],a:"Nouveau-né : conjonctivite néonatale (gonocoque, Chlamydia)."},
+{id:"photophob",sys:"orl",t:"Photophobie",d:"Gêne douloureuse à la lumière.",c:["Migraine","Méningite, hémorragie méningée","Kératite, uvéite"],a:"Avec fièvre et raideur de nuque : méningite."},
+{id:"goitre",sys:"orl",t:"Masse cervicale antérieure",d:"Tuméfaction mobile à la déglutition (thyroïde) ou latérale (ganglion, kyste).",c:["Goitre, nodule thyroïdien","Adénopathie","Kyste du tractus thyréoglosse"],a:"Masse dure, fixée, croissance rapide, dysphonie, dysphagie, adénopathie."},
+// --- Psy
+{id:"humtriste",sys:"psy",t:"Humeur triste",d:"Tristesse quasi permanente depuis au moins 2 semaines, avec retentissement.",c:["Épisode dépressif caractérisé","Trouble de l'adaptation, deuil","Trouble bipolaire (phase dépressive)","Hypothyroïdie, maladie somatique, alcool"],a:"Idées suicidaires, éléments psychotiques, mélancolie."},
+{id:"anhedonie",sys:"psy",t:"Perte d'intérêt et de plaisir",d:"Diminution marquée de l'intérêt ou du plaisir pour les activités habituelles.",c:["Épisode dépressif caractérisé","Schizophrénie (symptômes négatifs)","Addictions"],a:"Idées suicidaires."},
+{id:"idsuic",sys:"psy",t:"Idées suicidaires",d:"Évaluer l'urgence (scénario, date, moyens), le danger (létalité, accès aux moyens) et les facteurs de risque (RUD).",c:["Épisode dépressif","Crise suicidaire (rupture, perte)","Trouble bipolaire, schizophrénie","Addictions, trouble de la personnalité"],a:"Scénario précis, accès aux moyens, impulsivité, isolement : hospitalisation, 3114."},
+{id:"anxiete",sys:"psy",t:"Anxiété, inquiétudes excessives",d:"Soucis incontrôlables, tension, irritabilité, troubles du sommeil, depuis au moins 6 mois (TAG).",c:["Trouble anxieux généralisé","Trouble panique, phobies","Dépression","Hyperthyroïdie, caféine, sevrage"],a:"Idées suicidaires, consommation d'alcool ou de benzodiazépines."},
+{id:"panique",sys:"psy",t:"Crise d'angoisse aiguë",d:"Peur intense, palpitations, dyspnée, sensation de mort imminente, paresthésies, culminant en 10 minutes.",c:["Attaque de panique","Diagnostics différentiels : SCA, embolie pulmonaire, trouble du rythme, hypoglycémie, hyperthyroïdie"],a:"Premier épisode avec douleur thoracique ou facteurs de risque : éliminer une cause organique."},
+{id:"insomnie",sys:"psy",t:"Insomnie",d:"Difficultés d'endormissement, réveils nocturnes ou précoces, ≥ 3 nuits/semaine, avec retentissement diurne.",c:["Insomnie chronique (conditionnement)","Anxiété, dépression (réveil précoce)","Apnées du sommeil, jambes sans repos","Douleur, nycturie, médicaments, alcool, caféine"],a:"Réveil précoce avec humeur triste : dépression."},
+{id:"halluc",sys:"psy",t:"Hallucinations, idées délirantes",d:"Perceptions sans objet (auditives, visuelles), convictions inébranlables non partagées.",c:["Schizophrénie, trouble bipolaire","Confusion (sujet âgé), démence à corps de Lewy","Toxiques (cannabis, cocaïne), sevrage alcoolique (delirium tremens)","Médicaments (antiparkinsoniens)"],a:"Agitation, danger pour soi ou autrui, confusion fébrile."},
+{id:"agitation",sys:"psy",t:"Agitation",d:"Excitation psychomotrice, parfois agressivité.",c:["Confusion (infection, rétention, fécalome, douleur)","Intoxication, sevrage","Épisode maniaque, psychose","Hypoglycémie"],a:"Dangerosité, fièvre, troubles de conscience."},
+{id:"alcool-sign",sys:"psy",t:"Consommation excessive d'alcool",d:"Repérage par AUDIT-C ; signes : macrocytose, GGT élevées, chutes, troubles du sommeil.",c:["Mésusage, trouble de l'usage de l'alcool"],a:"Sevrage (tremblements, sueurs, agitation), confusion, convulsions."},
+{id:"tca",sys:"psy",t:"Restriction alimentaire, crises de boulimie",d:"Restriction, peur de grossir, vomissements provoqués, hyperphagie avec perte de contrôle.",c:["Anorexie mentale","Boulimie, hyperphagie boulimique"],a:"IMC < 14, bradycardie < 40, hypokaliémie, malaise : hospitalisation."},
+// --- Gynéco-obstétrique
+{id:"amenor",sys:"gyn",t:"Absence de règles",d:"Absence de règles depuis plus de 3 mois (ou 3 cycles) chez une femme réglée. Toujours doser les β-hCG.",c:["Grossesse","Ménopause, insuffisance ovarienne prématurée","SOPK, hyperprolactinémie","Aménorrhée hypothalamique (stress, sport, perte de poids)","Contraception (progestatifs)"],a:"Douleur pelvienne et métrorragies avec β-hCG positifs : GEU."},
+{id:"metrorr",sys:"gyn",t:"Saignements génitaux anormaux",d:"Saignements en dehors des règles (métrorragies) ou règles abondantes (ménorragies). Préciser grossesse, ménopause, contraception.",c:["Grossesse (fausse couche, GEU)","Fibromes, polypes, adénomyose","Contraception (spotting)","Cancer de l'endomètre (après la ménopause), du col","Troubles de l'hémostase"],a:"Grossesse avec douleur (GEU), saignement post-ménopausique, abondant avec anémie."},
+{id:"dpelv",sys:"gyn",t:"Douleur pelvienne aiguë",d:"Douleur sous-ombilicale. Toujours éliminer une grossesse (β-hCG). Rechercher fièvre, leucorrhées, douleur à la mobilisation utérine.",c:["Grossesse extra-utérine","Infection génitale haute (salpingite)","Torsion ou rupture de kyste ovarien","Appendicite, cystite, colique néphrétique"],a:"β-hCG positifs, défense, choc : urgence gynécologique."},
+{id:"dysmen",sys:"gyn",t:"Règles douloureuses",d:"Douleurs pelviennes pendant les règles. Préciser primaires (dès la puberté) ou secondaires, résistance aux AINS, dyspareunie.",c:["Dysménorrhée primaire","Endométriose (dyspareunie, douleurs croissantes)","Adénomyose, fibrome","DIU au cuivre"],a:"Douleurs invalidantes résistantes, infertilité : bilan d'endométriose."},
+{id:"leucor",sys:"gyn",t:"Pertes vaginales anormales",d:"Préciser l'aspect (blanc grumeleux, gris malodorant, verdâtre mousseux), le prurit, les douleurs, les partenaires.",c:["Mycose vulvovaginale","Vaginose bactérienne (odeur de poisson)","Trichomonase, Chlamydia, gonocoque","Corps étranger"],a:"Fièvre, douleur pelvienne : infection génitale haute. Grossesse."},
+{id:"seinmasse",sys:"gyn",t:"Masse du sein",d:"Préciser la taille, la consistance, la mobilité, les signes cutanés (rétraction, peau d'orange), l'écoulement, les ganglions axillaires.",c:["Kyste, adénofibrome (jeune)","Cancer du sein","Mastite, abcès (allaitement)"],a:"Masse dure, irrégulière, fixée, rétraction, écoulement sanglant, ganglion : imagerie rapide."},
+{id:"bouffees",sys:"gyn",t:"Bouffées de chaleur",d:"Sensation brutale de chaleur du haut du corps avec rougeur et sueurs.",c:["Ménopause, périménopause","Hyperthyroïdie","Médicaments (anti-œstrogènes, analogues de la LH-RH)","Carcinoïde (rare)"],a:"Bouffées avec diarrhée, palpitations, amaigrissement."},
+{id:"grossesse-hta",sys:"gyn",t:"Grossesse : céphalées, troubles visuels, œdèmes",d:"Après 20 SA : PA ≥ 140/90, céphalées, phosphènes, douleur épigastrique en barre, œdèmes brutaux.",c:["Prééclampsie","HELLP syndrome"],a:"Urgence obstétricale."},
+{id:"nvg-sign",sys:"gyn",t:"Vomissements en début de grossesse",d:"Nausées et vomissements du 1er trimestre ; évaluer avec le score PUQE, le poids, la cétonurie.",c:["Nausées et vomissements gravidiques","Hyperemesis gravidarum (perte de poids > 5 %)","Grossesse molaire, gémellaire"],a:"Perte de poids > 5 %, déshydratation, cétonurie."},
+// --- Endocrino
+{id:"thermophob",sys:"endo",t:"Thermophobie, nervosité, tremblement fin",d:"Intolérance à la chaleur, sueurs, palpitations, amaigrissement avec appétit conservé, diarrhée motrice.",c:["Hyperthyroïdie (Basedow, nodule toxique, thyroïdite)","Anxiété","Phéochromocytome (rare)"],a:"FA, insuffisance cardiaque, sujet âgé : thyrotoxicose grave."},
+{id:"frilosite",sys:"endo",t:"Frilosité, prise de poids, constipation",d:"Intolérance au froid, ralentissement, peau sèche, prise de poids modérée, bradycardie.",c:["Hypothyroïdie","Dépression"],a:"Confusion, hypothermie : coma myxœdémateux (rare)."},
+{id:"exopht",sys:"endo",t:"Exophtalmie",d:"Protrusion du globe oculaire, rétraction palpébrale.",c:["Orbitopathie de Basedow","Tumeur orbitaire (unilatérale)"],a:"Baisse de vision, diplopie : ophtalmologiste rapidement."},
+{id:"hypogly-sign",sys:"endo",t:"Malaise avec sueurs et faim",d:"Sueurs, tremblements, palpitations, faim, puis troubles neuroglucopéniques (confusion). Glycémie < 0,70 g/L.",c:["Hypoglycémie sous insuline ou sulfamides","Alcool, insuffisance rénale ou hépatique","Insulinome (rare)"],a:"Troubles de conscience : glucagon ou G30 IV, 15."},
+{id:"hirsut",sys:"endo",t:"Hirsutisme, acné, troubles des règles",d:"Pilosité masculine chez la femme, acné, cycles irréguliers.",c:["Syndrome des ovaires polykystiques","Hyperplasie congénitale des surrénales (non classique)","Tumeur virilisante (rapide, sévère)"],a:"Virilisation rapide (voix grave, clitoromégalie) : tumeur."},
+{id:"galacto",sys:"endo",t:"Écoulement de lait hors allaitement",d:"Galactorrhée bilatérale, souvent avec aménorrhée.",c:["Hyperprolactinémie médicamenteuse (neuroleptiques, métoclopramide)","Adénome à prolactine","Hypothyroïdie, grossesse"],a:"Céphalées, troubles visuels (champ visuel) : macroadénome."},
+// --- Nourrisson et enfant
+{id:"fievnour",sys:"ped",t:"Fièvre du nourrisson",d:"Température ≥ 38 °C. Évaluer le comportement (réactivité, cri, tonus), la coloration, l'hydratation, le temps de recoloration.",c:["Infections virales","Infection urinaire (fièvre isolée)","OMA, pneumonie","Méningite, bactériémie (à éliminer)"],a:"< 3 mois, purpura, troubles du comportement, geignement, TRC > 3 s, troubles hémodynamiques : urgences."},
+{id:"pleurs",sys:"ped",t:"Pleurs excessifs du nourrisson",d:"Pleurs prolongés, souvent en fin de journée, entre 2 semaines et 4 mois, chez un nourrisson qui grossit bien.",c:["Coliques du nourrisson","Faim, inconfort","RGO, APLV","OMA, invagination intestinale, fracture (maltraitance)"],a:"Fièvre, vomissements bilieux, pâleur, accès de pleurs paroxystiques avec rectorragie (invagination), ecchymoses."},
+{id:"refusalim",sys:"ped",t:"Difficultés alimentaires, prise de poids insuffisante",d:"Refus des biberons ou des tétées, cassure de la courbe de poids.",c:["Erreurs de technique ou de quantité","Infection, RGO, APLV","Cardiopathie, néphropathie","Négligence"],a:"Cassure de la courbe, déshydratation, léthargie."},
+{id:"regurg",sys:"ped",t:"Régurgitations du nourrisson",d:"Rejets sans effort après les repas, chez un nourrisson qui grossit bien.",c:["Régurgitations physiologiques","RGO pathologique (pleurs, refus, stagnation)","APLV","Sténose du pylore (vomissements en jet, 3-6 semaines)"],a:"Vomissements bilieux (occlusion, volvulus), en jet, sanglants, cassure pondérale."},
+{id:"tirage",sys:"ped",t:"Détresse respiratoire de l'enfant",d:"Polypnée, tirage, battement des ailes du nez, geignement, difficultés à s'alimenter.",c:["Bronchiolite (nourrisson)","Crise d'asthme","Pneumonie","Laryngite, corps étranger"],a:"SpO2 < 92 %, apnées, alimentation < 50 %, épuisement : urgences."},
+{id:"toux-quintes",sys:"ped",t:"Toux en quintes",d:"Quintes de toux, reprise inspiratoire bruyante (chant du coq), vomissements, apnées chez le nourrisson.",c:["Coqueluche","Corps étranger","Asthme"],a:"Nourrisson < 3 mois, apnées, cyanose : hospitalisation."},
+{id:"ictere-nn-s",sys:"ped",t:"Ictère du nouveau-né",d:"Coloration jaune apparaissant après 24 h, évaluée par bilirubinomètre transcutané.",c:["Ictère physiologique","Ictère au lait de mère","Hémolyse (incompatibilité), infection","Cholestase (selles décolorées, urines foncées)"],a:"Ictère < 24 h, selles décolorées (atrésie des voies biliaires), léthargie, intensité élevée."},
+{id:"boiterie",sys:"ped",t:"Boiterie de l'enfant",d:"Préciser l'âge, la fièvre, le traumatisme, le caractère douloureux.",c:["Synovite aiguë transitoire (3-8 ans)","Arthrite septique, ostéomyélite (fièvre)","Ostéochondrite de hanche (Legg-Perthes-Calvé)","Épiphysiolyse (adolescent en surpoids)","Fracture, leucémie"],a:"Fièvre, impotence totale, altération de l'état général : urgences."}
+];
+const SYND=[
+// Infectieux
+{id:"s-sepsis",t:"Sepsis",s:{fievre:2,frissons:2,tachy:2,hypoTA:3,confus:2,dyspnee:2,oligurie:2},f:"sepsis",u:2,n:"qSOFA, lactates ; antibiothérapie et 15 si signes de gravité."},
+{id:"s-purpfulm",t:"Purpura fulminans (méningocoque)",s:{fievre:3,purpura:3,fievnour:2,hypoTA:2},f:"sepsis",u:2,n:"Ceftriaxone IM ou IV immédiate, 15."},
+{id:"s-meningite",t:"Méningite",s:{fievre:3,cephal:2,raideur:3,photophob:2,nausee:2,confus:2,purpura:2,fievnour:2},f:"cephalee-alarme",u:2,n:"Urgences : ponction lombaire ; purpura : ceftriaxone immédiate."},
+{id:"s-pac",t:"Pneumonie aiguë communautaire",s:{fievre:3,toux:3,expecto:2,dyspnee:2,crepit:3,"douleur-resp":2,frissons:1,tachy:1,confus:1},f:"pac",u:1,n:"Radiographie thoracique ; CRB-65 pour l'orientation."},
+{id:"s-pac-enf",t:"Pneumonie de l'enfant",s:{fievnour:2,fievre:2,toux:2,tirage:2,crepit:2},f:"pac-enfant",u:1,n:"Radiographie de thorax si doute ; amoxicilline."},
+{id:"s-bronchite",t:"Bronchite aiguë",s:{toux:3,expecto:1,fievre:1,rhinorr:1},f:null,u:0,n:"Pas d'antibiotique chez l'adulte sain."},
+{id:"s-bpcoex",t:"Exacerbation de BPCO",s:{dyspnee:3,toux:2,expecto:3,sibil:2},f:"bpco-exac",u:1,n:"Antibiotique si expectoration purulente et dyspnée majorée."},
+{id:"s-coq",t:"Coqueluche",s:{"toux-quintes":3,toux:2},f:null,u:1,n:"PCR sur prélèvement nasopharyngé ; macrolide ; vaccination de l'entourage."},
+{id:"s-grippe",t:"Grippe ou infection virale saisonnière",s:{fievre:3,myalg:2,cephal:2,toux:2,asthenie:2,frissons:1,rhinorr:1,odyno:1},f:null,u:0,n:"Clinique en période épidémique ; oseltamivir si personne à risque."},
+{id:"s-angine",t:"Angine",s:{odyno:3,fievre:2,adeno:2},f:"angine",u:0,n:"Score de McIsaac et TDR streptococcique."},
+{id:"s-phlegmon",t:"Phlegmon péri-amygdalien",s:{odyno:3,fievre:2,otalgie:1,dysphonie:1},f:"angine",u:2,n:"Trismus, voile bombant : ORL en urgence."},
+{id:"s-mni",t:"Mononucléose infectieuse",s:{odyno:3,fievre:2,adeno:3,asthenie:2,splenomeg:2,exanth:1,hepatomeg:1},f:"adenopathie",u:0,n:"MNI-test, NFS (syndrome mononucléosique), transaminases."},
+{id:"s-oma",t:"Otite moyenne aiguë",s:{otalgie:3,fievre:2,fievnour:2,rhinorr:1,pleurs:1},f:"oma",u:0,n:"Otoscopie : tympan bombant ou otorrhée."},
+{id:"s-otext",t:"Otite externe",s:{otalgie:3,hypoac:1},f:"otite-externe",u:0,n:"Douleur à la traction du pavillon, conduit inflammatoire."},
+{id:"s-sinus",t:"Sinusite aiguë",s:{dfaciale:3,rhinorr:3,fievre:1,cephal:1},f:"sinusite",u:0,n:"Clinique ; antibiotique si critères (douleur unilatérale > 3 j, purulence…)."},
+{id:"s-rhino",t:"Rhinopharyngite",s:{rhinorr:3,odyno:1,fievre:1,toux:1,fievnour:1},f:null,u:0,n:"Traitement symptomatique."},
+{id:"s-cystite",t:"Cystite",s:{brulmict:3,pollak:3,hematurie:1},f:"cystite",u:0,n:"Bandelette urinaire (femme)."},
+{id:"s-pna",t:"Pyélonéphrite aiguë",s:{fievre:3,dlomb:3,brulmict:2,pollak:1,frissons:2,nausee:1},f:"pna",u:1,n:"ECBU, échographie si risque de complication."},
+{id:"s-ium",t:"Infection urinaire masculine (prostatite)",s:{brulmict:3,pollak:2,fievre:2,dysurie:2,frissons:1,globe:1},f:"ium",u:1,n:"ECBU systématique ; échographie si rétention."},
+{id:"s-uret",t:"Urétrite ou IST",s:{ecoul:3,brulmict:2,leucor:1,dscrot:1},f:"ist",u:0,n:"PCR Chlamydia, gonocoque, M. genitalium ; sérologies VIH, syphilis, hépatites."},
+{id:"s-orchiepi",t:"Orchi-épididymite",s:{dscrot:3,fievre:2,brulmict:2,ecoul:1},f:"ist",u:1,n:"ECBU, PCR IST ; échographie si doute avec une torsion."},
+{id:"s-erysip",t:"Érysipèle",s:{erytheme:3,fievre:3,frissons:1,adeno:1},f:"dhb",u:0,n:"Clinique ; amoxicilline. Rechercher une porte d'entrée (intertrigo)."},
+{id:"s-lyme",t:"Maladie de Lyme (érythème migrant)",s:{migrant:3,asthenie:1,myalg:1,paralfac:1,monoarth:1},f:"lyme",u:0,n:"Diagnostic clinique, pas de sérologie au stade d'érythème migrant."},
+{id:"s-zona",t:"Zona",s:{vesicules:3,dneuro:2,prurit:1},f:"zona",u:0,n:"Clinique ; antiviral si > 50 ans, ophtalmique ou immunodépression."},
+{id:"s-varicelle",t:"Varicelle",s:{vesicules:3,fievre:2,prurit:2,exanth:2},f:null,u:0,n:"Clinique ; pas d'AINS."},
+{id:"s-impetigo",t:"Impétigo",s:{croutes:3,vesicules:1},f:"impetigo",u:0,n:"Soins locaux ; antibiotique local ou oral selon l'étendue."},
+{id:"s-gale",t:"Gale",s:{prurit:3},f:"gale",u:0,n:"Sillons interdigitaux, prurit familial nocturne ; traiter l'entourage."},
+{id:"s-exanth-vir",t:"Éruption virale de l'enfant (roséole, rougeole, parvovirus)",s:{exanth:3,fievre:2,fievnour:2,rhinorr:1,toux:1,secretion:1},f:null,u:0,n:"Rougeole : catarrhe, signe de Köplik, déclaration obligatoire."},
+{id:"s-scarla",t:"Scarlatine",s:{exanth:3,odyno:3,fievre:2},f:"angine-enfant",u:0,n:"TDR streptococcique ; amoxicilline."},
+{id:"s-toxider",t:"Toxidermie médicamenteuse",s:{exanth:3,prurit:2,fievre:1,urtic:1},f:null,u:1,n:"Arrêt du médicament suspect ; signes de gravité (muqueuses, décollement, fièvre élevée)."},
+{id:"s-gea",t:"Gastro-entérite aiguë",s:{diarr:3,nausee:3,dabdo:2,fievre:1,deshyd:1},f:"gea",u:0,n:"Réhydratation ; surveiller la déshydratation."},
+{id:"s-colinf",t:"Colite infectieuse invasive",s:{diarrsang:3,fievre:2,dabdo:2,diarr:2},f:null,u:1,n:"Coproculture ; antibiotique selon le contexte."},
+{id:"s-cdiff",t:"Colite à Clostridioides difficile",s:{diarr:3,fievre:1,dabdo:1},f:null,u:1,n:"Après antibiotiques : recherche de toxines de C. difficile."},
+{id:"s-palu",t:"Paludisme (retour de zone d'endémie)",s:{fievre:3,frissons:2,cephal:2,myalg:1,nausee:1,splenomeg:1,ictere:1},f:null,u:2,n:"Frottis-goutte épaisse en urgence devant toute fièvre au retour."},
+{id:"s-tb",t:"Tuberculose pulmonaire",s:{toux:3,sueurs:3,amaig:3,fievre:2,hemopt:2,asthenie:1},f:null,u:1,n:"Radiographie thoracique, recherche de BK dans les crachats."},
+{id:"s-endoc",t:"Endocardite infectieuse",s:{fievre:3,souffle:3,asthenie:1,amaig:1,splenomeg:1,purpura:1},f:null,u:2,n:"Hémocultures répétées avant tout antibiotique, échographie cardiaque."},
+{id:"s-ivu-nrs",t:"Infection urinaire de l'enfant",s:{fievnour:3,fievre:2,nausee:1,refusalim:1},f:"fievre-nrs",u:1,n:"Bandelette puis ECBU (sondage ou poche selon l'âge)."},
+{id:"s-bronchio",t:"Bronchiolite",s:{tirage:3,sibil:2,toux:2,rhinorr:2,refusalim:2,fievnour:1},f:"bronchiolite",u:1,n:"Évaluer SpO2, FR, alimentation ; hospitalisation si critères."},
+{id:"s-laryng",t:"Laryngite aiguë de l'enfant",s:{stridor:3,toux:2,dysphonie:2,fievre:1},f:null,u:1,n:"Corticoïde oral (dexaméthasone ou bétaméthasone)."},
+// Cardiovasculaire et respiratoire
+{id:"s-sca",t:"Syndrome coronarien aigu",s:{dthor:3,dyspnee:1,nausee:1,syncope:1,depig:1,palpit:1},f:"douleur-thoracique",u:2,n:"ECG immédiat, 15. Pas de troponine en ville."},
+{id:"s-angor",t:"Angor stable (syndrome coronarien chronique)",s:{"dthor-eff":3,dyspnee:1,claud:1,edsex:1},f:"coronarien",u:1,n:"ECG, avis cardiologique, test d'ischémie."},
+{id:"s-ep",t:"Embolie pulmonaire",s:{dyspnee:3,"douleur-resp":2,tachy:2,mollet:3,hemopt:2,syncope:2,dthor:1,turg:1},f:"mtev",u:2,n:"Probabilité clinique (Wells, Genève), D-dimères ou angioscanner."},
+{id:"s-tvp",t:"Thrombose veineuse profonde",s:{mollet:3,oedeme:2},f:"mtev",u:1,n:"Écho-Doppler veineux ; score de Wells."},
+{id:"s-ic",t:"Insuffisance cardiaque",s:{dyspnee:3,orthopnee:3,oedeme:3,crepit:2,turg:2,asthenie:1,tachy:1,hepatomeg:1,palpit:1},f:"ic",u:1,n:"NT-proBNP, ECG, échocardiographie."},
+{id:"s-oap",t:"Œdème aigu du poumon",s:{dyspnee:3,orthopnee:3,crepit:3,htasev:1,tachy:1},f:"ic",u:2,n:"Urgence : 15."},
+{id:"s-fa",t:"Fibrillation atriale",s:{palpit:3,tachy:2,dyspnee:1,asthenie:1,syncope:1},f:"fa",u:1,n:"ECG ; CHA2DS2-VA pour l'anticoagulation."},
+{id:"s-tsv",t:"Tachycardie supraventriculaire (jonctionnelle)",s:{palpit:3,tachy:3,panique:1},f:null,u:1,n:"ECG pendant la crise ; manœuvres vagales."},
+{id:"s-vaso",t:"Syncope vasovagale",s:{syncope:3,paleur:1,nausee:1},f:"syncope",u:0,n:"Prodromes, contexte typique, ECG normal."},
+{id:"s-orthost",t:"Hypotension orthostatique",s:{hypoTA:3,syncope:2,chute:2,vertige:1},f:"syncope",u:0,n:"Mesure de la PA couché puis debout à 1 et 3 minutes ; revoir les médicaments."},
+{id:"s-syncard",t:"Syncope d'origine cardiaque (trouble du rythme, RA serré)",s:{syncope:3,palpit:2,souffle:2,"dthor-eff":1,dyspnee:1},f:"syncope",u:2,n:"ECG, échocardiographie, avis cardiologique rapide."},
+{id:"s-urghta",t:"Urgence hypertensive",s:{htasev:3,cephal:2,bav:2,dthor:1,deficit:1,confus:1},f:"hta",u:2,n:"Rechercher une souffrance d'organe ; 15 si présente."},
+{id:"s-pericard",t:"Péricardite aiguë",s:{dthor:3,"douleur-resp":3,fievre:1,dyspnee:1},f:"douleur-thoracique",u:1,n:"ECG (sus-décalage diffus concave), échocardiographie."},
+{id:"s-pnothx",t:"Pneumothorax",s:{"douleur-resp":3,dyspnee:3,toux:1},f:"douleur-thoracique",u:2,n:"Radiographie thoracique ; sujet jeune longiligne ou BPCO."},
+{id:"s-dissect",t:"Dissection aortique",s:{dthor:3,syncope:1,deficit:1,ischaig:1,htasev:1},f:"douleur-thoracique",u:2,n:"Douleur migratrice, asymétrie tensionnelle : 15."},
+{id:"s-aomi",t:"Artériopathie des membres inférieurs",s:{claud:3,ulcerpeau:2,edsex:1},f:"aomi",u:0,n:"Index de pression systolique (IPS < 0,9)."},
+{id:"s-ischaig",t:"Ischémie aiguë de membre",s:{ischaig:3,claud:1},f:"aomi",u:2,n:"Urgence vasculaire : 15."},
+{id:"s-asthme",t:"Asthme",s:{sibil:3,dyspnee:3,toux:2,rhinorr:1},f:"asthme-adulte",u:0,n:"Spirométrie avec test de réversibilité."},
+{id:"s-aag",t:"Crise d'asthme grave",s:{sibil:3,dyspnee:3,tirage:2,tachy:1},f:"asthme-enfant",u:2,n:"Salbutamol en répété, corticoïde oral, 15 si signes de gravité."},
+{id:"s-bpco",t:"BPCO",s:{dyspnee:3,toux:2,expecto:2,sibil:1},f:"bpco",u:0,n:"Spirométrie : VEMS/CVF < 0,7 après bronchodilatateur."},
+{id:"s-saos",t:"Apnées du sommeil",s:{ronflement:3,somnolence:3,asthenie:1,htasev:1,insomnie:1},f:null,u:0,n:"STOP-BANG, polygraphie ventilatoire."},
+{id:"s-ktbronch",t:"Cancer bronchique",s:{toux:2,hemopt:3,amaig:2,dyspnee:1,dysphonie:1,asthenie:1},f:null,u:1,n:"Scanner thoracique chez le fumeur."},
+{id:"s-anaph",t:"Anaphylaxie",s:{urtic:3,dyspnee:3,hypoTA:3,stridor:2,nausee:1,tachy:1,dabdo:1},f:"anaphylaxie",u:2,n:"Adrénaline IM 0,01 mg/kg (max 0,5 mg), 15."},
+// Digestif
+{id:"s-appendic",t:"Appendicite",s:{fid:3,fievre:2,nausee:2,dabdo:2,defense:2},f:null,u:2,n:"Avis chirurgical ; score d'Alvarado, échographie ou scanner."},
+{id:"s-diverti",t:"Diverticulite sigmoïdienne",s:{fig:3,fievre:2,dabdo:1,constip:1,diarr:1},f:"diverticulite",u:1,n:"Scanner abdominal si premier épisode ou signes de gravité."},
+{id:"s-colique-hep",t:"Colique hépatique ou cholécystite",s:{hcd:3,fievre:2,nausee:2,depig:1},f:null,u:1,n:"Échographie abdominale ; fièvre : cholécystite."},
+{id:"s-angioch",t:"Angiocholite",s:{hcd:3,fievre:3,ictere:3,frissons:2},f:null,u:2,n:"Urgence : triade de Charcot."},
+{id:"s-pancr",t:"Pancréatite aiguë",s:{depig:3,dabdo:2,nausee:2,fievre:1},f:null,u:2,n:"Lipase > 3 N ; alcool ou lithiase."},
+{id:"s-occl",t:"Occlusion intestinale",s:{occlusion:3,dabdo:3,nausee:2,constip:1},f:null,u:2,n:"Urgences : scanner abdominal."},
+{id:"s-perit",t:"Péritonite",s:{defense:3,dabdo:3,fievre:2,tachy:1,hypoTA:1},f:null,u:2,n:"Urgence chirurgicale."},
+{id:"s-ugd",t:"Ulcère gastroduodénal, dyspepsie",s:{depig:3,nausee:1,melena:2,pyrosis:1},f:"hpylori",u:0,n:"Recherche d'H. pylori ; endoscopie si signes d'alarme ou > 60 ans."},
+{id:"s-hdig",t:"Hémorragie digestive haute",s:{melena:3,paleur:2,tachy:2,hypoTA:2,depig:1,syncope:1},f:null,u:2,n:"Urgence : 15, NFS ; arrêter AINS et anticoagulants selon avis."},
+{id:"s-rgo",t:"Reflux gastro-œsophagien",s:{pyrosis:3,depig:2,toux:1,dysphonie:1},f:"rgo",u:0,n:"IPP d'épreuve si pas de signe d'alarme."},
+{id:"s-ktoeso",t:"Cancer de l'œsophage ou de l'estomac",s:{dysphagie:3,amaig:3,depig:1,melena:1,paleur:1,anorexie:1},f:null,u:1,n:"Endoscopie haute rapide."},
+{id:"s-ccr",t:"Cancer colorectal",s:{rectorr:3,constip:2,amaig:2,paleur:2,diarr:1,dabdo:1,asthenie:1},f:"ccr",u:1,n:"Coloscopie ; anémie ferriprive inexpliquée."},
+{id:"s-hemorr",t:"Hémorroïdes ou fissure anale",s:{rectorr:3,proct:3,constip:1},f:null,u:0,n:"Examen proctologique ; coloscopie si > 50 ans ou signes d'alarme."},
+{id:"s-sii",t:"Syndrome de l'intestin irritable",s:{ballon:3,dabdo:2,diarr:1,constip:1,anxiete:1},f:null,u:0,n:"Diagnostic positif (Rome IV) après élimination des signes d'alarme ; sérologie de la maladie cœliaque."},
+{id:"s-mici",t:"Maladie inflammatoire chronique de l'intestin",s:{diarrsang:3,diarr:2,dabdo:2,amaig:2,fievre:1,proct:1,polyarth:1,asthenie:1},f:null,u:1,n:"Calprotectine fécale, CRP, coloscopie."},
+{id:"s-coeliaque",t:"Maladie cœliaque",s:{diarr:2,ballon:2,amaig:2,asthenie:2,paleur:1,"chute-cheveux":1},f:"anemie",u:0,n:"IgA anti-transglutaminase et IgA totales, avant tout régime sans gluten."},
+{id:"s-hepatite",t:"Hépatite aiguë",s:{ictere:3,asthenie:2,nausee:2,hcd:1,fievre:1,anorexie:1},f:"bilan-hepatique",u:1,n:"Transaminases, TP, sérologies virales (A, B, C, E), médicaments."},
+{id:"s-cirrhose",t:"Cirrhose décompensée",s:{ascite:3,ictere:2,oedeme:2,splenomeg:2,hepatomeg:1,confus:2,melena:2,asthenie:1},f:"cirrhose",u:1,n:"Bilan hépatique, TP, albumine, échographie ; score de Child-Pugh."},
+{id:"s-ktpanc",t:"Cancer du pancréas ou obstacle biliaire",s:{ictere:3,amaig:3,depig:2,prurit:2,anorexie:1},f:null,u:1,n:"Ictère indolore : échographie puis scanner rapidement."},
+{id:"s-fecalome",t:"Fécalome",s:{constip:3,confus:2,diarr:1,globe:1,occlusion:1},f:"confusion",u:0,n:"Toucher rectal (sujet âgé)."},
+// Uro-néphro
+{id:"s-colneph",t:"Colique néphrétique",s:{dlomb:3,hematurie:2,nausee:2,agitation:1,pollak:1},f:"colique-nephretique",u:1,n:"BU (hématurie), échographie ou scanner ; fièvre ou anurie : urgence."},
+{id:"s-hbp",t:"Hypertrophie bénigne de la prostate",s:{dysurie:3,pollak:2,globe:1,incont:1},f:"hbp",u:0,n:"Toucher rectal, score IPSS, PSA selon contexte, créatinine."},
+{id:"s-retention",t:"Rétention aiguë d'urine",s:{globe:3,dysurie:2,confus:1,agitation:1},f:"hbp",u:2,n:"Sondage urinaire ; rechercher une cause (médicaments, prostatite)."},
+{id:"s-ktvessie",t:"Cancer de la vessie ou du rein",s:{hematurie:3,amaig:1,dlomb:1,pollak:1},f:"hematurie-proteinurie",u:1,n:"Uroscanner et cystoscopie (fumeur, > 40 ans)."},
+{id:"s-glomer",t:"Néphropathie glomérulaire",s:{oedeme:3,hematurie:2,htasev:1,oligurie:1},f:"hematurie-proteinurie",u:1,n:"Protéinurie (RPC), créatinine, avis néphrologique."},
+{id:"s-ira",t:"Insuffisance rénale aiguë",s:{oligurie:3,deshyd:2,nausee:1,confus:1,oedeme:1},f:"mrc",u:2,n:"Créatinine, kaliémie ; arrêt des néphrotoxiques (AINS, IEC)."},
+{id:"s-torsion",t:"Torsion du cordon spermatique",s:{dscrot:3,nausee:2,dabdo:1},f:null,u:2,n:"Chirurgie en urgence (< 6 h) sans attendre l'imagerie."},
+{id:"s-incont-eff",t:"Incontinence urinaire",s:{incont:3,pollak:1},f:"incontinence",u:0,n:"Catalogue mictionnel, BU ; rééducation périnéale."},
+{id:"s-de",t:"Dysfonction érectile",s:{edsex:3,humtriste:1},f:"dysfonction-erectile",u:0,n:"Glycémie, bilan lipidique, testostérone selon contexte, évaluation cardiovasculaire."},
+// Neuro
+{id:"s-avc",t:"AVC ou AIT",s:{deficit:3,aphasie:3,paralfac:2,vertige:1,diplopie:1,bav:1,confus:1,marche:1},f:"ait-avc",u:2,n:"15 immédiatement (FAST), noter l'heure de début."},
+{id:"s-hsa",t:"Hémorragie méningée",s:{cephbrut:3,raideur:2,nausee:2,photophob:1,confus:1,convuls:1},f:"cephalee-alarme",u:2,n:"15 : scanner cérébral en urgence."},
+{id:"s-migr",t:"Migraine",s:{cephal:3,nausee:2,photophob:2,aphasie:1,paresth:1,bav:1},f:"migraine",u:0,n:"Diagnostic clinique (critères IHS) ; examen neurologique normal."},
+{id:"s-tension",t:"Céphalée de tension",s:{cephal:3,anxiete:1,insomnie:1,cervic:1},f:"migraine",u:0,n:"Céphalée en étau, bilatérale, sans aggravation à l'effort."},
+{id:"s-horton",t:"Maladie de Horton",s:{cephal:3,bav:3,ceintures:2,fievre:1,amaig:1,asthenie:1,dfaciale:1,diplopie:1},f:"ppr-horton",u:2,n:"> 50 ans : VS, CRP ; troubles visuels = corticoïdes en urgence."},
+{id:"s-htic",t:"Hypertension intracrânienne (tumeur, hématome)",s:{cephal:3,nausee:2,diplopie:2,confus:1,deficit:1,convuls:1,bav:1},f:"cephalee-alarme",u:2,n:"Céphalée progressive matinale, vomissements : imagerie cérébrale en urgence."},
+{id:"s-epil",t:"Crise d'épilepsie",s:{convuls:3,confus:2,syncope:1},f:"epilepsie",u:1,n:"Glycémie, ionogramme, imagerie cérébrale, EEG après une première crise."},
+{id:"s-parkinson",t:"Maladie de Parkinson",s:{tremb:3,akinesie:3,marche:2,chute:1,constip:1,humtriste:1,hypoTA:1},f:"parkinson",u:0,n:"Avis neurologique ; éliminer une cause médicamenteuse."},
+{id:"s-tremb-ess",t:"Tremblement essentiel",s:{tremb:3},f:"parkinson",u:0,n:"Tremblement d'attitude bilatéral, souvent familial."},
+{id:"s-alz",t:"Troubles cognitifs (Alzheimer et apparentés)",s:{memoire:3,confus:1,chute:1,humtriste:1,agitation:1,amaig:1},f:"tnc",u:0,n:"MMSE, bilan biologique, imagerie cérébrale, consultation mémoire."},
+{id:"s-confusion",t:"Confusion aiguë de la personne âgée",s:{confus:3,agitation:2,chute:1,fievre:1,globe:1,constip:1,deshyd:1},f:"confusion",u:1,n:"Rechercher infection, médicaments, rétention, fécalome, troubles ioniques."},
+{id:"s-hsd",t:"Hématome sous-dural chronique",s:{confus:2,memoire:2,cephal:2,marche:2,chute:2,deficit:1},f:"confusion",u:1,n:"Scanner cérébral (sujet âgé, chute, anticoagulants)."},
+{id:"s-vppb",t:"Vertige positionnel paroxystique bénin",s:{vertige:3,nausee:1},f:"vppb",u:0,n:"Manœuvre de Dix-Hallpike ; manœuvre libératoire."},
+{id:"s-nevrite",t:"Névrite vestibulaire",s:{vertige:3,nausee:3,marche:1},f:"vppb",u:0,n:"Vertige prolongé sans signe neurologique ni surdité (HINTS périphérique)."},
+{id:"s-meniere",t:"Maladie de Ménière",s:{vertige:3,acouph:3,hypoac:3,nausee:1},f:null,u:0,n:"Audiogramme, avis ORL."},
+{id:"s-bell",t:"Paralysie faciale périphérique a frigore",s:{paralfac:3,otalgie:1},f:null,u:1,n:"Corticoïde dans les 72 h ; éliminer zona et Lyme."},
+{id:"s-ccarpien",t:"Syndrome du canal carpien",s:{paresth:3,dneuro:1},f:null,u:0,n:"Paresthésies nocturnes des 3 premiers doigts ; EMG si doute ou avant chirurgie."},
+{id:"s-polyneuro",t:"Polyneuropathie",s:{paresth:3,dneuro:2,marche:2,ulcerpeau:1},f:null,u:0,n:"Glycémie, HbA1c, B12, TSH, bilan hépatique, alcool ; EMG."},
+{id:"s-gbs",t:"Syndrome de Guillain-Barré",s:{paresth:3,faibprox:3,marche:2,dyspnee:1},f:null,u:2,n:"Déficit ascendant rapide, aréflexie : urgences."},
+{id:"s-queue",t:"Syndrome de la queue de cheval",s:{anossel:3,radic:2,globe:2,lombalg:2,incont:2},f:"sciatique",u:2,n:"IRM et avis neurochirurgical en urgence."},
+{id:"s-sep",t:"Sclérose en plaques",s:{paresth:2,bav:2,diplopie:2,deficit:2,marche:1,asthenie:1},f:null,u:1,n:"Avis neurologique, IRM cérébrale et médullaire."},
+{id:"s-myasth",t:"Myasthénie",s:{diplopie:3,faibprox:2,dysphagie:2,dysphonie:1},f:null,u:1,n:"Faiblesse fluctuante, ptosis ; anticorps anti-RACh."},
+// Locomoteur
+{id:"s-lombcom",t:"Lombalgie commune",s:{lombalg:3},f:"lombalgie",u:0,n:"Pas d'imagerie en l'absence de drapeau rouge."},
+{id:"s-sciat",t:"Lombosciatique par hernie discale",s:{radic:3,lombalg:2,paresth:1},f:"sciatique",u:0,n:"Imagerie si déficit, hyperalgie ou échec à 6-8 semaines."},
+{id:"s-cle",t:"Canal lombaire étroit",s:{radic:2,claud:2,lombalg:2,marche:1},f:"sciatique",u:0,n:"Claudication neurologique soulagée par la flexion ; IRM si chirurgie envisagée."},
+{id:"s-spa",t:"Spondyloarthrite",s:{lombalg:3,raidmat:3,monoarth:1,polyarth:1,oeilrouge:1,squames:1,diarr:1},f:"spondyloarthrite",u:0,n:"Lombalgie inflammatoire < 45 ans ; HLA-B27, IRM sacro-iliaque, avis rhumatologique."},
+{id:"s-spondylo",t:"Spondylodiscite ou métastase rachidienne",s:{lombalg:3,fievre:2,amaig:2,sueurs:1},f:"lombalgie",u:1,n:"CRP, IRM rachidienne."},
+{id:"s-tassement",t:"Tassement vertébral ostéoporotique",s:{lombalg:3,"fracture-fr":3,chute:1},f:"osteoporose",u:0,n:"Radiographie ; ostéodensitométrie et bilan phosphocalcique."},
+{id:"s-pr",t:"Polyarthrite rhumatoïde",s:{polyarth:3,raidmat:3,asthenie:1,amaig:1},f:"polyarthrite",u:1,n:"CRP, facteur rhumatoïde, anti-CCP, radiographies ; rhumatologue rapidement."},
+{id:"s-ppr",t:"Pseudo-polyarthrite rhizomélique",s:{ceintures:3,raidmat:3,asthenie:1,amaig:1,fievre:1,myalg:1},f:"ppr-horton",u:1,n:"> 50 ans, VS et CRP élevées ; rechercher un Horton."},
+{id:"s-goutte",t:"Crise de goutte",s:{monoarth:3},f:"goutte",u:0,n:"1re métatarsophalangienne ; uricémie à distance, ponction si doute."},
+{id:"s-artsept",t:"Arthrite septique",s:{monoarth:3,fievre:3,frissons:1},f:null,u:2,n:"Ponction articulaire avant antibiotique, urgences."},
+{id:"s-coiffe",t:"Tendinopathie de la coiffe des rotateurs",s:{epaule:3},f:"epaule",u:0,n:"Arc douloureux, mobilité passive conservée."},
+{id:"s-capsulite",t:"Capsulite rétractile",s:{epaule:3,raidmat:1},f:"epaule",u:0,n:"Perte de la mobilité passive (rotation externe) ; diabète."},
+{id:"s-arthrose",t:"Arthrose (genou, hanche)",s:{genou:3},f:"gonarthrose",u:0,n:"Douleur mécanique ; radiographie en charge si doute."},
+{id:"s-entorse-genou",t:"Entorse ou lésion méniscale du genou",s:{genou:3},f:"genou-trauma",u:0,n:"Règles d'Ottawa ; tiroir antérieur, Lachman."},
+{id:"s-entorse",t:"Entorse ou fracture de la cheville",s:{cheville:3},f:"entorse-cheville",u:0,n:"Règles d'Ottawa pour la radiographie."},
+{id:"s-fibro",t:"Fibromyalgie",s:{douldiff:3,asthenie:2,insomnie:2,humtriste:1,anxiete:1,myalg:1},f:null,u:0,n:"Diagnostic d'élimination : NFS, CRP, TSH, CPK normales."},
+{id:"s-myostat",t:"Myopathie (statines, hypothyroïdie)",s:{myalg:3,faibprox:2,asthenie:1},f:"dyslip",u:0,n:"CPK, TSH ; arrêt de la statine si CPK > 5 N."},
+{id:"s-nevcerv",t:"Névralgie cervicobrachiale",s:{cervic:3,paresth:2,dneuro:1},f:null,u:0,n:"Imagerie si déficit, signes de myélopathie ou échec."},
+{id:"s-osteop",t:"Ostéoporose",s:{"fracture-fr":3,chute:1},f:"osteoporose",u:0,n:"Ostéodensitométrie ; éliminer une ostéoporose secondaire et un myélome."},
+// Peau
+{id:"s-urticaire",t:"Urticaire",s:{urtic:3,prurit:2},f:"urticaire",u:0,n:"Antihistaminique H1 ; rechercher des signes d'anaphylaxie."},
+{id:"s-da",t:"Dermatite atopique ou eczéma",s:{eczema:3,prurit:3},f:"dermatite-atopique",u:0,n:"Émollients, dermocorticoïdes."},
+{id:"s-pso",t:"Psoriasis",s:{squames:3,prurit:1,polyarth:1},f:"psoriasis",u:0,n:"Clinique ; rechercher un rhumatisme psoriasique."},
+{id:"s-mycose",t:"Mycose cutanée",s:{squames:2,eczema:2,prurit:2,migrant:1},f:"mycose-cutanee",u:0,n:"Prélèvement mycologique si doute ou atteinte unguéale."},
+{id:"s-melanome",t:"Mélanome",s:{pigm:3},f:"lesion-pigmentee",u:1,n:"Dermatologue rapidement (critères ABCDE)."},
+{id:"s-ulcvein",t:"Ulcère veineux ou artériel",s:{ulcerpeau:3,oedeme:2,claud:1},f:"aomi",u:0,n:"IPS avant compression ; écho-Doppler."},
+{id:"s-pti",t:"Thrombopénie (PTI, hémopathie)",s:{purpura:3,epistax:2,metrorr:1,asthenie:1},f:"nfs-anomalies",u:1,n:"NFS en urgence ; purpura muqueux ou plaquettes < 20 G/L : urgences."},
+{id:"s-cholest-prurit",t:"Prurit de cause générale (cholestase, insuffisance rénale, hémopathie)",s:{prurit:3,ictere:2,sueurs:1,amaig:1,adeno:1},f:null,u:1,n:"NFS, bilan hépatique, créatinine, TSH, ferritine."},
+{id:"s-alopecie",t:"Effluvium télogène ou carence",s:{"chute-cheveux":3,asthenie:1,paleur:1},f:null,u:0,n:"Ferritine, TSH ; post-partum, fièvre ou stress 2-3 mois avant."},
+// ORL-ophtalmo
+{id:"s-conj",t:"Conjonctivite",s:{oeilrouge:3,secretion:3,prurit:1,rhinorr:1},f:"conjonctivite",u:0,n:"Vision normale, pas de douleur."},
+{id:"s-glauc",t:"Glaucome aigu par fermeture de l'angle",s:{oeilrouge:3,bav:3,cephal:2,nausee:2},f:"oeil-rouge",u:2,n:"Ophtalmologiste en urgence : œil dur, mydriase aréactive."},
+{id:"s-uveite",t:"Uvéite ou kératite",s:{oeilrouge:3,photophob:3,bav:2},f:"oeil-rouge",u:2,n:"Ophtalmologiste en urgence ; pas de corticoïde local sans examen."},
+{id:"s-dmla",t:"Atteinte rétinienne (DMLA, occlusion, décollement)",s:{bav:3},f:null,u:2,n:"Baisse brutale : ophtalmologiste en urgence."},
+{id:"s-cataracte",t:"Cataracte",s:{bav:3,chute:1},f:null,u:0,n:"Baisse progressive, éblouissement ; ophtalmologiste."},
+{id:"s-surdbrut",t:"Surdité brutale",s:{hypoac:3,acouph:2,vertige:1},f:"surdite-brutale",u:2,n:"ORL en urgence (< 48 h), audiogramme."},
+{id:"s-presbya",t:"Presbyacousie",s:{hypoac:3,acouph:2,memoire:1},f:null,u:0,n:"Audiogramme ; appareillage."},
+{id:"s-rhinall",t:"Rhinite allergique",s:{rhinorr:3,secretion:2,oeilrouge:1,toux:1,sibil:1},f:"rhinite-allergique",u:0,n:"Saisonnalité ; antihistaminiques, corticoïde nasal."},
+{id:"s-epistax",t:"Épistaxis",s:{epistax:3,htasev:1},f:"epistaxis",u:0,n:"Compression bidigitale 10 minutes ; INR si AVK."},
+{id:"s-ktorl",t:"Cancer des voies aérodigestives supérieures",s:{dysphonie:3,odyno:2,otalgie:2,adeno:2,dysphagie:2,amaig:1},f:null,u:1,n:"Fumeur, alcool : examen ORL rapide."},
+{id:"s-nodule",t:"Nodule thyroïdien ou goitre",s:{goitre:3,dysphagie:1,dysphonie:1},f:"nodule-thyroide",u:0,n:"TSH, échographie (EU-TIRADS)."},
+// Psy
+{id:"s-dep",t:"Épisode dépressif caractérisé",s:{humtriste:3,anhedonie:3,asthenie:2,insomnie:2,anorexie:1,amaig:1,idsuic:2,memoire:1},f:"depression",u:1,n:"PHQ-9 ; évaluer systématiquement le risque suicidaire."},
+{id:"s-suic",t:"Crise suicidaire",s:{idsuic:3,humtriste:2,anhedonie:1,"alcool-sign":1,agitation:1},f:"suicide",u:2,n:"Évaluation RUD ; 3114 ; hospitalisation si urgence élevée."},
+{id:"s-tag",t:"Trouble anxieux généralisé",s:{anxiete:3,insomnie:2,asthenie:1,tachy:1,palpit:1,myalg:1},f:"tag",u:0,n:"GAD-7 ; éliminer hyperthyroïdie, caféine, alcool."},
+{id:"s-panic",t:"Trouble panique",s:{panique:3,palpit:2,dyspnee:2,paresth:1,dthor:1,anxiete:1},f:"tag",u:0,n:"Éliminer une cause organique au premier épisode."},
+{id:"s-insom",t:"Insomnie chronique",s:{insomnie:3,asthenie:1,anxiete:1},f:"insomnie",u:0,n:"Agenda du sommeil ; TCC de l'insomnie en 1re intention."},
+{id:"s-psychose",t:"Épisode psychotique",s:{halluc:3,agitation:2,insomnie:1},f:null,u:2,n:"Avis psychiatrique urgent ; toxiques."},
+{id:"s-manie",t:"Épisode maniaque (trouble bipolaire)",s:{agitation:3,insomnie:2,halluc:1},f:null,u:2,n:"Réduction du besoin de sommeil, euphorie ou irritabilité : avis psychiatrique."},
+{id:"s-alcool",t:"Trouble de l'usage de l'alcool",s:{"alcool-sign":3,tremb:2,chute:1,insomnie:1,hepatomeg:1,humtriste:1,anxiete:1},f:"alcool",u:0,n:"AUDIT-C, GGT, VGM, transaminases."},
+{id:"s-sevrage",t:"Sevrage alcoolique",s:{"alcool-sign":3,tremb:3,agitation:2,halluc:2,convuls:2,tachy:1,confus:1},f:"alcool",u:2,n:"Benzodiazépine, vitamine B1 ; delirium tremens : urgence."},
+{id:"s-tca",t:"Trouble des conduites alimentaires",s:{tca:3,amaig:2,amenor:2,humtriste:1},f:null,u:1,n:"IMC, kaliémie, ECG ; prise en charge spécialisée."},
+// Gynéco-obstétrique
+{id:"s-geu",t:"Grossesse extra-utérine",s:{dpelv:3,metrorr:3,amenor:3,syncope:1,hypoTA:1},f:"metrorragies-t1",u:2,n:"β-hCG et échographie pelvienne en urgence."},
+{id:"s-fcs",t:"Fausse couche",s:{metrorr:3,amenor:2,dpelv:2},f:"metrorragies-t1",u:1,n:"β-hCG, échographie pelvienne."},
+{id:"s-salping",t:"Infection génitale haute",s:{dpelv:3,fievre:2,leucor:2,metrorr:1},f:"ist",u:1,n:"Douleur à la mobilisation utérine ; PCR IST, β-hCG."},
+{id:"s-torsann",t:"Torsion d'annexe ou kyste ovarien compliqué",s:{dpelv:3,nausee:2,dabdo:2},f:null,u:2,n:"Échographie pelvienne en urgence."},
+{id:"s-grossesse",t:"Grossesse",s:{amenor:3,"nvg-sign":2,nausee:2,asthenie:1,pollak:1},f:"suivi-grossesse",u:0,n:"β-hCG."},
+{id:"s-nvg",t:"Nausées et vomissements gravidiques",s:{"nvg-sign":3,nausee:2,amenor:1,deshyd:1},f:"nvg",u:0,n:"Score PUQE, poids, cétonurie."},
+{id:"s-preecl",t:"Prééclampsie",s:{"grossesse-hta":3,htasev:3,cephal:2,bav:2,oedeme:2,depig:2},f:"hta-grossesse",u:2,n:"PA, protéinurie ; urgence obstétricale."},
+{id:"s-endomet",t:"Endométriose",s:{dysmen:3,dpelv:2,metrorr:1},f:"endometriose",u:0,n:"Échographie pelvienne par un échographiste référent, IRM."},
+{id:"s-fibrome",t:"Fibrome ou polype utérin",s:{metrorr:3,dysmen:2,paleur:1,pollak:1},f:null,u:0,n:"Échographie pelvienne, NFS, ferritine."},
+{id:"s-ktendom",t:"Cancer de l'endomètre",s:{metrorr:3},f:null,u:1,n:"Saignement après la ménopause : échographie pelvienne, biopsie."},
+{id:"s-vagin",t:"Vaginite (mycose, vaginose, trichomonas)",s:{leucor:3,prurit:2,brulmict:1},f:"vaginite",u:0,n:"Examen au spéculum, pH, prélèvement si doute ou récidive."},
+{id:"s-ktsein",t:"Cancer du sein",s:{seinmasse:3,adeno:2,amaig:1},f:"depistage-col-sein",u:1,n:"Mammographie et échographie rapidement."},
+{id:"s-mastite",t:"Mastite de l'allaitement",s:{seinmasse:2,fievre:3,erytheme:2},f:"mastite",u:0,n:"Poursuivre l'allaitement ; antibiotique si pas d'amélioration en 24 h."},
+{id:"s-menop",t:"Ménopause",s:{bouffees:3,amenor:3,insomnie:1,humtriste:1,sueurs:1},f:"menopause",u:0,n:"Diagnostic clinique après 50 ans (12 mois d'aménorrhée)."},
+{id:"s-sopk",t:"Syndrome des ovaires polykystiques",s:{hirsut:3,amenor:2,metrorr:1},f:null,u:0,n:"Critères de Rotterdam : testostérone, échographie, éliminer les autres causes."},
+{id:"s-hprl",t:"Hyperprolactinémie",s:{galacto:3,amenor:3,cephal:1,bav:1},f:null,u:0,n:"Prolactinémie, β-hCG, TSH ; médicaments ; IRM hypophysaire."},
+// Endocrino-métabolique
+{id:"s-hyperthy",t:"Hyperthyroïdie",s:{thermophob:3,amaig:2,palpit:2,tachy:2,tremb:2,diarr:1,anxiete:1,insomnie:1,exopht:2,goitre:1,sueurs:1,"chute-cheveux":1},f:"hyperthyroidie",u:1,n:"TSH, T4 libre, anticorps anti-récepteurs de la TSH."},
+{id:"s-hypothy",t:"Hypothyroïdie",s:{frilosite:3,asthenie:2,constip:1,humtriste:1,memoire:1,myalg:1,"chute-cheveux":1},f:"hypothyroidie",u:0,n:"TSH."},
+{id:"s-diab",t:"Diabète déséquilibré ou inaugural",s:{polyuro:3,amaig:2,asthenie:2,deshyd:1,leucor:1},f:"dt2",u:1,n:"Glycémie, HbA1c, cétonurie ou cétonémie."},
+{id:"s-acido",t:"Acidocétose diabétique",s:{polyuro:3,nausee:2,dabdo:2,dyspnee:2,deshyd:2,confus:2,amaig:1},f:"dt2",u:2,n:"Glycémie capillaire et cétonémie : urgence."},
+{id:"s-hypogly",t:"Hypoglycémie",s:{"hypogly-sign":3,confus:2,convuls:1,agitation:1},f:"hypoglycemie",u:2,n:"Glycémie capillaire ; resucrage, glucagon si troubles de conscience."},
+{id:"s-hypercalc",t:"Hypercalcémie",s:{polyuro:2,constip:2,confus:2,nausee:2,asthenie:2,deshyd:1},f:null,u:1,n:"Calcémie corrigée, PTH ; > 3,5 mmol/L : urgence."},
+{id:"s-hyponat",t:"Hyponatrémie",s:{confus:3,nausee:2,chute:2,convuls:1,cephal:1},f:null,u:1,n:"Natrémie ; thiazidiques, ISRS, potomanie, SIADH."},
+{id:"s-insurr",t:"Insuffisance surrénale",s:{asthenie:3,hypoTA:2,amaig:2,nausee:2,dabdo:1},f:"corticotherapie",u:2,n:"Arrêt brutal de corticoïdes ; cortisol, ionogramme ; crise : hydrocortisone IV."},
+{id:"s-anemie",t:"Anémie",s:{paleur:3,asthenie:3,dyspnee:2,tachy:2,palpit:1,"chute-cheveux":1,"dthor-eff":1},f:"anemie",u:1,n:"NFS, réticulocytes, ferritine ; rechercher un saignement."},
+{id:"s-lymphome",t:"Lymphome",s:{adeno:3,sueurs:3,amaig:2,fievre:2,prurit:2,splenomeg:2,asthenie:1},f:"adenopathie",u:1,n:"NFS, LDH, imagerie ; biopsie ganglionnaire."},
+{id:"s-leuc",t:"Leucémie aiguë",s:{paleur:2,purpura:2,fievre:2,adeno:2,splenomeg:2,asthenie:2,boiterie:1,epistax:1},f:"nfs-anomalies",u:2,n:"NFS en urgence : cytopénies, blastes."},
+{id:"s-denut",t:"Dénutrition",s:{amaig:3,anorexie:3,asthenie:2,chute:1,faibprox:1},f:"denutrition",u:0,n:"Poids, IMC, albumine ; critères HAS 2021."},
+{id:"s-cancer",t:"Cancer (altération de l'état général)",s:{amaig:3,anorexie:2,asthenie:2,sueurs:1,adeno:1,fievre:1,paleur:1},f:null,u:1,n:"Examen complet, NFS, CRP, bilan hépatique, calcémie ; imagerie orientée."},
+{id:"s-chutes",t:"Chutes de la personne âgée",s:{chute:3,marche:2,hypoTA:2,bav:1,memoire:1,faibprox:1},f:"chutes",u:0,n:"Test « Timed Up and Go », revue des médicaments, PA couché-debout."},
+// Pédiatrie et nouveau-né
+{id:"s-fievre-nrs",t:"Fièvre du nourrisson < 3 mois (infection bactérienne à éliminer)",s:{fievnour:3,refusalim:2,pleurs:1},f:"fievre-nrs",u:2,n:"Avant 3 mois : urgences pédiatriques."},
+{id:"s-coliques",t:"Coliques du nourrisson",s:{pleurs:3,ballon:1},f:"pleurs-nn",u:0,n:"Examen normal, bonne croissance ; réassurance."},
+{id:"s-invag",t:"Invagination intestinale aiguë",s:{pleurs:3,nausee:2,rectorr:2,paleur:2,refusalim:1},f:"pleurs-nn",u:2,n:"Accès de pleurs paroxystiques avec pâleur : échographie en urgence."},
+{id:"s-rgonn",t:"Régurgitations ou RGO du nourrisson",s:{regurg:3,pleurs:1,refusalim:1},f:"rgo-nn",u:0,n:"Réassurance si croissance normale."},
+{id:"s-pylore",t:"Sténose du pylore",s:{regurg:3,nausee:3,refusalim:2,deshyd:2},f:"rgo-nn",u:2,n:"Vomissements en jet entre 3 et 6 semaines : échographie."},
+{id:"s-aplv",t:"Allergie aux protéines de lait de vache",s:{regurg:2,pleurs:2,eczema:2,diarr:2,refusalim:2,rectorr:1,urtic:1},f:"alimentation-nn",u:0,n:"Éviction diagnostique, avis pédiatrique."},
+{id:"s-ictnn",t:"Ictère du nouveau-né",s:{"ictere-nn-s":3,refusalim:1},f:"ictere-nn",u:1,n:"Bilirubinomètre transcutané ; ictère < 24 h ou selles décolorées : urgence."},
+{id:"s-deshyd-enf",t:"Déshydratation de l'enfant",s:{deshyd:3,diarr:2,nausee:2,refusalim:2,fievnour:1},f:"gea",u:2,n:"Perte de poids ; > 10 % : hospitalisation."},
+{id:"s-synov",t:"Synovite aiguë transitoire de hanche",s:{boiterie:3,rhinorr:1},f:null,u:0,n:"Enfant de 3 à 8 ans apyrétique ; échographie, contrôle à 48-72 h."},
+{id:"s-osteoart",t:"Arthrite septique ou ostéomyélite de l'enfant",s:{boiterie:3,fievre:3,fievnour:2,monoarth:2},f:null,u:2,n:"Urgences pédiatriques : CRP, échographie, ponction."},
+{id:"s-convfeb",t:"Convulsion fébrile",s:{convuls:3,fievnour:3,fievre:2},f:"epilepsie",u:1,n:"6 mois à 5 ans ; crise simple : rechercher la cause de la fièvre, éliminer une méningite."}
+];
+
 </script>
 <script>
 {
@@ -1942,6 +2354,8 @@ const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerC
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=store.get("algo-favs",[]), filt=store.get("algo-filt","all"), weight=store.get("algo-poids",""), scat=store.get("algo-scat","all");
 const byId=Object.fromEntries(FICHES.map(f=>[f.id,f])), scById=Object.fromEntries(SCORES.map(s=>[s.id,s])), otById=Object.fromEntries(OUTILS.map(o=>[o.id,o]));
+const sgById=Object.fromEntries(SIGNES.map(s=>[s.id,s])), syById=Object.fromEntries(SYND.map(y=>[y.id,y]));
+let sel=[], semMode=store.get("algo-sem","ori"), semAll=false;
 const otTxt=o=>o.t+" "+o.k+" "+o.blocks.map(b=>(b.h||"")+" "+(b.rows||[]).flat().join(" ")+" "+(b.items||[]).join(" ")).join(" ");
 const words=s=>norm(s).split(/\s+/).filter(Boolean);
 const match=(txt,ws)=>{const t=norm(txt);return ws.every(w=>t.includes(w));};
@@ -1963,7 +2377,8 @@ function list(){
   let body="";
   const scs=ws.length?SCORES.filter(s=>match(s.t+" "+s.k,ws)):[];
   const ots=ws.length?OUTILS.filter(o=>match(otTxt(o),ws)):[];
-  if(!fs.length&&!scs.length&&!ots.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
+  const sgs=ws.length?SIGNES.filter(s=>match(s.t,ws)):[];
+  if(!fs.length&&!scs.length&&!ots.length&&!sgs.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
   if(ws.length&&fs.length){ body+=`<h2>Fiches · ${fs.length}</h2><ul class="list">${fs.map(row).join("")}</ul>`; }
   else for(const [k,v] of Object.entries(SP)){
     const g=fs.filter(f=>f.sp===k); if(!g.length) continue;
@@ -1971,12 +2386,14 @@ function list(){
   }
   if(scs.length) body+=`<h2>Scores · ${scs.length}</h2><ul class="list">${scs.map(srow).join("")}</ul>`;
   if(ots.length) body+=`<h2>Outils · ${ots.length}</h2><ul class="list">${ots.map(orow).join("")}</ul>`;
+  if(sgs.length) body+=`<h2>Signes · ${sgs.length}</h2><ul class="list">${sgs.map(sgrow).join("")}</ul>`;
   app.innerHTML=`<div class="chips" role="toolbar" aria-label="Spécialités">${chips}</div>${body}
   <p class="warnbox">${FICHES.length} fiches et ${SCORES.length} scores. Aide à la décision destinée aux professionnels de santé : elle ne remplace pas le jugement clinique. Vérifiez la source, les contre-indications, les interactions et l'adaptation à la fonction rénale. Contenu vérifié le 20 décembre 2026 ; chaque fiche indique son niveau de relecture.</p>`;
 }
 const row=f=>{const v=SP[f.sp];return `<li><div class="rw"><button class="item" data-id="${f.id}"><span class="dot" style="background:${v[1]}"></span><span class="tt">${esc(f.t)}${filt==="all"||filt==="fav"?`<span class="sp">${esc(v[0])}</span>`:""}</span></button><button class="star" data-star="${f.id}" aria-pressed="${favs.includes(f.id)}" aria-label="Favori : ${esc(f.t)}">★</button></div></li>`;};
 const VL={fr:["Recommandé en France","HAS ou société savante française"],eu:["Reco. européenne","Recommandation européenne ou internationale"],ou:["Outil validé","Validé dans la littérature, sans recommandation française qui le cite"]};
 const badge=s=>SVAL[s.id]?`<span class="vb ${SVAL[s.id][0]}">${VL[SVAL[s.id][0]][0]}</span>`:"";
+const sgrow=s=>`<li><div class="rw"><button class="item" data-sg="${s.id}"><span class="dot circ"></span><span class="tt">${esc(s.t)}<span class="sp">${esc(SSYS[s.sys])}</span></span></button></div></li>`;
 const orow=o=>`<li><div class="rw"><button class="item" data-ot="${o.id}"><span class="dot tri"></span><span class="tt">${esc(o.t)}<span class="sp">Outil de référence</span></span></button><button class="star" data-star="${"o:"+o.id}" aria-pressed="${favs.includes("o:"+o.id)}" aria-label="Favori : ${esc(o.t)}">★</button></div></li>`;
 const srow=s=>`<li><div class="rw"><button class="item" data-sc="${s.id}"><span class="dot sq"></span><span class="tt">${esc(s.t)}<span class="sp">${badge(s)} ${esc(SCAT[s.cat])}</span></span></button><button class="star" data-star="${"s:"+s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori : ${esc(s.t)}">★</button></div></li>`;
 
@@ -2088,6 +2505,63 @@ function outil(id){
   app.innerHTML=h;
 }
 
+/* ---------- Sémiologie ---------- */
+const UL=[["","Prise en charge en ville"],["u1","Avis rapide"],["u2","Urgence"]];
+function rank(){
+  if(!sel.length) return [];
+  return SYND.map(y=>{const ks=Object.keys(y.s), m=sel.filter(k=>y.s[k]), sw=m.reduce((t,k)=>t+y.s[k],0), tot=ks.reduce((t,k)=>t+y.s[k],0);
+    return {y,m,k:m.length,sw,cov:sw/tot,miss:ks.filter(k=>!sel.includes(k)&&y.s[k]>=2).sort((a,b)=>y.s[b]-y.s[a]).slice(0,4)};})
+   .filter(r=>r.k&&(r.sw>=2||sel.length===1)).sort((a,b)=>b.k-a.k||b.sw-a.sw||b.cov-a.cov||b.y.u-a.y.u);
+}
+function semio(){
+  view="semio"; setTabs("semio"); chrome(false,"Chercher un signe : fièvre, toux, ictère…");
+  const ws=words(q.value.trim());
+  let h=`<div class="seg" role="tablist"><button role="tab" data-sem="ori" aria-selected="${semMode==="ori"}">Orientation</button><button role="tab" data-sem="rep" aria-selected="${semMode==="rep"}">Répertoire des signes</button></div>`;
+  const hits=ws.length?SIGNES.filter(s=>match(s.t+" "+s.d,ws)).sort((a,b)=>match(b.t,ws)-match(a.t,ws)):SIGNES;
+  if(semMode==="rep"){
+    let body="";
+    for(const [k,l] of Object.entries(SSYS)){ const g=hits.filter(s=>s.sys===k); if(g.length) body+=`<h2>${esc(l)} · ${g.length}</h2><ul class="list">${g.map(sgrow).join("")}</ul>`; }
+    app.innerHTML=h+(body||`<p class="empty">Aucun signe ne correspond.</p>`); return;
+  }
+  h+=`<p class="snote">Saisissez les signes présents (recherche en haut, ou par appareil ci-dessous). Les syndromes sont classés selon le nombre de signes qu'ils expliquent et leur valeur d'orientation. C'est une aide à la réflexion, pas un diagnostic.</p>`;
+  h+=`<div class="selbox">${sel.length?sel.map(k=>`<button class="chip on" data-rm="${k}" aria-label="Retirer ${esc(sgById[k].t)}">${esc(sgById[k].t)} ✕</button>`).join("")+`<button class="lnk" data-clr>Tout effacer</button>`:`<span class="mut">Aucun signe saisi.</span>`}</div>`;
+  if(ws.length){
+    const ad=hits.filter(s=>!sel.includes(s.id)).slice(0,12);
+    h+=`<h2>Ajouter un signe</h2>`+(ad.length?`<div class="addl">${ad.map(s=>`<button class="chip" data-add="${s.id}">+ ${esc(s.t)}</button>`).join("")}</div>`:`<p class="empty">Aucun signe ne correspond.</p>`);
+  }
+  const R=rank();
+  if(sel.length){
+    const shown=semAll?R:R.slice(0,10);
+    h+=`<h2>Syndromes et pathologies à évoquer · ${R.length}</h2>`;
+    h+=R.length?`<ol class="rlist">${shown.map(r=>`<li class="rc">
+      <div class="rh"><b>${esc(r.y.t)}</b>${r.y.u?`<span class="ub ${UL[r.y.u][0]}">${UL[r.y.u][1]}</span>`:""}</div>
+      <p class="rm">Explique ${r.k} signe${r.k>1?"s":""} sur ${sel.length} : ${r.m.map(k=>esc(sgById[k].t.toLowerCase())).join(", ")}.</p>
+      ${r.miss.length?`<p class="rm">À rechercher : ${r.miss.map(k=>`<button class="lnk" data-add="${k}">${esc(sgById[k].t.toLowerCase())}</button>`).join(", ")}.</p>`:""}
+      ${r.y.n?`<p class="rn">${esc(r.y.n)}</p>`:""}
+      ${r.y.f&&byId[r.y.f]?`<button class="pill" data-id="${r.y.f}">Fiche : ${esc(byId[r.y.f].t)}</button>`:""}
+    </li>`).join("")}</ol>`+(R.length>10&&!semAll?`<button class="again ghost" data-more>Afficher les ${R.length-10} autres</button>`:""):`<p class="empty">Aucun syndrome ne correspond à cette association.</p>`;
+    if(R.some(r=>r.y.u===2&&r.k>=2)) h+=`<p class="warnbox al">Au moins une urgence figure parmi les hypothèses : recherchez d'abord les signes de gravité.</p>`;
+  }
+  if(!ws.length){
+    h+=`<h2>Signes par appareil</h2>`;
+    for(const [k,l] of Object.entries(SSYS)){ const g=SIGNES.filter(s=>s.sys===k); h+=`<details class="dt"><summary>${esc(l)} <span class="mut">· ${g.length}</span></summary><div class="addl">${g.map(s=>`<button class="chip" data-add="${s.id}" aria-pressed="${sel.includes(s.id)}">${esc(s.t)}</button>`).join("")}</div></details>`; }
+  }
+  app.innerHTML=h;
+}
+function signe(id){
+  const s=sgById[id]; if(!s) return semio();
+  view="signe"; setTabs("semio"); chrome(true);
+  const ys=SYND.filter(y=>y.s[id]).sort((a,b)=>b.s[id]-a.s[id]||b.u-a.u);
+  let h=`<div class="fh"><div style="flex:1"><span class="tag"><span class="dot circ"></span>${esc(SSYS[s.sys])}</span><h3>${esc(s.t)}</h3></div></div>`;
+  h+=`<div class="blk"><h4>Définition et caractérisation</h4><p>${esc(s.d)}</p></div>`;
+  h+=`<div class="blk"><h4>Principales causes</h4><ul class="bl">${s.c.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;
+  if(s.a) h+=`<p class="warnbox al"><b>Signes d'alarme :</b> ${esc(s.a)}</p>`;
+  h+=`<button class="again" data-add="${s.id}" data-go="1">${sel.includes(s.id)?"Déjà dans l'orientation : voir":"Ajouter à l'orientation diagnostique"}</button>`;
+  if(ys.length) h+=`<div class="rel"><h4>Syndromes où ce signe oriente</h4><ul class="list">${ys.map(y=>`<li><div class="rw"><span class="item st"><span class="dot" style="background:${["#2b8a3e","#e67700","#c92a2a"][y.u]}"></span><span class="tt">${esc(y.t)}<span class="sp">${["Signe possible","Signe fréquent","Signe évocateur"][y.s[id]-1]}${y.u?" · "+UL[y.u][1]:""}</span></span></span>${y.f&&byId[y.f]?`<button class="pill sm" data-id="${y.f}">Fiche</button>`:""}</div></li>`).join("")}</ul></div>`;
+  h+=`<p class="ver">Synthèse sémiologique d'après les référentiels des collèges d'enseignants et les recommandations citées dans les fiches liées. À confronter à l'examen clinique.</p>`;
+  app.innerHTML=h;
+}
+
 /* ---------- Routage ---------- */
 const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
 addEventListener("resize",hh);
@@ -2095,6 +2569,8 @@ function route(){ hh();
   const hsh=decodeURIComponent(location.hash.slice(1));
   if(hsh==="scores"){ cur=null; scores(); }
   else if(hsh==="outils"){ cur=null; outils(); }
+  else if(hsh==="semio"){ cur=null; semio(); }
+  else if(hsh.startsWith("signe-")&&sgById[hsh.slice(6)]){ cur=null; signe(hsh.slice(6)); }
   else if(hsh.startsWith("outil-")&&otById[hsh.slice(6)]){ cur=null; outil(hsh.slice(6)); }
   else if(hsh.startsWith("score-")&&scById[hsh.slice(6)]){ cur=null; score(hsh.slice(6)); }
   else if(byId[hsh]){ if(cur!==hsh){cur=hsh;path=[];tab="cat";} fiche(hsh); }
@@ -2110,6 +2586,15 @@ app.addEventListener("click",e=>{
   if(t.dataset.id){ go(t.dataset.id); return; }
   if(t.dataset.sc){ go("score-"+t.dataset.sc); return; }
   if(t.dataset.ot){ go("outil-"+t.dataset.ot); return; }
+  if(t.dataset.sg){ go("signe-"+t.dataset.sg); return; }
+  if(t.dataset.sem){ semMode=t.dataset.sem; store.set("algo-sem",semMode); semio(); return; }
+  if(t.dataset.add){ const k=t.dataset.add; if(t.dataset.go){ if(!sel.includes(k)) sel.push(k); semMode="ori"; q.value=""; go("semio"); return; }
+    if(sel.includes(k)&&t.getAttribute("aria-pressed")==="true") sel=sel.filter(x=>x!==k); else if(!sel.includes(k)) sel.push(k);
+    const open=[...document.querySelectorAll("details.dt")].map(d=>d.open), y=scrollY, hadQ=!!q.value; q.value=""; semAll=false; semio();
+    document.querySelectorAll("details.dt").forEach((d,i)=>d.open=!!open[i]); if(!hadQ) window.scrollTo(0,y); else q.focus(); return; }
+  if(t.dataset.rm){ sel=sel.filter(x=>x!==t.dataset.rm); semio(); return; }
+  if("clr" in t.dataset){ sel=[]; semAll=false; semio(); return; }
+  if("more" in t.dataset){ semAll=true; const y=scrollY; semio(); window.scrollTo(0,y); return; }
   if(t.dataset.jump){ const el=document.getElementById(t.dataset.jump); if(el) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-8,behavior:"smooth"}); return; }
   if(t.dataset.tab){ tab=t.dataset.tab; fiche(cur); return; }
   if(t.dataset.opt){ path.push(+t.dataset.opt); fiche(cur); return; }
@@ -2127,8 +2612,8 @@ app.addEventListener("input",e=>{ const el=e.target;
   if(el.id==="poids"){ weight=el.value; store.set("algo-poids",weight); const pos=el.selectionStart; fiche(cur); const p=$("#poids"); p.focus(); try{p.setSelectionRange(pos,pos)}catch(_){} return; }
   if(el.dataset.k&&el.inputMode==="decimal"){ const s=scById[location.hash.slice(7)]; const n=parseFloat(el.value.replace(",",".")); setV(s,el.dataset.k,isFinite(n)?n:undefined,el.value); }
 });
-q.addEventListener("input",()=>view==="scores"?scores():view==="outils"?outils():list());
-$("#back").addEventListener("click",()=>{ if(view==="score"){ const s=scById[location.hash.slice(7)]; go(s&&s.cat==="presc"?"outils":"scores"); } else go(view==="outil"?"outils":""); });
+q.addEventListener("input",()=>view==="scores"?scores():view==="outils"?outils():view==="semio"?semio():list());
+$("#back").addEventListener("click",()=>{ if(view==="score"){ const s=scById[location.hash.slice(7)]; go(s&&s.cat==="presc"?"outils":"scores"); } else go(view==="outil"?"outils":view==="signe"?"semio":""); });
 $("#home").addEventListener("click",()=>{ q.value=""; go(""); });
 document.querySelectorAll(".tb button").forEach(b=>b.addEventListener("click",()=>{ q.value=""; go(b.dataset.v==="fiches"?"":b.dataset.v); }));
 addEventListener("hashchange",route);
