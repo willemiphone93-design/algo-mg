@@ -94,6 +94,7 @@ h2{font-size:15px;color:var(--mut);margin:22px 0 6px;font-weight:700}
 .blk h4{margin:0 0 6px;font-size:15px;color:var(--pr)}
 .blk ul{margin:0;padding-left:20px}.blk li{margin:6px 0}
 .rel{margin-top:20px}.rel h4{margin:0 0 8px;font-size:15px;color:var(--mut)}
+a.pill{text-decoration:none;box-sizing:border-box}
 .pill{display:inline-block;border:1.5px solid var(--pr);color:var(--pr);background:var(--card);border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;font-size:15px;cursor:pointer;min-height:40px}
 .snote{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mut);margin:12px 0 0}
 .sform{margin-top:14px;display:flex;flex-direction:column;gap:10px}
@@ -2430,6 +2431,22 @@ const SSEM=[
 {id:"inflammatoire",t:"Syndrome inflammatoire biologique",k:"inflammatoire crp vs fibrinogène",s:["CRP élevée (augmente en 6-12 h, normalisation rapide)","VS accélérée, fibrinogène élevé","Anémie inflammatoire (ferritine normale ou haute), thrombocytose, hypoalbuminémie","Électrophorèse : hyper-alpha-2-globulinémie"],c:["Infections","Maladies inflammatoires (Horton, PPR, polyarthrite, MICI)","Cancers, lymphomes","Thrombose, nécrose tissulaire"],w:["Pic monoclonal à l'électrophorèse : myélome ou MGUS, avis spécialisé."],f:""}
 ];
 
+// Galeries de photos cliniques (DermNet, accès libre ; images non intégrées à l'app, ouvertes dans le navigateur).
+const PHOTOS={
+impetigo:[["Impétigo","https://dermnetnz.org/images/impetigo-images"]],
+gale:[["Gale","https://www.dermnetnz.org/topics/scabies-images/"]],
+zona:[["Zona","https://dermnetnz.org/topics/herpes-zoster-images"]],
+acne:[["Acné du visage","https://dermnetnz.org/topics/acne-face-images"]],
+"dermatite-atopique":[["Dermatite atopique","https://dermnetnz.org/images/atopic-dermatitis-images"]],
+psoriasis:[["Psoriasis en plaques","https://dermnetnz.org/topics/chronic-plaque-psoriasis-images/"]],
+urticaire:[["Urticaire","https://dermnetnz.org/topics/urticaria-images"]],
+"mycose-cutanee":[["Mycoses cutanées","https://dermnetnz.org/image-catalogue/fungal-skin-infection-images"],["Herpès circiné (tinea corporis)","https://dermnetnz.org/topics/tinea-corporis"],["Onychomycose","https://dermnetnz.org/topics/fungal-nail-infections/"]],
+"lesion-pigmentee":[["Mélanome superficiel extensif","https://dermnetnz.org/images/superficial-spreading-melanoma-images"],["Mélanome","https://dermnetnz.org/topics/melanoma"]],
+dhb:[["Érysipèle","https://dermnetnz.org/topics/erysipelas"],["Cellulite (dermohypodermite)","https://dermnetnz.org/images/cellulitis-images"]],
+lyme:[["Érythème migrant","https://dermnetnz.org/topics/erythema-migrans-images"]],
+"dermato-nn":[["Érythème fessier","https://www.dermnetnz.org/topics/napkin-dermatitis"],["Croûtes de lait","https://pro.dermnetnz.org/topics/cradle-cap"]]
+};
+
 </script>
 <script>
 {
@@ -2528,6 +2545,7 @@ function fiche(id){
   } else {
     h+=`<div class="blk"><h4>Suivi</h4>${ul(C.f)}</div>`;
   }
+  if(PHOTOS[f.id]) h+=`<div class="rel"><h4>📷 Photos cliniques</h4>${PHOTOS[f.id].map(([l,u])=>`<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}<p class="mut" style="font-size:13px;margin:6px 0 0">Galeries DermNet (en anglais), ouvertes dans le navigateur, avec réseau.</p></div>`;
   const rel=SCORES.filter(s=>s.src&&f.src.includes(s.src));
   if(rel.length) h+=`<div class="rel"><h4>Scores utiles</h4>${rel.map(s=>`<button class="pill" data-sc="${s.id}">${esc(s.t)}</button>`).join("")}</div>`;
   const yrs=f.src.map(k=>(String(SRC[k]?SRC[k][0]:"").match(/(19|20)\d{2}/g)||[]).map(Number)).flat(), ymax=yrs.length?Math.max(...yrs):0;
