@@ -156,6 +156,13 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .dt[open]{padding-bottom:10px}
 .item.st{cursor:default}.pill.sm{flex:none;align-self:center;margin-right:8px}
 .warnbox.al{border-color:var(--al);background:var(--albg)}
+.urgbtn{display:block;width:100%;text-align:left;background:#c92a2a;color:#fff;border:0;border-radius:14px;padding:14px 16px;font-size:18px;font-weight:700;margin:4px 0 12px;cursor:pointer}.urgbtn span{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:2px}
+.call15{display:block;text-align:center;background:#c92a2a;color:#fff;border-radius:14px;padding:16px;font-size:20px;font-weight:700;text-decoration:none;margin:6px 0 12px}
+.wt.big input{font-size:22px;width:110px;padding:10px}.ucard{border:2px solid #c92a2a33;border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--card)}.ucard h3{margin:0 0 8px;font-size:19px;color:#c92a2a}
+.ucard dl{margin:0}.ucard dt{font-size:13px;opacity:.75;margin-top:8px}.ucard dd{margin:2px 0 0;font-size:17px;font-weight:600}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}.ugrid button{min-height:58px;border-radius:12px;border:2px solid #c92a2a;background:var(--card);color:#c92a2a;font-size:16px;font-weight:700;cursor:pointer}
+.sy{font-size:13px;opacity:.8;margin:8px 0 0}.sy.old{opacity:1;color:#b35c00}
+details.rep{margin:14px 0}details.rep summary{cursor:pointer;font-size:14px;opacity:.8}details.rep textarea{width:100%;box-sizing:border-box;margin:8px 0;font:inherit;padding:8px;border-radius:10px;border:1px solid #8884}
 </style>
 </head>
 <body>
@@ -2353,6 +2360,76 @@ const SYND=[
 {id:"s-convfeb",t:"Convulsion fébrile",s:{convuls:3,fievnour:3,fievre:2},f:"epilepsie",u:1,n:"6 mois à 5 ans ; crise simple : rechercher la cause de la fièvre, éliminer une méningite."}
 ];
 
+// Mode urgence (20/12/2026) : doses reprises des fiches de l'app, contrôlées sur les sources citées.
+const SYN={
+pna:["pyelonephrite"],iu:["infection urinaire","cystite","pyelonephrite"],ivu:["infection urinaire"],ep:["embolie pulmonaire"],tvp:["thrombose veineuse"],mtev:["thrombose","embolie"],
+avc:["avc","accident vasculaire"],ait:["ait","accident ischemique transitoire"],hta:["hypertension","hta"],fa:["fibrillation atriale","fibrillation"],ic:["insuffisance cardiaque"],
+mrc:["maladie renale chronique","insuffisance renale"],irc:["insuffisance renale"],ira:["insuffisance renale aigue"],bpco:["bpco"],sca:["coronarien","sca"],idm:["infarctus","coronarien"],
+dt2:["diabete"],dt1:["diabete"],db:["diabete"],oma:["otite moyenne"],pac:["pneumonie"],ist:["ist","infection sexuellement"],mst:["ist","infection sexuellement"],geu:["grossesse extra","geu"],
+fcs:["fausse couche"],hbp:["prostate"],tag:["anxiete generalisee"],rgo:["reflux"],mici:["crohn","rectocolite"],aomi:["arteriopathie"],saos:["apnee"],lca:["ligament croise"],
+lch:["luxation congenitale"],ppr:["pseudo-polyarthrite"],pr:["polyarthrite rhumatoide"],spa:["spondylo"],vrs:["bronchiolite","vrs"],gea:["gastro-enterite"],tnc:["cognitif","alzheimer"],
+ains:["ains","anti-inflammatoire"],avk:["avk","inr"],aod:["anticoagul","aod"],ecbu:["ecbu"],tsh:["thyroid","tsh"],hba1c:["diabete","hba1c"],psa:["prostate","psa"],ivg:["ivg","contraception"],
+rhume:["rhinopharyngite","rhinite"],angine:["angine","pharyngite"],gastro:["gastro-enterite","gastro"],lumbago:["lombalgie"],tension:["hypertension","tension"],sucre:["diabete","glycemie","hypoglycemie"],
+pilule:["contraception","pilule"],regles:["regles","dysmenorrhee","menstru","metrorragie"],bebe:["nourrisson","nouveau-ne","enfant"],enceinte:["grossesse"],eczema:["eczema","dermatite"],boutons:["acne"],
+migraine:["cephalee","migraine"],cephalees:["cephalee"],mal:["douleur"],attaque:["avc"],palpitations:["palpitation","fibrillation"],malaise:["syncope","malaise","hypoglycemie"],
+allergie:["allergie","anaphylaxie","urticaire"],choc:["anaphylaxie","sepsis","choc"],convulsions:["convulsion","epilepsie","crise"],convulsion:["epilepsie","convulsion"],
+cancer:["depistage","cancer"],vaccin:["vaccin"],vaccins:["vaccin"],fievre:["fievre","febrile"],toux:["toux","pneumonie","bronch"],brulures:["cystite","reflux","brulure"]
+};
+const lev=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];};
+
+const URG=[
+ {id:"anaph",t:"Anaphylaxie",fiche:"anaphylaxie",c:w=>{const d=w>0?Math.min(0.01*w,0.5):null;return [
+  ["Adrénaline IM, face antérolatérale de la cuisse", d?`${fmtU(d)} mg, soit ${fmtU(d)} ml d'adrénaline 1 mg/ml non diluée`:"0,01 mg/kg (max 0,5 mg), ampoule 1 mg/ml non diluée"],
+  ["Stylo auto-injecteur", w>0?(w<7.5?"Non adapté sous 7,5 kg : ampoule":w<=25?"150 µg":"300 µg"):"150 µg de 7,5 à 25 kg, 300 µg au-delà"],
+  ["Répéter", "après 5 à 10 min si réponse insuffisante"],
+  ["Remplissage si hypotension", w>0?`${Math.round(20*w)} ml de sérum physiologique (20 ml/kg)`:"20 ml/kg de sérum physiologique"],
+  ["Position", "allongé jambes surélevées si malaise ; demi-assis si gêne respiratoire"],
+  ["Attention","Antihistaminiques et corticoïdes ne remplacent jamais l'adrénaline."]];}},
+ {id:"asthme",t:"Crise d'asthme",fiche:"asthme-enfant",c:w=>[
+  ["Salbutamol 100 µg, aérosol-doseur + chambre", w>0?(w<40?`${Math.min(10,Math.max(2,Math.round(w/2)))} bouffées (1 bouffée/2 kg, max 10)`:"4 à 10 bouffées (≥ 40 kg : posologie adulte)"):"Enfant : 1 bouffée/2 kg (max 10) ; adulte : 4 à 10 bouffées"],
+  ["Rythme", "toutes les 20 min pendant la 1re heure"],
+  ["Corticoïde oral si réponse incomplète", w>0?(w<40?`prednisolone ${fmtU(Math.min(w,40))} à ${fmtU(Math.min(2*w,40))} mg/j (1 à 2 mg/kg, max 40 mg), 3 à 5 jours`:"prednisolone 40 à 50 mg/j, 5 à 7 jours"):"Enfant : prednisolone 1 à 2 mg/kg/j (max 40 mg) ; adulte : 40 à 50 mg/j"],
+  ["Crise sévère", "phrases courtes, tirage, SpO2 < 92 %, silence auscultatoire : appeler le 15, salbutamol en continu, oxygène"]]},
+ {id:"conv",t:"Convulsions > 5 minutes",fiche:"epilepsie",c:w=>[
+  ["Midazolam buccal (Buccolam), selon l'âge", "3-12 mois : 2,5 mg · 1-5 ans : 5 mg · 5-10 ans : 7,5 mg · 10-18 ans : 10 mg"],
+  ["Ou diazépam intrarectal", w>0?`${fmtU(Math.min(0.5*w,10))} mg (0,5 mg/kg, max 10 mg)`:"0,5 mg/kg (max 10 mg)"],
+  ["Adulte", "midazolam buccal 10 mg (hors AMM chez l'adulte) ou diazépam intrarectal 10 mg"],
+  ["En même temps", "appeler le 15, PLS, ne rien mettre dans la bouche, glycémie capillaire"]]},
+ {id:"hypo",t:"Hypoglycémie",fiche:"hypoglycemie",c:w=>[
+  ["Patient conscient, peut avaler", w>0&&w<50?`${Math.round(0.3*w)} g de sucre rapide (0,3 g/kg), contrôle à 15 min`:"15 à 20 g de sucre rapide (3 morceaux, 150 ml de jus), contrôle à 15 min, répéter si < 0,70 g/L"],
+  ["Troubles de conscience : glucagon IM ou SC", w>0?(w<25?"0,5 mg":"1 mg"):"0,5 mg sous 25 kg, 1 mg au-delà"],
+  ["Ou glucagon nasal", "3 mg dans une narine (à partir de 4 ans)"],
+  ["Ensuite", "PLS ; appeler le 15 si pas de réveil ; sous sulfamide : surveillance prolongée (récidive)"]]},
+ {id:"purpura",t:"Purpura fébrile extensif",fiche:"sepsis",c:w=>[
+  ["Ceftriaxone IM ou IV immédiate, avant le transfert", w>0?(w<40?`${Math.round(Math.min(50*w,1000))} à ${Math.round(Math.min(100*w,1000))} mg (50 à 100 mg/kg, max 1 g)`:"1 g"):"Adulte 1 g ; enfant 50 à 100 mg/kg (max 1 g)"],
+  ["En même temps", "appeler le 15 ; ne pas attendre de prélèvement"]]}
+];
+const fmtU=x=>String(Math.round(x*100)/100).replace(".",",");
+
+// Syndromes sémiologiques (description clinique), recherche par nom de syndrome (demande de Wi, 20/12/2026).
+const SSEM=[
+{id:"vestib-periph",t:"Syndrome vestibulaire périphérique",k:"vestibulaire vertige nystagmus oreille interne",s:["Grand vertige rotatoire, souvent intense, avec nausées et vomissements","Nystagmus horizonto-rotatoire unidirectionnel, battant du côté sain, inhibé par la fixation oculaire","Déviation des index et chute (Romberg latéralisé) du côté atteint, après un temps de latence","Syndrome harmonieux : déviations lentes toutes du même côté","Signes cochléaires possibles : acouphènes, hypoacousie, plénitude d'oreille","Examen neurologique normal ; test d'impulsion céphalique (HIT) anormal"],c:["Vertige positionnel paroxystique bénin (vertige bref déclenché par les changements de position, manœuvre de Dix-Hallpike)","Névrite vestibulaire (grand vertige prolongé, sans signe auditif)","Maladie de Ménière (crises avec acouphènes et surdité fluctuante)","Ototoxicité, neurinome de l'acoustique (surdité progressive unilatérale)"],w:["Le moindre signe neurologique, une céphalée inhabituelle ou un HIT normal devant un vertige aigu persistant doit faire craindre un AVC (protocole HINTS)."],f:""},
+{id:"vestib-central",t:"Syndrome vestibulaire central",k:"vestibulaire central vertige nystagmus tronc cérébral cervelet",s:["Vertige souvent moins intense, instabilité au premier plan","Nystagmus vertical, multidirectionnel ou changeant de sens selon le regard, non inhibé par la fixation","Syndrome dysharmonieux : déviations dans des sens différents, sans latence","Signes neurologiques associés : diplopie, dysarthrie, troubles de déglutition, ataxie, déficit sensitif ou moteur, syndrome de Claude Bernard-Horner","Test d'impulsion céphalique (HIT) normal, skew deviation"],c:["AVC du tronc cérébral ou du cervelet (vertébro-basilaire)","Sclérose en plaques","Tumeur de la fosse postérieure","Migraine vestibulaire"],w:["Vertige aigu avec signe neurologique : appeler le 15 (filière AVC)."],f:"ait-avc"},
+{id:"cerebelleux",t:"Syndrome cérébelleux",k:"cérébelleux cervelet ataxie dysmétrie",s:["Marche ébrieuse, élargissement du polygone de sustentation, non aggravée par la fermeture des yeux (Romberg négatif)","Dysmétrie (épreuves doigt-nez, talon-genou), adiadococinésie, asynergie","Tremblement intentionnel, hypotonie","Dysarthrie (parole scandée), nystagmus"],c:["Alcool (atrophie vermienne), médicaments (lithium, antiépileptiques)","AVC ou hémorragie cérébelleuse","Sclérose en plaques, tumeur","Syndrome paranéoplasique, causes génétiques"],w:["Installation brutale avec céphalée ou vomissements : urgence (hémorragie ou infarctus cérébelleux)."],f:""},
+{id:"meninge",t:"Syndrome méningé",k:"méningé méningite raideur nuque céphalée",s:["Céphalée intense, diffuse, photophobie, phonophobie","Vomissements en jet","Raideur de nuque ; signes de Kernig et de Brudzinski","Chez le nourrisson : fontanelle bombée, hypotonie, troubles du comportement","Fièvre si méningite ; début brutal sans fièvre si hémorragie méningée"],c:["Méningite bactérienne ou virale","Hémorragie méningée (céphalée en coup de tonnerre)","Méningo-encéphalite herpétique (confusion, crise)"],w:["Purpura fébrile : ceftriaxone immédiate et 15.","Céphalée brutale : 15 (scanner puis PL)."],f:"cephalee-alarme"},
+{id:"pyramidal",t:"Syndrome pyramidal",k:"pyramidal faisceau pyramidal babinski déficit moteur",s:["Déficit moteur prédominant sur les extenseurs au membre supérieur et les fléchisseurs au membre inférieur","Réflexes ostéotendineux vifs, diffusés, polycinétiques ; clonus","Signe de Babinski","Hypertonie spastique (« en lame de canif ») à distance d'une lésion aiguë ; hypotonie à la phase aiguë"],c:["AVC","Compression médullaire (niveau sensitif, troubles sphinctériens)","Sclérose en plaques, tumeur cérébrale, SLA"],w:["Déficit brutal : 15 (AVC). Paraparésie avec niveau sensitif ou troubles sphinctériens : compression médullaire, IRM en urgence."],f:"ait-avc"},
+{id:"extrapyr",t:"Syndrome parkinsonien (extrapyramidal)",k:"extrapyramidal parkinsonien parkinson akinésie rigidité tremblement",s:["Akinésie ou bradykinésie : lenteur, réduction d'amplitude des mouvements répétés, micrographie, amimie","Rigidité plastique « en tuyau de plomb », roue dentée","Tremblement de repos, lent, unilatéral au début, disparaissant au mouvement","Troubles de la marche et de la posture (petits pas, perte du ballant du bras)"],c:["Maladie de Parkinson (asymétrique, sensible à la lévodopa)","Syndrome parkinsonien médicamenteux (neuroleptiques, métoclopramide) : symétrique","Atrophie multisystématisée, paralysie supranucléaire progressive (chutes précoces, mauvaise réponse à la lévodopa)","Démence à corps de Lewy (hallucinations, fluctuations)"],w:[],f:"parkinson"},
+{id:"htic",t:"Syndrome d'hypertension intracrânienne",k:"htic hypertension intracrânienne céphalée vomissements œdème papillaire",s:["Céphalée progressive, matinale, aggravée par la toux, l'effort et le décubitus","Vomissements, souvent en jet, soulageant la céphalée","Troubles visuels : éclipses, diplopie (paralysie du VI), œdème papillaire au fond d'œil","Troubles de la vigilance tardifs ; chez le nourrisson, augmentation du périmètre crânien et fontanelle bombée"],c:["Tumeur cérébrale, abcès, hématome sous-dural","Thrombose veineuse cérébrale","HTIC idiopathique (femme jeune en surpoids)","Hydrocéphalie"],w:["Imagerie cérébrale rapide ; troubles de conscience : 15."],f:"cephalee-alarme"},
+{id:"queue-cheval",t:"Syndrome de la queue de cheval",k:"queue de cheval sciatique rétention anesthésie en selle",s:["Douleurs radiculaires souvent bilatérales des membres inférieurs","Anesthésie en selle (périnée, face interne des cuisses)","Troubles sphinctériens : rétention urinaire, incontinence, perte de la sensation de passage des urines ou des selles","Troubles sexuels ; déficit moteur des membres inférieurs, abolition des réflexes achilléens"],c:["Hernie discale volumineuse","Tumeur, abcès épidural, hématome"],w:["Urgence chirurgicale : IRM et avis neurochirurgical immédiats."],f:"sciatique"},
+{id:"canal-carpien",t:"Syndrome du canal carpien",k:"canal carpien médian paresthésies main nuit",s:["Paresthésies des 3 ou 4 premiers doigts (territoire du nerf médian), à prédominance nocturne","Réveils nocturnes soulagés en secouant la main","Signes de Tinel et de Phalen","Formes évoluées : hypoesthésie, amyotrophie thénarienne, maladresse"],c:["Idiopathique (femme 40-60 ans)","Grossesse, hypothyroïdie, diabète, polyarthrite rhumatoïde, acromégalie, amylose, dialyse"],w:["Déficit moteur ou amyotrophie : électroneuromyogramme et avis chirurgical."],f:""},
+{id:"condensation",t:"Syndrome de condensation pulmonaire",k:"condensation pneumonie crépitants souffle tubaire matité",s:["Matité à la percussion","Augmentation des vibrations vocales","Râles crépitants en foyer","Souffle tubaire","Radiographie : opacité systématisée avec bronchogramme aérien"],c:["Pneumonie (fièvre, toux, expectoration)","Infarctus pulmonaire (embolie)","Atélectasie (vibrations vocales diminuées), cancer"],w:[],f:"pac"},
+{id:"epanch-pleural",t:"Syndrome d'épanchement pleural liquidien",k:"épanchement pleural pleurésie matité",s:["Matité franche, déclive, « hydrique »","Abolition des vibrations vocales","Abolition du murmure vésiculaire ; souffle pleurétique possible à la limite supérieure","Douleur pleurale, toux au changement de position, dyspnée selon le volume"],c:["Insuffisance cardiaque (bilatéral, transsudat)","Pneumonie (épanchement parapneumonique), tuberculose","Cancer (primitif, métastase, mésothéliome)","Embolie pulmonaire"],w:["Dyspnée importante ou fièvre avec épanchement : avis rapide (ponction)."],f:""},
+{id:"pneumothorax",t:"Syndrome d'épanchement pleural gazeux",k:"pneumothorax épanchement gazeux tympanisme",s:["Douleur thoracique brutale latérale, dyspnée, toux sèche","Tympanisme à la percussion","Abolition des vibrations vocales et du murmure vésiculaire","Hémithorax distendu, peu mobile"],c:["Pneumothorax spontané primaire (homme jeune longiligne, tabac, cannabis)","Pneumothorax secondaire (BPCO, emphysème)","Traumatique"],w:["Détresse respiratoire, hypotension : pneumothorax compressif, 15."],f:"douleur-thoracique"},
+{id:"nephrotique",t:"Syndrome néphrotique",k:"néphrotique protéinurie œdèmes hypoalbuminémie",s:["Œdèmes blancs, mous, indolores, déclives, prenant le godet ; prise de poids","Urines mousseuses","Protéinurie > 3 g/24 h (enfant > 50 mg/kg/j) et albuminémie < 30 g/L","Hyperlipidémie fréquente ; risque de thrombose et d'infection"],c:["Enfant : syndrome néphrotique idiopathique (lésions glomérulaires minimes)","Adulte : glomérulopathie extramembraneuse, hyalinose segmentaire et focale, diabète, amylose"],w:["Avis néphrologique rapide (ponction-biopsie rénale chez l'adulte)."],f:"hematurie-proteinurie"},
+{id:"nephritique",t:"Syndrome néphritique aigu",k:"néphritique hématurie hta œdèmes glomérulonéphrite",s:["Hématurie souvent macroscopique (urines « coca-cola »)","Œdèmes, HTA","Oligurie et insuffisance rénale aiguë","Protéinurie modérée"],c:["Glomérulonéphrite post-infectieuse (après angine ou impétigo, 2-3 semaines)","Néphropathie à IgA","Vascularites, lupus (glomérulonéphrite rapidement progressive)"],w:["Avis néphrologique en urgence si insuffisance rénale."],f:"hematurie-proteinurie"},
+{id:"cholestase",t:"Syndrome de cholestase",k:"cholestase ictère prurit phosphatases alcalines",s:["Ictère avec urines foncées et selles décolorées","Prurit","Biologie : phosphatases alcalines et GGT élevées, bilirubine conjuguée élevée","Carence en vitamine K (TP bas corrigé par la vitamine K)"],c:["Obstacle sur les voies biliaires : lithiase, cancer du pancréas ou des voies biliaires (ictère indolore avec grosse vésicule)","Cholestase médicamenteuse","Cholangite biliaire primitive, cholangite sclérosante","Nouveau-né : atrésie des voies biliaires (selles décolorées)"],w:["Fièvre, frissons et ictère : angiocholite, urgence.","Selles décolorées chez le nourrisson : avis pédiatrique en urgence."],f:"bilan-hepatique"},
+{id:"occlusif",t:"Syndrome occlusif",k:"occlusion arrêt des matières vomissements météorisme",s:["Douleurs abdominales","Vomissements (précoces si occlusion haute)","Arrêt des matières et des gaz (précoce si occlusion basse)","Météorisme abdominal, tympanisme ; bruits hydroaériques augmentés (mécanique) ou silence (fonctionnelle)"],c:["Grêle : bride (antécédent de chirurgie), hernie étranglée","Côlon : cancer, volvulus, fécalome chez le sujet âgé","Iléus réflexe (pancréatite, colique néphrétique)"],w:["Urgence chirurgicale : scanner abdominal, 15 si altération de l'état général. Toujours examiner les orifices herniaires."],f:""},
+{id:"peritoneal",t:"Syndrome péritonéal",k:"péritonite défense contracture abdomen",s:["Douleur abdominale intense, d'abord localisée puis diffuse","Défense ou contracture (« ventre de bois »)","Douleur au toucher rectal (cul-de-sac de Douglas)","Fièvre, vomissements ; signes de choc dans les formes graves"],c:["Appendicite perforée","Perforation d'ulcère ou de diverticule","Cholécystite compliquée, salpingite"],w:["Urgence chirurgicale : 15 si signes de choc."],f:""},
+{id:"anemique",t:"Syndrome anémique",k:"anémie pâleur asthénie dyspnée",s:["Pâleur cutanéo-muqueuse (conjonctives, paumes)","Asthénie, dyspnée d'effort, tachycardie, souffle systolique fonctionnel","Céphalées, vertiges, acouphènes","Angor ou décompensation cardiaque chez le sujet fragile"],c:["Carence en fer (saignement digestif ou gynécologique)","Inflammation, insuffisance rénale","Carence en B12 ou folates, hémolyse, atteinte médullaire"],w:["Anémie mal tolérée ou associée à d'autres cytopénies : avis en urgence."],f:"anemie"},
+{id:"cave-sup",t:"Syndrome cave supérieur",k:"cave supérieur œdème en pèlerine circulation collatérale",s:["Œdème du visage, du cou et de la partie haute du thorax (« en pèlerine »)","Cyanose ou érythrose du visage, céphalées majorées en se penchant","Turgescence des jugulaires, circulation veineuse collatérale thoracique"],c:["Cancer bronchique (à petites cellules surtout), lymphome","Thrombose sur cathéter ou chambre implantable"],w:["Avis en urgence (scanner thoracique)."],f:""},
+{id:"inflammatoire",t:"Syndrome inflammatoire biologique",k:"inflammatoire crp vs fibrinogène",s:["CRP élevée (augmente en 6-12 h, normalisation rapide)","VS accélérée, fibrinogène élevé","Anémie inflammatoire (ferritine normale ou haute), thrombocytose, hypoalbuminémie","Électrophorèse : hyper-alpha-2-globulinémie"],c:["Infections","Maladies inflammatoires (Horton, PPR, polyarthrite, MICI)","Cancers, lymphomes","Thrombose, nécrose tissulaire"],w:["Pic monoclonal à l'électrophorèse : myélome ou MGUS, avis spécialisé."],f:""}
+];
+
 </script>
 <script>
 {
@@ -2368,7 +2445,12 @@ let sel=[], semMode=store.get("algo-sem","ori"), semAll=false;
 const otTxt=o=>o.t+" "+o.k+" "+o.blocks.map(b=>(b.h||"")+" "+(b.rows||[]).flat().join(" ")+" "+(b.items||[]).join(" ")).join(" ");
 const inSp=(f,k)=>f.sp===k||(ALSO[k]||[]).includes(f.id);
 const words=s=>norm(s).split(/\s+/).filter(Boolean);
-const match=(txt,ws)=>{const t=norm(txt);return ws.every(w=>t.includes(w));};
+const tokC=new Map(), toks=t=>{let r=tokC.get(t); if(!r){r=t.split(/[^a-z0-9]+/).filter(x=>x.length>=3); tokC.set(t,r);} return r;};
+const mw=(t,w,ft)=>{ const sy=SYN[w]; if(sy&&sy.some(x=>t.includes(x))) return true;
+  if(w.length<=2) return t.split(/[^a-z0-9]+/).includes(w);
+  if(t.includes(w)) return true;
+  if(w.length>=5){ const lim=w.length>=8?2:1; return toks(ft).some(k=>k[0]===w[0]&&(lev(w,k)<=lim||lev(w,k.slice(0,w.length))<=lim)); } return false; };
+const match=(txt,ws,fz)=>{const t=norm(txt), ft=norm(fz===undefined?txt:fz);return ws.every(w=>mw(t,w,ft));};
 const linkSrc=k=>SRC[k]?`<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])} ↗</a>`:"";
 let view="fiches", cur=null, path=[], tab="cat", sv={};
 
@@ -2379,17 +2461,19 @@ function chrome(back,ph){ $("#back").hidden=!back; q.hidden=back; if(ph) q.place
 function list(){
   view="fiches"; setTabs("fiches"); chrome(false,"Rechercher : cystite, HTA, grossesse, score…");
   const ws=words(q.value.trim());
-  let fs=FICHES.filter(f=>(filt==="all"||(filt==="fav"?favs.includes(f.id):inSp(f,filt))) && (!ws.length||match(f.t+" "+f.k+" "+SP[f.sp][0]+" "+Object.values(CLIN[f.id]||{}).flat().join(" "),ws)));
+  let fs=FICHES.filter(f=>(filt==="all"||(filt==="fav"?favs.includes(f.id):inSp(f,filt))) && (!ws.length||match(f.t+" "+f.k+" "+SP[f.sp][0]+" "+Object.values(CLIN[f.id]||{}).flat().join(" "),ws,f.t+" "+f.k)));
   // priorité au titre
-  if(ws.length) fs.sort((a,b)=>(match(b.t,ws)-match(a.t,ws)));
+  if(ws.length) fs.sort((a,b)=>(match(b.t+" "+b.k,ws,"")-match(a.t+" "+a.k,ws,""))||(match(b.t,ws)-match(a.t,ws)));
   const chips=[["all","Tout"],["fav","★ Favoris"],...Object.entries(SP).map(([k,v])=>[k,v[0]])]
     .map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${esc(l)}</button>`).join("");
   let body="";
   const scs=ws.length?SCORES.filter(s=>match(s.t+" "+s.k,ws)):[];
-  const ots=ws.length?OUTILS.filter(o=>match(otTxt(o),ws)):[];
+  const ots=ws.length?OUTILS.filter(o=>match(otTxt(o),ws,o.t+" "+o.k)):[];
   const sgs=ws.length?SIGNES.filter(s=>match(s.t,ws)):[];
-  if(!fs.length&&!scs.length&&!ots.length&&!sgs.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
+  const sys_=ws.length?synHits(ws):[];
+  if(!fs.length&&!scs.length&&!ots.length&&!sgs.length&&!sys_.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
   if(ws.length&&fs.length){ body+=`<h2>Fiches · ${fs.length}</h2><ul class="list">${fs.map(row).join("")}</ul>`; }
+  if(sys_.length) body+=`<h2>Syndromes et maladies : signes cliniques · ${sys_.length}</h2><ul class="list">${sys_.join("")}</ul>`;
   else for(const [k,v] of Object.entries(SP)){
     const g=fs.filter(f=>inSp(f,k)&&(filt==="all"||filt==="fav"||k===filt)).sort((x,y)=>(x.sp!==k)-(y.sp!==k)||(ALSO[k]?ALSO[k].indexOf(x.id)-ALSO[k].indexOf(y.id):0)); if(!g.length) continue;
     body+=`<h2>${esc(v[0])} · ${g.length}</h2><ul class="list">${g.map(row).join("")}</ul>`;
@@ -2397,12 +2481,14 @@ function list(){
   if(scs.length) body+=`<h2>Scores · ${scs.length}</h2><ul class="list">${scs.map(srow).join("")}</ul>`;
   if(ots.length) body+=`<h2>Outils · ${ots.length}</h2><ul class="list">${ots.map(orow).join("")}</ul>`;
   if(sgs.length) body+=`<h2>Signes · ${sgs.length}</h2><ul class="list">${sgs.map(sgrow).join("")}</ul>`;
-  app.innerHTML=`<div class="chips" role="toolbar" aria-label="Spécialités">${chips}</div>${body}
+  app.innerHTML=`${ws.length?"":`<button class="urgbtn" data-urg>⚡ Mode urgence <span>doses calculées : anaphylaxie, asthme, convulsions, hypoglycémie, purpura</span></button>`}<div class="chips" role="toolbar" aria-label="Spécialités">${chips}</div>${body}
   <p class="warnbox">${FICHES.length} fiches et ${SCORES.length} scores. Aide à la décision destinée aux professionnels de santé : elle ne remplace pas le jugement clinique. Vérifiez la source, les contre-indications, les interactions et l'adaptation à la fonction rénale. Contenu vérifié le 20 décembre 2026 ; chaque fiche indique son niveau de relecture.</p>`;
 }
 const row=f=>{const v=SP[f.sp];return `<li><div class="rw"><button class="item" data-id="${f.id}"><span class="dot" style="background:${v[1]}"></span><span class="tt">${esc(f.t)}${filt==="all"||filt==="fav"||f.sp!==filt?`<span class="sp">${esc(v[0])}</span>`:""}</span></button><button class="star" data-star="${f.id}" aria-pressed="${favs.includes(f.id)}" aria-label="Favori : ${esc(f.t)}">★</button></div></li>`;};
 const VL={fr:["Recommandé en France","HAS ou société savante française"],eu:["Reco. européenne","Recommandation européenne ou internationale"],ou:["Outil validé","Validé dans la littérature, sans recommandation française qui le cite"]};
 const badge=s=>SVAL[s.id]?`<span class="vb ${SVAL[s.id][0]}">${VL[SVAL[s.id][0]][0]}</span>`:"";
+const synHits=ws=>[...SSEM.filter(s=>match(s.t+" "+s.k,ws)).map(s=>`<li><div class="rw"><button class="item" data-ss="${s.id}"><span class="dot circ" style="background:#862e9c"></span><span class="tt">${esc(s.t)}<span class="sp">Signes cliniques du syndrome</span></span></button></div></li>`),
+  ...SYND.filter(y=>match(y.t,ws)).map(y=>`<li><div class="rw"><button class="item" data-sy="${y.id}"><span class="dot circ" style="background:#5c940d"></span><span class="tt">${esc(y.t)}<span class="sp">Signes évocateurs</span></span></button></div></li>`)];
 const sgrow=s=>`<li><div class="rw"><button class="item" data-sg="${s.id}"><span class="dot circ"></span><span class="tt">${esc(s.t)}<span class="sp">${esc(SSYS[s.sys])}</span></span></button></div></li>`;
 const orow=o=>`<li><div class="rw"><button class="item" data-ot="${o.id}"><span class="dot tri"></span><span class="tt">${esc(o.t)}<span class="sp">Outil de référence</span></span></button><button class="star" data-star="${"o:"+o.id}" aria-pressed="${favs.includes("o:"+o.id)}" aria-label="Favori : ${esc(o.t)}">★</button></div></li>`;
 const srow=s=>`<li><div class="rw"><button class="item" data-sc="${s.id}"><span class="dot sq"></span><span class="tt">${esc(s.t)}<span class="sp">${badge(s)} ${esc(SCAT[s.cat])}</span></span></button><button class="star" data-star="${"s:"+s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori : ${esc(s.t)}">★</button></div></li>`;
@@ -2444,10 +2530,38 @@ function fiche(id){
   }
   const rel=SCORES.filter(s=>s.src&&f.src.includes(s.src));
   if(rel.length) h+=`<div class="rel"><h4>Scores utiles</h4>${rel.map(s=>`<button class="pill" data-sc="${s.id}">${esc(s.t)}</button>`).join("")}</div>`;
-  h+=`<div class="src"><h4>Sources</h4>${f.src.map(linkSrc).join("")}</div>`;
+  const yrs=f.src.map(k=>(String(SRC[k]?SRC[k][0]:"").match(/(19|20)\d{2}/g)||[]).map(Number)).flat(), ymax=yrs.length?Math.max(...yrs):0;
+  h+=`<div class="src"><h4>Sources</h4>${f.src.map(linkSrc).join("")}`+(ymax?`<p class="sy${2026-ymax>5?" old":""}">${2026-ymax>5?`⚠ Recommandation la plus récente citée : ${ymax}, il y a plus de 5 ans. C'est la dernière version que nous connaissions au 20 décembre 2026 ; vérifiez qu'aucune mise à jour n'est parue.`:`Recommandation la plus récente citée : ${ymax}.`}</p>`:`<p class="sy">Date de la source non précisée.</p>`)+`</div>`;
   h+=VERIF_FULL.includes(f.id)?`<p class="ver ok">✓ Conduite à tenir relue le 20 décembre 2026 contre le texte de la source (molécules, posologies, durées).</p>`:VERIF_REV.includes(f.id)?`<p class="ver">Revue le 20 décembre 2026 : posologies, seuils et durées relus point par point ; une partie seulement a pu être confrontée directement à la source ou à un texte officiel, et le texte source n'a pas été relu en entier. À confronter à la source avant usage.</p>`:`<p class="ver">Relecture partielle (20 décembre 2026) : cohérent avec la recommandation citée, mais le texte source n'a pas été relu ligne à ligne. À vérifier avant usage.</p>`;
   h+=`<p class="ver">Onglets Signes, Examens et Suivi : synthèse des recommandations citées et des référentiels usuels, à confronter à la source.</p>`;
+  h+=`<details class="rep"><summary>Signaler une erreur sur cette fiche</summary><textarea id="reptx" rows="4" placeholder="Ce qui vous semble faux ou à compléter, et la source si vous l'avez."></textarea><button class="again" data-rep>Copier le signalement</button><p class="mut" id="repmsg">Collez-le ensuite dans le fil du projet Claude : il sera vérifié avec la veille du lundi.</p></details>`;
   app.innerHTML=h;
+}
+
+/* ---------- Syndromes ---------- */
+function ssemPage(id){ const s=SSEM.find(x=>x.id===id); view="signe"; setTabs("semio"); chrome(true);
+  app.innerHTML=`<div class="fh"><div style="flex:1"><span class="tag">Syndrome sémiologique</span><h3>${esc(s.t)}</h3></div></div>
+  <div class="blk"><h4>Signes cliniques</h4>${ul(s.s)}</div><div class="blk"><h4>Principales causes</h4>${ul(s.c)}</div>${(s.w||[]).map(w=>`<div class="alert">⚠ ${esc(w)}</div>`).join("")}
+  ${s.f&&byId[s.f]?`<div class="rel"><h4>Fiche liée</h4><button class="pill" data-id="${s.f}">${esc(byId[s.f].t)}</button></div>`:""}
+  <p class="ver">Sémiologie classique (référentiels d'enseignement), non rattachée à une recommandation : à confronter à l'examen clinique.</p>`; }
+function syndPage(id){ const y=syById[id]; view="signe"; setTabs("semio"); chrome(true);
+  const g=n=>Object.entries(y.s).filter(([k,v])=>v===n&&sgById[k]).map(([k])=>`<button class="pill" data-sg="${k}">${esc(sgById[k].t)}</button>`).join("");
+  const U=["Prise en charge en ville","Avis rapide","Urgence"];
+  app.innerHTML=`<div class="fh"><div style="flex:1"><span class="tag">${esc(U[y.u]||"")}</span><h3>${esc(y.t)}</h3></div></div>
+  ${g(3)?`<div class="blk"><h4>Signes très évocateurs</h4>${g(3)}</div>`:""}${g(2)?`<div class="blk"><h4>Signes fréquents</h4>${g(2)}</div>`:""}${g(1)?`<div class="blk"><h4>Signes possibles</h4>${g(1)}</div>`:""}
+  ${y.n?`<div class="note"><h4>Examen clé</h4><p>${esc(y.n)}</p></div>`:""}${y.f&&byId[y.f]?`<div class="rel"><h4>Fiche liée</h4><button class="pill" data-id="${y.f}">${esc(byId[y.f].t)}</button></div>`:""}
+  <p class="ver">Liste des signes utilisés par l'outil d'orientation : aide à la réflexion, pas un diagnostic.</p>`; }
+
+/* ---------- Mode urgence ---------- */
+function urgence(){
+  view="urg"; setTabs("fiches"); chrome(true);
+  const w=parseFloat(String(weight).replace(",","."));
+  app.innerHTML=`<a class="call15" href="tel:15">📞 Appeler le 15</a>
+  <div class="wt big"><label for="poidsu">Poids du patient</label><input id="poidsu" type="text" inputmode="decimal" placeholder="kg" value="${esc(weight)}"><span class="mut">kg</span></div>
+  <p class="mut">${w>0?"Doses calculées pour "+esc(String(w))+" kg.":"Indiquez le poids pour calculer les doses."}</p>
+  <div class="ugrid">${URG.map(u=>`<button data-jump="u-${u.id}">${esc(u.t)}</button>`).join("")}</div>
+  ${URG.map(u=>`<section class="ucard" id="u-${u.id}"><h3>${esc(u.t)}</h3><dl>${u.c(w>0?w:0).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><button class="lnk" data-id="${u.fiche}">Fiche complète</button></section>`).join("")}
+  <p class="warnbox">Doses reprises des fiches de l'app (SFMU, GINA, AMM, HAS, DGS). Vérifiez toujours le poids, l'âge et les contre-indications.</p>`;
 }
 
 /* ---------- Scores ---------- */
@@ -2526,8 +2640,10 @@ function rank(){
 function semio(){
   view="semio"; setTabs("semio"); chrome(false,"Chercher un signe : fièvre, toux, ictère…");
   const ws=words(q.value.trim());
-  let h=`<div class="seg" role="tablist"><button role="tab" data-sem="ori" aria-selected="${semMode==="ori"}">Orientation</button><button role="tab" data-sem="rep" aria-selected="${semMode==="rep"}">Répertoire des signes</button></div>`;
-  const hits=ws.length?SIGNES.filter(s=>match(s.t+" "+s.d,ws)).sort((a,b)=>match(b.t,ws)-match(a.t,ws)):SIGNES;
+  let h=`<div class="seg" role="tablist"><button role="tab" data-sem="ori" aria-selected="${semMode==="ori"}">Orientation</button><button role="tab" data-sem="rep" aria-selected="${semMode==="rep"}">Signes</button><button role="tab" data-sem="syn" aria-selected="${semMode==="syn"}">Syndromes</button></div>`;
+  const hits=ws.length?SIGNES.filter(s=>match(s.t+" "+s.d,ws,s.t)).sort((a,b)=>match(b.t,ws)-match(a.t,ws)):SIGNES;
+  if(semMode==="syn"){ const lst=ws.length?synHits(ws):SSEM.map(s=>`<li><div class="rw"><button class="item" data-ss="${s.id}"><span class="dot circ" style="background:#862e9c"></span><span class="tt">${esc(s.t)}</span></button></div></li>`);
+    app.innerHTML=h+`<p class="snote">Tapez un syndrome ou une maladie en haut (ex. « vestibulaire », « méningé », « Ménière ») pour voir ses signes cliniques.</p>`+(lst.length?`<h2>${ws.length?"Résultats":"Syndromes sémiologiques"} · ${lst.length}</h2><ul class="list">${lst.join("")}</ul>`:`<p class="empty">Aucun syndrome ne correspond.</p>`); return; }
   if(semMode==="rep"){
     let body="";
     for(const [k,l] of Object.entries(SSYS)){ const g=hits.filter(s=>s.sys===k); if(g.length) body+=`<h2>${esc(l)} · ${g.length}</h2><ul class="list">${g.map(sgrow).join("")}</ul>`; }
@@ -2538,6 +2654,7 @@ function semio(){
   if(ws.length){
     const ad=hits.filter(s=>!sel.includes(s.id)).slice(0,12);
     h+=`<h2>Ajouter un signe</h2>`+(ad.length?`<div class="addl">${ad.map(s=>`<button class="chip" data-add="${s.id}">+ ${esc(s.t)}</button>`).join("")}</div>`:`<p class="empty">Aucun signe ne correspond.</p>`);
+    const sh=synHits(ws); if(sh.length) h+=`<h2>Syndromes · voir leurs signes</h2><ul class="list">${sh.join("")}</ul>`;
   }
   const R=rank();
   if(sel.length){
@@ -2577,7 +2694,10 @@ const hh=()=>document.documentElement.style.setProperty("--hh",document.querySel
 addEventListener("resize",hh);
 function route(){ hh();
   const hsh=decodeURIComponent(location.hash.slice(1));
-  if(hsh==="scores"){ cur=null; scores(); }
+  if(hsh==="urgence"){ cur=null; urgence(); }
+  else if(hsh.startsWith("ssem-")&&SSEM.find(x=>x.id===hsh.slice(5))){ cur=null; ssemPage(hsh.slice(5)); }
+  else if(hsh.startsWith("synd-")&&syById[hsh.slice(5)]){ cur=null; syndPage(hsh.slice(5)); }
+  else if(hsh==="scores"){ cur=null; scores(); }
   else if(hsh==="outils"){ cur=null; outils(); }
   else if(hsh==="semio"){ cur=null; semio(); }
   else if(hsh.startsWith("signe-")&&sgById[hsh.slice(6)]){ cur=null; signe(hsh.slice(6)); }
@@ -2590,6 +2710,11 @@ function go(h){ if(location.hash.slice(1)===h) route(); else location.hash=h; wi
 
 app.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t) return;
+  if("urg" in t.dataset){ go("urgence"); return; }
+  if("rep" in t.dataset){ const f=byId[cur], tx=$("#reptx"), m=$("#repmsg"); if(!tx.value.trim()){ m.textContent="Écrivez d'abord votre remarque."; return; }
+    const msg="Signalement app Algorithmes MG, fiche « "+f.t+" » ("+f.id+") : "+tx.value.trim();
+    const ok=()=>{m.textContent="Copié. Collez-le dans le fil du projet Claude.";}, ko=()=>{tx.value=msg; tx.select(); try{document.execCommand("copy"); ok();}catch(_){m.textContent="Copie impossible ici : sélectionnez le texte et copiez-le.";}};
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(ok,ko); else ko(); return; }
   if(t.dataset.star){ const id=t.dataset.star; favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id]; store.set("algo-favs",favs); t.setAttribute("aria-pressed",favs.includes(id)); if(view==="fiches"&&filt==="fav") list(); if(view==="scores"&&scat==="fav") scores(); return; }
   if(t.dataset.f){ filt=t.dataset.f; store.set("algo-filt",filt); list(); return; }
   if(t.dataset.scat){ scat=t.dataset.scat; store.set("algo-scat",scat); scores(); return; }
@@ -2597,6 +2722,8 @@ app.addEventListener("click",e=>{
   if(t.dataset.sc){ go("score-"+t.dataset.sc); return; }
   if(t.dataset.ot){ go("outil-"+t.dataset.ot); return; }
   if(t.dataset.sg){ go("signe-"+t.dataset.sg); return; }
+  if(t.dataset.ss){ go("ssem-"+t.dataset.ss); return; }
+  if(t.dataset.sy){ go("synd-"+t.dataset.sy); return; }
   if(t.dataset.sem){ semMode=t.dataset.sem; store.set("algo-sem",semMode); semio(); return; }
   if(t.dataset.add){ const k=t.dataset.add; if(t.dataset.go){ if(!sel.includes(k)) sel.push(k); semMode="ori"; q.value=""; go("semio"); return; }
     if(sel.includes(k)&&t.getAttribute("aria-pressed")==="true") sel=sel.filter(x=>x!==k); else if(!sel.includes(k)) sel.push(k);
@@ -2619,6 +2746,7 @@ app.addEventListener("click",e=>{
 app.addEventListener("change",e=>{ const el=e.target; if(el.type==="checkbox"&&el.dataset.k){ const s=scById[location.hash.slice(7)], fd=s.f.find(x=>x.id===el.dataset.k); setV(s,fd.id,el.checked?fd.p:undefined); }
   if(el.type==="date"){ const s=scById[location.hash.slice(7)]; setV(s,el.dataset.k,el.value||undefined); } });
 app.addEventListener("input",e=>{ const el=e.target;
+  if(el.id==="poidsu"){ weight=el.value; store.set("algo-poids",weight); const pos=el.selectionStart; urgence(); const p=$("#poidsu"); p.focus(); try{p.setSelectionRange(pos,pos)}catch(_){} return; }
   if(el.id==="poids"){ weight=el.value; store.set("algo-poids",weight); const pos=el.selectionStart; fiche(cur); const p=$("#poids"); p.focus(); try{p.setSelectionRange(pos,pos)}catch(_){} return; }
   if(el.dataset.k&&el.inputMode==="decimal"){ const s=scById[location.hash.slice(7)]; const n=parseFloat(el.value.replace(",",".")); setV(s,el.dataset.k,isFinite(n)?n:undefined,el.value); }
 });
