@@ -114,6 +114,9 @@ h2{font-size:15px;color:var(--mut);margin:22px 0 6px;font-weight:700}
 #sres{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2}
 .sres .sv{font-size:28px;font-weight:700;line-height:1.1}.sres p{margin:6px 0 0}
 .sres.l0{border-left:6px solid #2b8a3e}.sres.l1{border-left:6px solid #e67700}.sres.l2{border-left:6px solid var(--al)}
+.vb{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:4px}
+.vb.fr{background:light-dark(#e6f4ea,#173a22);color:light-dark(#1e6b34,#7ed69a)}.vb.eu{background:light-dark(#e7f0fb,#13283f);color:light-dark(#1d4f8c,#8cbcf0)}.vb.ou{background:light-dark(#f1f1f1,#262a30);color:var(--mut)}
+.val{margin:12px 0 0;border-radius:12px;padding:10px 14px;font-size:14px;border-left:5px solid var(--line);background:var(--soft)}.val.fr{border-color:#2b8a3e}.val.eu{border-color:#1864ab}
 .again.ghost{background:none;color:var(--pr);border:1.5px solid var(--pr)}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .tb{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
@@ -246,6 +249,51 @@ const SRC = {
   dnn2: ["ANSM – Miconazole gel contre-indiqué avant 6 mois (recherche)", G("ANSM miconazole gel nourrisson contre-indication 6 mois")],
   lch: ["HAS 2013 – Dépistage de la luxation congénitale de hanche", G("site:has-sante.fr luxation congénitale hanche dépistage 2013")],
   vacc: ["Calendrier des vaccinations 2026 (santé.fr)", "https://www.sante.fr/vaccination-nourrissons-et-enfants-de-la-naissance-10-ans"],
+  imp: ["HAS 2021 (MAJ 2024) – Impétigo (fiche PDF)", "https://www.has-sante.fr/upload/docs/application/pdf/2021-08/fiche_memo_impetigo_durees_antibiotherapies.pdf"],
+  gale: ["SFD – Gale : algorithme de traitement (PDF)", "https://document.sfdermato.org/reco/gale/algorithme.pdf"],
+  zona: ["SFD / VIDAL – Zona : traitement", G("VIDAL recommandations zona valaciclovir")],
+  zonav: ["HAS mars 2024 – Vaccination contre le zona (Shingrix)", "https://has-sante.fr/jcms/p_3499761/fr/la-has-actualise-la-strategie-de-vaccination-contre-le-zona"],
+  acne: ["SFD 2015 – Traitement de l'acné (recherche)", G("SFD recommandations traitement acné 2015")],
+  da: ["SFD – Dermatite atopique (recherche)", G("SFD recommandations dermatite atopique traitement dermocorticoïdes")],
+  pso: ["SFD – Psoriasis (recherche)", G("SFD recommandations psoriasis prise en charge")],
+  urt: ["SFD 2003 / EAACI 2022 – Urticaire chronique (recherche)", G("SFD urticaire chronique recommandations antihistaminique 4 fois")],
+  myco: ["SFD / VIDAL – Mycoses cutanées et onychomycoses (recherche)", G("VIDAL onychomycose traitement terbinafine prélèvement")],
+  mela: ["INCa / HAS – Détection précoce du mélanome (recherche)", G("HAS détection précoce mélanome ABCDE")],
+  oeil: ["SFO – Œil rouge (recherche)", G("SFO oeil rouge conduite à tenir médecin généraliste")],
+  conj: ["Santé.fr (Antibio'Malin) – Conjonctivite", "https://www.sante.fr/antibiomalin-pour-savoir-comment-bien-utiliser-les-antibiotiques/conjonctivite"],
+  oe: ["SFORL – Otite externe (recherche)", G("SFORL otite externe recommandation gouttes")],
+  rhin: ["ARIA / SFA – Rhinite allergique (recherche)", G("rhinite allergique recommandations ARIA corticoïde nasal")],
+  surd: ["SFORL 2017 – Surdité brusque (recherche)", G("SFORL recommandation surdité brusque")],
+  epi2: ["SFORL – Épistaxis (recherche)", G("SFORL recommandations épistaxis")],
+  hyper: ["SFE 2022 – Hyperthyroïdie (recherche)", G("SFE consensus hyperthyroïdie 2022")],
+  nod: ["SFE-AFCE-SFMN 2022 – Nodules thyroïdiens (synthèse VIDAL)", "https://www.vidal.fr/actualites/38176-nodules-thyroidiens-comment-bien-les-prendre-en-charge.html"],
+  obes: ["HAS 2022 – Obésité de l'adulte : parcours (recherche)", G("site:has-sante.fr obésité adulte parcours 2022")],
+  cortico: ["GRIO / SNFMI – Corticothérapie prolongée (recherche)", G("GRIO ostéoporose cortisonique recommandations")],
+  pr: ["HAS / SFR – Polyarthrite rhumatoïde (recherche)", G("SFR recommandations polyarthrite rhumatoïde 2024")],
+  spa: ["SFR 2022 – Spondyloarthrites (recherche)", G("SFR recommandations spondyloarthrite 2022")],
+  ppr: ["GEFA / SNFMI – Artérite à cellules géantes et PPR (recherche)", G("PNDS artérite à cellules géantes HAS")],
+  osteo: ["HAS 2019 – Médicaments de l'ostéoporose (fiche PDF)", "https://www.has-sante.fr/upload/docs/application/pdf/2019-05/bum_osteoporose_maj_avril2019.pdf"],
+  osteo2: ["GRIO – Indications de traitement de l'ostéoporose", "https://grio.org/fiches-du-grio-pdf.php?id=18"],
+  hbp: ["AFU – Hypertrophie bénigne de la prostate (recherche)", G("AFU recommandations HBP médecin généraliste")],
+  psa: ["Dépistage du cancer de la prostate (VIDAL, juillet 2026)", "https://www.vidal.fr/actualites/38022-strategie-de-depistage-du-cancer-de-la-prostate-informer-proposer-orienter.html"],
+  de: ["AFU – Dysfonction érectile (recherche)", G("AFU recommandations dysfonction érectile")],
+  incont: ["CNGOF-AFU – Incontinence urinaire de la femme (recherche)", G("CNGOF recommandations incontinence urinaire femme")],
+  anem: ["HAS 2011 – Carence martiale : choix des examens (recherche)", G("site:has-sante.fr carence martiale ferritine")],
+  nfs: ["Lecture de la NFS (recherche)", G("conduite à tenir thrombopénie neutropénie lymphocytose médecin généraliste")],
+  adp: ["Adénopathie superficielle : conduite à tenir (recherche)", G("adénopathie superficielle conduite à tenir biopsie")],
+  avk: ["HAS 2008 – Surdosage en AVK (PDF)", "https://has-sante.fr/upload/docs/application/pdf/2008-09/surdosage_en_avk_situations_a_risque_et_accidents_hemorragiques_-_recommandations_v2.pdf"],
+  chute: ["HAS 2009 / World Falls Guidelines 2022 – Chutes (recherche)", G("HAS chutes répétées personne âgée recommandations")],
+  denut: ["HAS 2021 – Dénutrition de la personne de 70 ans et plus (PDF)", "https://has-sante.fr/upload/docs/application/pdf/2021-11/reco368_recommandations_denutrition_pa_cd_20211110_v1.pdf"],
+  conf: ["HAS – Confusion aiguë de la personne âgée (recherche)", G("site:has-sante.fr confusion aiguë personne âgée")],
+  depresc: ["HAS – Prescription chez le sujet âgé (recherche)", G("HAS prescription médicamenteuse sujet âgé déprescription")],
+  vacc26: ["Calendrier des vaccinations 2026 (synthèse VIDAL)", "https://www.vidal.fr/actualites/37829-quelles-sont-les-nouveautes-du-calendrier-des-vacinations-2026.html"],
+  pneumo: ["HAS juillet 2026 – Stratégie pneumocoque (synthèse VIDAL)", "https://www.vidal.fr/actualites/38158-strategie-vaccinale-contre-le-pneumocoque-la-has-recommande-prevenar-20-chez-l-enfant-et-capvaxive-chez-les-adultes.html"],
+  tabac: ["HAS 2014 – Arrêt de la consommation de tabac (recherche)", G("site:has-sante.fr arrêt consommation tabac 2014")],
+  prevad: ["HAS / INCa – Dépistages de l'adulte (recherche)", G("site:has-sante.fr dépistage adulte prévention")],
+  enf: ["Ministère – Carnet de santé et examens de l'enfant (recherche)", G("examens obligatoires enfant 20 examens carnet de santé")],
+  doul: ["SFETD / AFSOS – Opioïdes (recherche)", G("SFETD recommandations opioïdes douleur chronique")],
+  palli: ["SFAP / HAS – Soins palliatifs (recherche)", G("site:has-sante.fr soins palliatifs fin de vie médicaments")],
+  certif: ["Ameli – Certificats et arrêts de travail (recherche)", G("ameli professionnels arrêt de travail certificat médical")],
 };
 
 const FICHES = [
@@ -952,20 +1000,300 @@ const FICHES = [
 
 {id:"vaccins-nn", sp:"nn", t:"Calendrier vaccinal du nourrisson 2026", k:"vaccins obligatoires méningocoque B ACWY hexavalent pneumocoque ROR rotavirus", src:["vacc"],
  tree:{q:"Âge ?", o:[
-  ["2 mois", {r:["DTCaP-Hib-HepB (hexavalent) + pneumocoque (PCV).", "Rotavirus (oral), 2 ou 3 doses entre 2 et 4 mois."]}],
+  ["2 mois", {r:["DTCaP-Hib-HepB (hexavalent) + pneumocoque (Prevenar 20).", "Rotavirus (oral), 2 ou 3 doses entre 2 et 4 mois."]}],
   ["3 mois", {r:["Méningocoque B."]}],
   ["4 mois", {r:["Hexavalent + pneumocoque."]}],
   ["5 mois", {r:["Méningocoque B."]}],
-  ["6 mois", {r:["Méningocoques ACWY."]}],
+  ["6 mois", {r:["Méningocoques ACWY.", "Pneumocoque (Prevenar 20) : 3e dose, schéma 3+1 recommandé par la HAS en juillet 2026."]}],
   ["11 mois", {r:["Rappel hexavalent + pneumocoque."]}],
   ["12 mois", {r:["ROR (1re dose) + méningocoque B (rappel) + méningocoques ACWY (rappel)."]}],
   ["16-18 mois", {r:["ROR (2e dose)."]}]]},
- note:["11 vaccins obligatoires (nés après 2018) + méningocoques B et ACWY obligatoires (nés après le 1er janvier 2023).", "BCG : seulement si risque élevé de tuberculose, dès 1 mois.", "VRS : vaccin maternel (32-36 SA) ou nirsévimab au bébé ; rattrapage nirsévimab pendant la 1re année si né hors saison."]}
+ note:["11 vaccins obligatoires (nés après 2018) + méningocoques B et ACWY obligatoires (nés après le 1er janvier 2023).", "BCG : seulement si risque élevé de tuberculose, dès 1 mois.", "VRS : vaccin maternel (32-36 SA) ou nirsévimab au bébé ; rattrapage nirsévimab pendant la 1re année si né hors saison."]},
+
+{id:"impetigo", sp:"dermato", t:"Impétigo", k:"impétigo staphylocoque streptocoque croûtes mélicériques mupirocine ecthyma", src:["imp"], ped:true,
+ tree:{q:"Forme ?", o:[
+  ["Localisée : < 2 % de la surface, < 6 lésions, pas d'extension rapide", {r:["Toilette quotidienne à l'eau et au savon ; pas d'antiseptique.", "Mupirocine pommade 2 à 3 fois/j pendant 5 jours (préférée à l'acide fusidique).", "Pas d'antibiotique par voie générale."]}],
+  ["Grave : ecthyma, > 2 % de la surface, > 6 lésions ou extension rapide", {q:"Patient ?", o:[
+    ["Adulte", {r:["Pristinamycine 1 g × 3/j pendant 7 jours,", "ou céfalexine 2 à 4 g/j pendant 7 jours.", "Allergie aux pénicillines : pristinamycine.", "Vaseline 2 fois/j après la toilette ; pas d'antibiotique local associé ; prélèvement bactériologique ; avis spécialisé."]}],
+    ["Enfant", {r:[{t:"Amoxicilline-acide clavulanique",d:[80,3000,3],s:"pendant 7 jours"}, {t:"Ou céfalexine",d:[50,4000,3],s:"en 2 à 3 prises, pendant 7 jours"}, "Allergie aux pénicillines :", {t:"Clarithromycine",d:[15,1000,2],s:"pendant 7 jours"}, "Prélèvement bactériologique ; avis spécialisé."]}]]}]]},
+ note:["Éviction de collectivité inutile si les lésions sont couvertes, sinon 3 jours après le début du traitement.", "Rechercher une dermatose sous-jacente (gale, eczéma, pédiculose)."]},
+
+{id:"gale", sp:"dermato", t:"Gale", k:"gale sarcopte prurit nocturne sillons ivermectine perméthrine", src:["gale"],
+ tree:{q:"Situation ?", o:[
+  ["Gale commune de l'adulte ou de l'enfant ≥ 15 kg", {r:["Ivermectine 200 µg/kg per os à jeun à J1 et J7,", "ou perméthrine 5 % crème sur tout le corps (y compris le visage chez l'enfant, hors muqueuses), laisser 8 à 12 h, à J1 et J7.", "Alternative : benzoate de benzyle (2 applications à J1 et J7).", "Traiter en même temps tous les contacts proches, même sans symptôme.", "Linge et literie : lavage à 60 °C, ou isolement dans un sac fermé 72 h (ou 8 jours selon le produit)."]}],
+  ["Enfant < 15 kg ou nourrisson", {r:["Perméthrine 5 % dès 2 mois (ou benzoate de benzyle dès 1 mois), à J1 et J7.", "Ivermectine contre-indiquée < 15 kg."]}],
+  ["Grossesse", {r:["Perméthrine ou ivermectine à J1 et J7 ; benzoate de benzyle en alternative (application ≤ 12 h)."]}],
+  ["Gale profuse ou hyperkératosique", {r:["Avis dermatologique, souvent hospitalisation avec isolement.", "Traitement oral et local associés et répétés, kératolytique."]}]]},
+ note:["Le prurit peut persister 2 à 4 semaines après un traitement efficace : ce n'est pas un échec.", "Collectivités : signalement à l'ARS si cas groupés."]},
+
+{id:"zona", sp:"dermato", t:"Zona", k:"zona herpès zoster valaciclovir douleur post-zostérienne ophtalmique Shingrix", src:["zona","zonav"],
+ tree:{q:"Situation ?", o:[
+  ["Zona ophtalmique", {r:["Valaciclovir 1 g × 3/j pendant 7 jours (débuter dans les 72 h).", "Avis ophtalmologique rapide (kératite, uvéite)."], w:["Atteinte oculaire : risque visuel."]}],
+  ["Zona d'un autre territoire, ≥ 50 ans", {r:["Valaciclovir 1 g × 3/j pendant 7 jours, débuté dans les 72 h suivant l'éruption (prévention des douleurs post-zostériennes).", "Antalgiques adaptés ; soins locaux (eau et savon, pas de topique)."]}],
+  ["Zona d'un autre territoire, < 50 ans, non immunodéprimé", {r:["Pas d'antiviral systématique.", "Antalgiques, soins locaux."]}],
+  ["Immunodéprimé", {r:["Antiviral systématique ; aciclovir IV en hospitalisation si forme grave ou disséminée."]}]]},
+ note:["Adapter la dose de valaciclovir à la fonction rénale (DFG < 50).", "Douleurs post-zostériennes : gabapentine, prégabaline, amitriptyline ou emplâtre de lidocaïne.", "Prévention : vaccin Shingrix (2 doses à 2 mois d'intervalle) recommandé à partir de 65 ans et chez l'immunodéprimé dès 18 ans (HAS 2024)."]},
+
+{id:"acne", sp:"dermato", t:"Acné", k:"acné comédons papules pustules peroxyde de benzoyle rétinoïde isotrétinoïne doxycycline", src:["acne"],
+ tree:{q:"Sévérité ?", o:[
+  ["Légère (comédons, quelques papulo-pustules)", {r:["Rétinoïde topique (adapalène) ou peroxyde de benzoyle, ou association adapalène + peroxyde de benzoyle.", "Réévaluer à 3 mois."]}],
+  ["Moyenne (papulo-pustules nombreuses)", {r:["Association topique adapalène + peroxyde de benzoyle.", "Si étendue (dos) ou échec : doxycycline 100 mg/j pendant 3 mois maximum, toujours associée à un traitement local.", "Pas d'antibiotique local seul (résistances)."]}],
+  ["Sévère (nodules, cicatrices) ou échec d'un traitement bien conduit", {r:["Isotrétinoïne orale : prescription initiale par le dermatologue (accord de soins, test de grossesse mensuel et contraception chez la femme, surveillance de l'humeur et du bilan lipidique et hépatique)."], w:["Isotrétinoïne : tératogène majeur."]}]]},
+ note:["Femme : une COC (lévonorgestrel) peut aider ; pas d'association isotrétinoïne et cyclines (hypertension intracrânienne).", "Doxycycline : photosensibilisante, à prendre au repas avec un grand verre d'eau."]},
+
+{id:"dermatite-atopique", sp:"dermato", t:"Dermatite atopique (eczéma)", k:"eczéma atopique dermocorticoïde émollient tacrolimus prurit", src:["da"],
+ tree:{q:"Situation ?", o:[
+  ["Poussée", {r:["Dermocorticoïde 1 fois/j sur les lésions jusqu'à disparition (en général 1 à 2 semaines) : activité modérée sur le visage et les plis ou chez le nourrisson, forte sur le corps.", "Quantité : 1 unité phalangette (≈ 0,5 g) couvre 2 paumes adultes.", "Émollient quotidien sur tout le corps."]}],
+  ["Entretien (poussées fréquentes)", {r:["Émollients quotidiens.", "Traitement proactif : dermocorticoïde ou tacrolimus 2 fois/semaine sur les zones habituellement atteintes.", "Tacrolimus pommade possible sur le visage dès 2 ans."]}],
+  ["Forme sévère ou échec", {r:["Avis dermatologique : photothérapie, ciclosporine, dupilumab, inhibiteurs de JAK."]}]]},
+ note:["La corticophobie est la 1re cause d'échec : expliquer et prescrire une quantité suffisante.", "Surinfection (impétiginisation, eczéma herpeticum = urgence)."]},
+
+{id:"psoriasis", sp:"dermato", t:"Psoriasis", k:"psoriasis plaques dermocorticoïde calcipotriol méthotrexate", src:["pso"],
+ tree:{q:"Étendue ?", o:[
+  ["Localisé (< 10 % de la surface, retentissement faible)", {r:["Association calcipotriol + bétaméthasone (gel ou mousse) 1 fois/j, 4 semaines, puis entretien 2 fois/semaine.", "Émollients, kératolytiques si squames épaisses.", "Cuir chevelu : shampooing ou lotion corticoïde."]}],
+  ["Étendu, retentissement important ou atteinte des ongles, du visage, des plis, des organes génitaux", {r:["Avis dermatologique : photothérapie, méthotrexate, ciclosporine, aprémilast, biothérapies."]}]]},
+ note:["Rechercher un rhumatisme psoriasique (douleurs articulaires, dactylite, talalgies) et un syndrome métabolique.", "Éviter l'arrêt brutal d'une corticothérapie générale (rebond, psoriasis pustuleux)."]},
+
+{id:"urticaire", sp:"dermato", t:"Urticaire", k:"urticaire antihistaminique angio-œdème", src:["urt"],
+ tree:{q:"Situation ?", o:[
+  ["Signes d'anaphylaxie (dyspnée, dysphonie, malaise, hypotension)", {r:["Adrénaline IM : voir fiche Anaphylaxie. 15."], w:["Urgence vitale."]}],
+  ["Urticaire aiguë (< 6 semaines)", {r:["Antihistaminique H1 de 2e génération (cétirizine, desloratadine, bilastine…) à dose standard.", "Rechercher un déclencheur (infection virale, médicament, aliment) ; pas de bilan systématique.", "Corticoïdes non recommandés en routine."]}],
+  ["Urticaire chronique (> 6 semaines)", {r:["Antihistaminique H1 de 2e génération en continu ; augmenter jusqu'à 4 fois la dose si besoin (hors AMM).", "Bilan minimal : NFS, CRP ; TSH et anticorps anti-TPO selon contexte.", "Échec : avis spécialisé (omalizumab)."]}]]},
+ note:["Angio-œdème sans urticaire, surtout sous IEC : penser à un angio-œdème bradykinique (antihistaminiques inefficaces)."]},
+
+{id:"mycose-cutanee", sp:"dermato", t:"Mycoses de la peau et des ongles", k:"intertrigo pied d'athlète onychomycose teigne pityriasis versicolor terbinafine", src:["myco"],
+ tree:{q:"Localisation ?", o:[
+  ["Intertrigo, pied d'athlète, herpès circiné", {r:["Antifongique local (azolé ou terbinafine crème) 2 à 4 semaines.", "Sécher les plis, chaussettes en coton."]}],
+  ["Onychomycose", {r:["Prélèvement mycologique avant tout traitement systémique.", "Atteinte distale limitée : vernis (amorolfine, ciclopirox) 6 à 12 mois.", "Atteinte de la matrice ou étendue : terbinafine 250 mg/j, 6 semaines (mains) à 3 mois (pieds) ; bilan hépatique avant."]}],
+  ["Teigne du cuir chevelu (enfant)", {r:["Prélèvement mycologique, traitement oral (griséofulvine ou terbinafine selon l'espèce) + local, 6 à 8 semaines.", "Enquête dans l'entourage (et les animaux)."]}],
+  ["Pityriasis versicolor", {r:["Kétoconazole gel moussant en application unique, ou azolé local.", "Dépigmentation résiduelle prolongée normale."]}]]},
+ note:["Candidose des plis : azolé local ; rechercher un diabète si récidive."]},
+
+{id:"lesion-pigmentee", sp:"dermato", t:"Lésion pigmentée suspecte (mélanome)", k:"naevus grain de beauté mélanome ABCDE dépistage", src:["mela"],
+ tree:{q:"Lésion ?", o:[
+  ["Critère ABCDE ou « vilain petit canard » (lésion différente des autres)", {r:["Avis dermatologique rapide (dermoscopie, exérèse).", "A asymétrie, B bords irréguliers, C couleur hétérogène, D diamètre > 6 mm, E évolution récente."]}],
+  ["Nævus banal, sujet à risque (phototype clair, > 50 nævus, ATCD familial ou personnel de mélanome)", {r:["Auto-examen tous les 3 mois, examen cutané annuel par le médecin ou le dermatologue.", "Photoprotection."]}]]},
+ note:["Toute lésion qui saigne, change ou ne cicatrise pas doit être montrée."]},
+
+{id:"oeil-rouge", sp:"orlo", t:"Œil rouge", k:"œil rouge douloureux glaucome kératite uvéite conjonctivite", src:["oeil"],
+ tree:{q:"Douleur ou baisse de vision ?", o:[
+  ["Oui (douleur, baisse d'acuité, photophobie, cercle périkératique)", {r:["Avis ophtalmologique en urgence.", "Causes : glaucome aigu par fermeture de l'angle (œil dur, mydriase aréactive, nausées), kératite, uvéite, sclérite, corps étranger."], w:["Pas de collyre corticoïde ni anesthésiant sans avis ophtalmologique."]}],
+  ["Non, sans baisse de vision", {q:"Aspect ?", o:[
+    ["Rougeur diffuse avec sécrétions", {r:["Conjonctivite : voir fiche Conjonctivite."]}],
+    ["Hémorragie sous-conjonctivale isolée", {r:["Bénigne : contrôler la PA ; INR si AVK."]}]]}]]},
+ note:["Porteur de lentilles avec œil rouge : avis ophtalmologique (kératite amibienne ou bactérienne)."]},
+
+{id:"conjonctivite", sp:"orlo", t:"Conjonctivite", k:"conjonctivite bactérienne virale allergique collyre", src:["conj"],
+ tree:{q:"Type ?", o:[
+  ["Virale (larmoiement, adénopathie prétragienne, contexte viral)", {r:["Lavages au sérum physiologique 4 à 6 fois/j ; pas d'antibiotique.", "Très contagieuse : hygiène des mains, linge personnel."]}],
+  ["Bactérienne (sécrétions purulentes, paupières collées)", {r:["Lavages au sérum physiologique ± collyre antiseptique.", "Collyre antibiotique si facteur de risque ou signes de gravité : sécrétions purulentes importantes, chémosis, œdème palpébral, larmoiement important, baisse d'acuité, photophobie, terrain fragile (diabète, immunodépression, lentilles)."]}],
+  ["Allergique (prurit, bilatérale, contexte saisonnier)", {r:["Lavages, collyre antihistaminique ou antidégranulant ; antihistaminique oral si rhinite associée."]}]]},
+ note:["Consulter si baisse de vision, douleur intense, aggravation ou persistance au-delà de 6 jours.", "Nouveau-né : conjonctivite purulente = avis spécialisé (gonocoque, chlamydia)."]},
+
+{id:"otite-externe", sp:"orlo", t:"Otite externe", k:"otite externe baignade conduit auditif gouttes", src:["oe"],
+ tree:{q:"Situation ?", o:[
+  ["Otite externe simple (douleur à la traction du pavillon, conduit inflammatoire)", {r:["Gouttes auriculaires antibiotiques (ciprofloxacine, ± corticoïde) 7 jours.", "Antalgiques ; pas d'antibiotique par voie générale.", "Protéger le conduit de l'eau."]}],
+  ["Diabétique ou immunodéprimé, douleur intense, paralysie faciale", {r:["Suspicion d'otite externe nécrosante : avis ORL urgent."], w:["Otite externe maligne (Pseudomonas) chez le diabétique âgé."]}]]},
+ note:["Tympan non visualisable : préférer des gouttes non ototoxiques (fluoroquinolones)."]},
+
+{id:"rhinite-allergique", sp:"orlo", t:"Rhinite allergique", k:"rhinite allergique pollen antihistaminique corticoïde nasal désensibilisation", src:["rhin"],
+ tree:{q:"Sévérité ?", o:[
+  ["Symptômes légers ou intermittents", {r:["Antihistaminique H1 de 2e génération oral ou nasal.", "Lavages de nez au sérum physiologique, éviction de l'allergène."]}],
+  ["Symptômes modérés à sévères ou persistants", {r:["Corticoïde nasal en continu pendant la saison (mométasone, fluticasone…), ± antihistaminique.", "Association azélastine + fluticasone si insuffisant.", "Bilan allergologique et immunothérapie spécifique si gêne persistante."]}]]},
+ note:["Rechercher un asthme associé.", "Vasoconstricteurs nasaux : à éviter (effets cardiovasculaires et neurologiques graves)."]},
+
+{id:"surdite-brutale", sp:"orlo", t:"Surdité brutale", k:"surdité brusque hypoacousie acouphène urgence ORL", src:["surd"],
+ tree:{q:"Examen ?", o:[
+  ["Bouchon de cérumen, otite ou corps étranger visible", {r:["Traiter la cause."]}],
+  ["Tympan normal, surdité unilatérale de perception (Weber latéralisé du côté sain)", {r:["Urgence ORL dans les 24-48 h (audiogramme).", "Corticothérapie à discuter rapidement par l'ORL.", "IRM des conduits auditifs internes secondairement (neurinome)."], w:["Ne pas retarder : le pronostic dépend de la précocité."]}]]}},
+
+{id:"epistaxis", sp:"orlo", t:"Épistaxis", k:"saignement de nez compression anticoagulant", src:["epi2"],
+ tree:{q:"Situation ?", o:[
+  ["Épistaxis bénigne, état hémodynamique stable", {r:["Moucher, puis compression bidigitale des ailes du nez 10 à 15 minutes, tête penchée en avant.", "Si persistance : méchage (mèche résorbable ou hémostatique).", "Contrôler la PA ; INR si AVK."]}],
+  ["Abondante, récidivante, retentissement hémodynamique, sous anticoagulant", {r:["Urgences ORL : méchage antérieur ± postérieur, NFS, hémostase."], w:["Épistaxis grave : 15."]}]]},
+ note:["Épistaxis récidivantes unilatérales chez l'adolescent : avis ORL (fibrome nasopharyngien).", "Récidives : rechercher maladie de Rendu-Osler, trouble de l'hémostase."]},
+
+{id:"hyperthyroidie", sp:"endoc", t:"Hyperthyroïdie", k:"hyperthyroïdie Basedow TSH basse thyréotoxicose antithyroïdien", src:["hyper"],
+ tree:{q:"Étape ?", o:[
+  ["TSH basse : diagnostic", {r:["Doser T4L (et T3L si T4L normale).", "TSH 0,1-0,4 mUI/L : recontrôler dans quelques semaines.", "Cause : anticorps anti-récepteur de la TSH (TRAb) ; échographie ± scintigraphie.", "Médicaments : amiodarone, iode, immunothérapies."]}],
+  ["Hyperthyroïdie confirmée", {r:["Bêtabloquant non cardiosélectif (propranolol) pour les symptômes, en l'absence de contre-indication.", "Avis endocrinologique : antithyroïdien de synthèse (thiamazole) en 1re intention dans la maladie de Basedow.", "Nodule toxique : iode radioactif ou chirurgie."], w:["Sous antithyroïdien : fièvre ou angine = NFS en urgence (agranulocytose)."]}]]},
+ note:["Thyroïdite (post-partum, subaiguë douloureuse) : pas d'antithyroïdien, traitement symptomatique.", "Hyperthyroïdie infraclinique : traiter si > 65 ans, cardiopathie ou ostéoporose."]},
+
+{id:"nodule-thyroide", sp:"endoc", t:"Nodule thyroïdien", k:"nodule thyroïde EU-TIRADS cytoponction TSH", src:["nod"],
+ tree:{q:"TSH ?", o:[
+  ["Basse", {r:["Doser T4L (± T3L) ; scintigraphie : nodule hyperfonctionnel presque toujours bénin, pas de cytoponction.", "Avis endocrinologique."]}],
+  ["Normale ou haute", {q:"Échographie : score EU-TIRADS ?", o:[
+    ["EU-TIRADS 2", {r:["Bénin, pas de cytoponction ni de surveillance systématique."]}],
+    ["EU-TIRADS 3", {r:["Cytoponction si > 20 mm ; sinon échographie à 2 et 5 ans."]}],
+    ["EU-TIRADS 4", {r:["Cytoponction si ≥ 15 mm ; sinon échographie à 2 et 5 ans."]}],
+    ["EU-TIRADS 5", {r:["Cytoponction si ≥ 10 mm ; ≤ 10 mm : pas de ponction, surveillance (avis spécialisé)."]}]]}]]},
+ note:["Calcitonine seulement si ATCD personnel ou familial de cancer médullaire ou symptômes (diarrhée, flush), et avant chirurgie.", "Échographie thyroïdienne non indiquée en dépistage."]},
+
+{id:"obesite", sp:"endoc", t:"Surpoids et obésité de l'adulte", k:"obésité IMC perte de poids GLP-1 sémaglutide chirurgie bariatrique", src:["obes"],
+ tree:{q:"IMC et complications ?", o:[
+  ["IMC 25-30 ou obésité sans complication", {r:["Évaluation globale : habitudes alimentaires, activité physique, sommeil, santé mentale, médicaments favorisants.", "Objectif réaliste : perte de 5 à 15 % du poids, maintien à long terme.", "Activité physique adaptée, accompagnement diététique, TCC si troubles du comportement alimentaire."]}],
+  ["Obésité avec complications ou IMC ≥ 35", {r:["Prise en charge pluriprofessionnelle (niveau 2) ; médicaments à discuter : analogues du GLP-1 (sémaglutide, tirzépatide) en complément des mesures hygiéno-diététiques, selon AMM et remboursement en vigueur.", "Chirurgie bariatrique à discuter si IMC ≥ 40, ou ≥ 35 avec comorbidité, après échec d'une prise en charge bien conduite de 6 à 12 mois."]}]]},
+ note:["Bilan : glycémie à jeun ou HbA1c, bilan lipidique, transaminases (FIB-4), TSH si signes, PA, dépister le SAOS.", "Ne pas stigmatiser ; peser avec l'accord du patient."]},
+
+{id:"corticotherapie", sp:"endoc", t:"Corticothérapie au long cours", k:"corticoïdes prednisone ostéoporose cortisonique insuffisance surrénale sevrage", src:["cortico"],
+ tree:{q:"Question ?", o:[
+  ["Début d'une corticothérapie > 3 mois", {r:["Prévention de l'ostéoporose : densitométrie, calcium et vitamine D ; bisphosphonate si ≥ 7,5 mg/j d'équivalent prednisone chez un patient à risque (ménopause, > 50 ans, ATCD fracture).", "Surveiller PA, glycémie, poids, kaliémie ; vaccins à jour (pas de vaccin vivant si ≥ 10 mg/j > 2 semaines).", "Activité physique, apports protéiques suffisants ; régime sans sel strict non nécessaire."]}],
+  ["Arrêt après une corticothérapie prolongée (> 3 semaines)", {r:["Décroissance progressive jusqu'à 5-7,5 mg/j d'équivalent prednisone.", "Puis décroissance lente ; cortisol à 8 h si doute sur une insuffisance surrénale.", "Expliquer les signes d'insuffisance surrénale aiguë (fatigue, vomissements, douleurs abdominales, hypotension) et l'adaptation en cas de stress (fièvre, chirurgie)."], w:["Ne jamais arrêter brutalement après plusieurs semaines de traitement."]}]]}},
+
+{id:"polyarthrite", sp:"ortho", t:"Polyarthrite rhumatoïde : suspicion", k:"PR polyarthrite anti-CCP facteur rhumatoïde méthotrexate synovite", src:["pr"],
+ tree:{q:"Signes ?", o:[
+  ["Arthrites d'au moins 3 articulations, mains/poignets, raideur matinale > 30 min, depuis > 6 semaines", {r:["Avis rhumatologique rapide (idéalement < 6 semaines) : fenêtre d'opportunité thérapeutique.", "Bilan : VS, CRP, NFS, facteur rhumatoïde, anti-CCP, anticorps antinucléaires, créatinine, transaminases, sérologies VHB et VHC (avant traitement).", "Radiographies des mains, poignets et pieds de face.", "AINS en attendant ; pas de corticothérapie avant l'avis spécialisé si possible."]}]]},
+ note:["Traitement de fond de 1re intention : méthotrexate (rhumatologue), avec acide folique.", "Sous méthotrexate : NFS, transaminases, créatinine régulièrement ; contraception ; vaccins (pas de vaccin vivant sous biothérapie)."]},
+
+{id:"spondyloarthrite", sp:"ortho", t:"Spondyloarthrite : suspicion", k:"spondylarthrite ankylosante lombalgie inflammatoire HLA-B27 sacro-iliite", src:["spa"],
+ tree:{q:"Lombalgie inflammatoire ? (début < 45 ans, > 3 mois, réveil en 2e partie de nuit, dérouillage matinal, amélioration par l'activité et les AINS)", o:[
+  ["Oui", {r:["Rechercher : enthésites (talalgies), dactylite, uvéite, psoriasis, MICI, ATCD familiaux.", "CRP, HLA-B27 ; radiographie du bassin (sacro-iliaques), IRM des sacro-iliaques si radiographie normale.", "AINS à dose efficace en 1re intention ; kinésithérapie et activité physique.", "Avis rhumatologique."]}],
+  ["Non", {r:["Lombalgie commune : voir fiche Lombalgie."]}]]}},
+
+{id:"ppr-horton", sp:"ortho", t:"Pseudo-polyarthrite rhizomélique et maladie de Horton", k:"PPR Horton artérite temporale céphalée VS CRP corticoïdes cécité", src:["ppr"],
+ tree:{q:"Tableau ?", o:[
+  ["Signes de Horton (> 50 ans : céphalée temporale récente, claudication de la mâchoire, hyperesthésie du cuir chevelu, troubles visuels)", {r:["Urgence : CRP/VS, puis corticothérapie sans attendre la confirmation (prednisone 0,7 à 1 mg/kg/j ; bolus IV si signes visuels).", "Confirmation rapide : écho-Doppler des artères temporales ou biopsie (dans les jours suivant le début du traitement).", "Avis spécialisé le jour même."], w:["Troubles visuels : risque de cécité définitive, hospitalisation immédiate."]}],
+  ["PPR isolée (> 50 ans : douleurs inflammatoires des épaules et du bassin, raideur matinale, CRP élevée)", {r:["Éliminer : PR, néoplasie, infection, Horton associé (examen et interrogatoire ciblés).", "Prednisone 12,5 à 25 mg/j ; amélioration spectaculaire attendue en quelques jours.", "Décroissance progressive sur 12 à 24 mois ; prévention de l'ostéoporose cortisonique."]}]]}},
+
+{id:"osteoporose", sp:"ortho", t:"Ostéoporose", k:"ostéoporose densitométrie fracture bisphosphonate T-score FRAX", src:["osteo","osteo2"],
+ tree:{q:"Situation ?", o:[
+  ["Fracture de fragilité sévère (fémur, vertèbre, bassin, humérus proximal, fémur distal, tibia proximal, 3 côtes)", {r:["Traitement indiqué en urgence (dans les 3 mois) après densitométrie.", "Bisphosphonate (alendronate, risédronate, zolédronate) en 1re intention ; tériparatide si ≥ 2 fractures vertébrales ; romosozumab selon AMM (spécialiste).", "Filière fracture (FLS) si disponible."]}],
+  ["Fracture de fragilité non sévère", {r:["Densitométrie : traiter si T-score ≤ -2,5 (selon FRAX entre -1 et -2,5)."]}],
+  ["Pas de fracture, facteurs de risque", {r:["Densitométrie si : corticothérapie ≥ 7,5 mg/j > 3 mois, ménopause précoce, IMC < 19, ATCD familial de fracture du col, pathologie ou traitement inducteur.", "Traiter si T-score < -3, ou ≤ -2,5 avec d'autres facteurs de risque (FRAX)."]}]]},
+ note:["Bilan avant traitement : NFS, CRP, calcium, phosphore, albumine, créatinine, 25-OH vitamine D, électrophorèse des protéines (testostérone chez l'homme).", "Bilan bucco-dentaire avant bisphosphonate, puis 1 fois/an ; corriger la carence en calcium et vitamine D, prévenir les chutes.", "Dénosumab : ne jamais arrêter sans relais par bisphosphonate (rebond fracturaire)."]},
+
+{id:"hbp", sp:"uro", t:"Hypertrophie bénigne de la prostate", k:"HBP prostate dysurie pollakiurie alphabloquant tamsulosine finastéride IPSS", src:["hbp"],
+ tree:{q:"Gêne ? (score IPSS)", o:[
+  ["Légère (IPSS ≤ 7) ou peu gênante", {r:["Abstention surveillance, conseils : limiter les boissons le soir, café, alcool ; mictions régulières."]}],
+  ["Modérée à sévère et gênante", {r:["Alphabloquant (tamsulosine, alfuzosine, silodosine) : effet rapide ; prévenir de l'hypotension orthostatique et de l'éjaculation rétrograde.", "Volume prostatique > 40 ml : inhibiteur de la 5-alpha-réductase (finastéride, dutastéride), effet en 6 mois, diminue le PSA de moitié.", "Urgences mictionnelles prédominantes : ajouter un anticholinergique ou le mirabégron si résidu faible."]}],
+  ["Complications : rétention, infections, lithiase, insuffisance rénale, hématurie", {r:["Avis urologique (chirurgie)."], w:["Rétention aiguë d'urine : sondage en urgence."]}]]},
+ note:["Bilan : toucher rectal, BU ± ECBU, créatinine, PSA après information ; échographie avec résidu post-mictionnel.", "Diurèse nocturne : rechercher un SAOS, une IC, un diabète."]},
+
+{id:"psa", sp:"uro", t:"PSA et dépistage du cancer de la prostate", k:"PSA dépistage prostate IRM toucher rectal", src:["psa"],
+ tree:{q:"Situation ?", o:[
+  ["Homme asymptomatique qui s'interroge", {r:["Pas de dépistage organisé en France ; information sur bénéfices et risques (surdiagnostic), décision partagée.", "Si demande : à partir de 50 ans (45 ans si ATCD familial ou origine afro-caribéenne ; 40 ans si mutation BRCA2), espérance de vie > 10-15 ans.", "PSA normal : recontrôle tous les 2 à 4 ans (1 à 2 ans si risque accru)."]}],
+  ["PSA élevé", {r:["Recontrôler à plus de 3 semaines (éliminer infection, éjaculation, sondage récent).", "PSA élevé confirmé ou en hausse : IRM prostatique puis urologue (biopsies ciblées selon IRM).", "Toucher rectal anormal : urologue quelle que soit la valeur du PSA."]}]]},
+ note:["Sous inhibiteur de la 5-alpha-réductase, multiplier le PSA par 2 pour l'interpréter."]},
+
+{id:"dysfonction-erectile", sp:"uro", t:"Dysfonction érectile", k:"impuissance érection sildénafil tadalafil IPDE5", src:["de"],
+ tree:{q:"Prise en charge", o:[
+  ["Bilan et traitement", {r:["Rechercher des facteurs de risque CV (marqueur de maladie vasculaire) : PA, glycémie à jeun, bilan lipidique ; testostérone totale le matin si baisse de libido.", "Médicaments en cause : bêtabloquants, thiazidiques, antidépresseurs, antiandrogènes.", "IPDE5 (sildénafil 50 mg à la demande, tadalafil 10-20 mg à la demande ou 5 mg/j), après avoir vérifié l'absence de contre-indication.", "Échec : urologue ou sexologue (injections intracaverneuses)."], w:["Contre-indication absolue : dérivés nitrés et donneurs de NO (risque d'hypotension grave) ; cardiopathie instable."]}]]}},
+
+{id:"incontinence", sp:"uro", t:"Incontinence urinaire de la femme", k:"incontinence urinaire effort urgenturie rééducation périnéale mirabégron", src:["incont"],
+ tree:{q:"Type ?", o:[
+  ["Incontinence d'effort (toux, rire, sport)", {r:["Rééducation périnéale (kinésithérapeute ou sage-femme), 1re intention.", "Perte de poids si surpoids.", "Échec : avis urologique ou gynécologique (bandelette sous-urétrale)."]}],
+  ["Urgenturie (besoin impérieux)", {r:["Éliminer une infection (BU), un globe, un diabète.", "Conseils : calendrier mictionnel, éviter les excitants, rééducation.", "Médicament : mirabégron ou anticholinergique (prudence chez le sujet âgé : troubles cognitifs) ; estrogènes locaux après la ménopause."]}],
+  ["Mixte", {r:["Traiter en priorité la composante la plus gênante."]}]]}},
+
+{id:"anemie", sp:"hemato", t:"Anémie", k:"anémie hémoglobine ferritine microcytaire macrocytaire carence martiale B12", src:["anem"],
+ tree:{q:"VGM ?", o:[
+  ["Microcytaire (VGM < 80 fl)", {r:["Ferritine : < 30 µg/L = carence martiale (si CRP normale ; seuil plus haut en cas d'inflammation).", "Carence martiale : rechercher la cause (saignement gynécologique ; chez l'homme et la femme ménopausée : endoscopies digestives haute et basse).", "Fer oral 1 prise un jour sur deux ou quotidienne à jeun, 3 mois après normalisation de l'Hb ; IV si intolérance, malabsorption ou IC.", "Ferritine normale ou élevée : inflammation, thalassémie (électrophorèse de l'hémoglobine)."]}],
+  ["Normocytaire (80-100 fl)", {r:["Réticulocytes : > 120 G/L = régénérative (hémorragie aiguë, hémolyse : bilirubine libre, LDH, haptoglobine).", "Arégénérative : insuffisance rénale, inflammation, hypothyroïdie, atteinte médullaire (avis hématologique si autres lignées touchées)."]}],
+  ["Macrocytaire (VGM > 100 fl)", {r:["Vitamine B12, folates, TSH, bilan hépatique, GGT (alcool), réticulocytes.", "Carence en B12 : rechercher une maladie de Biermer (anticorps anti-facteur intrinsèque) ; supplémentation orale ou IM.", "Sans cause : avis hématologique (myélodysplasie)."]}]]},
+ note:["Anémie sévère, mal tolérée, ou associée à d'autres cytopénies : avis en urgence.", "Seuils : Hb < 13 g/dl (homme), < 12 g/dl (femme), < 10,5 g/dl (grossesse au 2e trimestre)."]},
+
+{id:"nfs-anomalies", sp:"hemato", t:"NFS : plaquettes et globules blancs anormaux", k:"thrombopénie hyperleucocytose lymphocytose neutropénie polyglobulie thrombocytose", src:["nfs"],
+ tree:{q:"Anomalie ?", o:[
+  ["Thrombopénie (< 150 G/L)", {r:["Contrôler sur tube citraté (fausse thrombopénie à l'EDTA) et frottis.", "Causes : médicaments (héparine), alcool, cirrhose, virus (VIH, VHC), PTI, grossesse.", "< 50 G/L ou syndrome hémorragique : avis hématologique rapide ; < 20 G/L ou saignement muqueux : urgence."]}],
+  ["Neutropénie (< 1,5 G/L)", {r:["< 0,5 G/L avec fièvre : urgence (antibiothérapie IV).", "Origine africaine : neutropénie ethnique bénigne fréquente (souvent > 1 G/L).", "Causes : médicaments (antithyroïdiens, métamizole, clozapine), viroses, carences ; avis si persistante ou < 1 G/L."]}],
+  ["Hyperlymphocytose (> 4 G/L)", {r:["Contexte viral : contrôle à 4-6 semaines.", "Persistante chez l'adulte : immunophénotypage lymphocytaire (LLC)."]}],
+  ["Polynucléose neutrophile", {r:["Infection, inflammation, tabac, corticoïdes, stress.", "Persistante inexpliquée avec myélémie ou splénomégalie : avis hématologique."]}],
+  ["Hyperéosinophilie (> 0,5 G/L)", {r:["Allergie, médicaments, parasites (sérologies selon voyages), cancers.", "> 1,5 G/L persistante : bilan spécialisé."]}],
+  ["Hyperplaquettose (> 450 G/L) ou polyglobulie", {r:["Hyperplaquettose : carence martiale, inflammation, splénectomie ; persistante inexpliquée : recherche de JAK2.", "Hb > 16,5 (homme) ou > 16 g/dl (femme) : éliminer tabac, SAOS, testostérone ; JAK2, avis hématologique."]}]]}},
+
+{id:"adenopathie", sp:"hemato", t:"Adénopathie", k:"ganglion adénopathie lymphome biopsie", src:["adp"],
+ tree:{q:"Caractéristiques ?", o:[
+  ["Signes de gravité : > 2 cm, sus-claviculaire, dure, fixée, persistante > 4-6 semaines, signes généraux (fièvre, sueurs, amaigrissement), splénomégalie", {r:["NFS, frottis, CRP, LDH, sérologies (VIH, EBV, CMV, toxoplasmose, syphilis).", "Échographie ganglionnaire ; scanner selon contexte.", "Avis pour biopsie-exérèse (pas de cytoponction seule)."]}],
+  ["Petite (< 1-1,5 cm), mobile, contexte infectieux de voisinage", {r:["Traiter la cause, surveillance clinique à 4-6 semaines."]}]]},
+ note:["Ne pas donner de corticoïdes avant le diagnostic (masque un lymphome)."]},
+
+{id:"avk-inr", sp:"hemato", t:"AVK : INR trop élevé", k:"AVK warfarine fluindione INR surdosage vitamine K", src:["avk"],
+ tree:{q:"Saignement ?", o:[
+  ["Hémorragie grave (abondante, mal tolérée, localisation menaçante)", {r:["Hospitalisation en urgence : arrêt de l'AVK, CCP (environ 25 UI/kg) + vitamine K 10 mg."], w:["15."]}],
+  ["Pas de saignement : INR cible 2,5", {q:"INR mesuré ?", o:[
+    ["< 4", {r:["Pas de saut de prise, pas de vitamine K."]}],
+    ["4 à < 6", {r:["Sauter une prise, pas de vitamine K.", "INR le lendemain."]}],
+    ["6 à < 10", {r:["Arrêter l'AVK, vitamine K 1 à 2 mg per os.", "INR le lendemain."]}],
+    ["≥ 10", {r:["Arrêter l'AVK, vitamine K 5 mg per os.", "INR le lendemain."]}]]}],
+  ["Pas de saignement : INR cible ≥ 3 (valve mécanique)", {r:["INR 4-6 : pas de saut de prise ; 6-10 : saut d'une prise et avis spécialisé (vitamine K 1-2 mg à discuter) ; ≥ 10 : avis sans délai ou hospitalisation."]}]]},
+ note:["Toujours rechercher la cause du surdosage (interaction, alimentation, infection, erreur de prise).", "Reprendre l'AVK à dose adaptée quand l'INR revient dans la cible."]},
+
+{id:"chutes", sp:"geria", t:"Chutes de la personne âgée", k:"chute sujet âgé TUG appui unipodal fracture prévention", src:["chute"],
+ tree:{q:"Situation ?", o:[
+  ["Chute récente : signes de gravité ? (traumatisme sévère, station au sol > 1 h, incapacité à se relever, malaise ou syncope, fièvre)", {r:["Évaluer en urgence les conséquences (fracture, rhabdomyolyse : CPK, créatinine) et la cause (syncope, infection, AVC, hypoglycémie)."]}],
+  ["Évaluation et prévention des récidives", {r:["Tests : Timed Up and Go (> 12-14 s), appui unipodal < 5 s, vitesse de marche.", "Revue des médicaments (psychotropes, antihypertenseurs, hypoglycémiants), hypotension orthostatique, vision, pieds, chaussures, cognition, dénutrition, vitamine D.", "Kinésithérapie : renforcement musculaire et équilibre, apprentissage du relever.", "Aménagement du domicile (ergothérapeute), téléassistance.", "Ostéoporose à rechercher et traiter."]}]]},
+ note:["Toute chute est un signal d'alerte de fragilité ; peur de chuter à rechercher."]},
+
+{id:"denutrition", sp:"geria", t:"Dénutrition de la personne âgée (≥ 70 ans)", k:"dénutrition sujet âgé perte de poids IMC albumine sarcopénie", src:["denut"],
+ tree:{q:"Diagnostic : au moins 1 critère phénotypique + 1 critère étiologique", o:[
+  ["Critères réunis", {q:"Sévérité ?", o:[
+    ["Modérée", {r:["Conseils diététiques : enrichissement de l'alimentation, fractionnement, collations.", "Compléments nutritionnels oraux si insuffisant (2 par jour, entre les repas).", "Traiter la cause, revoir les régimes restrictifs (sans sel, diabétique strict)."]}],
+    ["Sévère : IMC < 20, perte ≥ 10 % en 1 mois ou ≥ 15 % en 6 mois, ou albumine ≤ 30 g/L", {r:["Prise en charge renforcée, avis diététique ou gériatrique ; hospitalisation selon le contexte.", "Prévenir le syndrome de renutrition (phosphore, potassium, thiamine)."]}]]}]]},
+ note:["Phénotypiques : perte ≥ 5 % en 1 mois, ≥ 10 % en 6 mois ou par rapport au poids habituel ; IMC < 22 ; sarcopénie confirmée.", "Étiologiques : apports diminués ≥ 50 % > 1 semaine (ou toute baisse > 2 semaines), malabsorption, pathologie aiguë ou chronique.", "Pesée à chaque consultation, au moins 1 fois/mois (HAS 2021)."]},
+
+{id:"confusion", sp:"geria", t:"Confusion aiguë de la personne âgée", k:"syndrome confusionnel delirium désorientation agitation", src:["conf"],
+ tree:{q:"Prise en charge", o:[
+  ["Confusion récente (début brutal, fluctuation, inattention)", {r:["Rechercher la cause (souvent multiple) : infection, rétention urinaire, fécalome, douleur, déshydratation, hypo/hypernatrémie, hypoglycémie, hypercalcémie, médicaments (anticholinergiques, opioïdes, benzodiazépines, sevrage), AVC, hématome sous-dural.", "Bilan : glycémie, ionogramme, calcémie, créatinine, NFS, CRP, BU-ECBU, ECG ; imagerie cérébrale si chute, déficit ou anticoagulant.", "Mesures non médicamenteuses : présence des proches, orientation, lunettes et appareils auditifs, éviter la contention.", "Neuroleptique à faible dose seulement si agitation dangereuse."], w:["Hospitalisation si cause grave ou maintien à domicile impossible."]}]]}},
+
+{id:"deprescription", sp:"geria", t:"Polymédication et déprescription", k:"polymédication déprescription iatrogénie STOPP anticholinergique sujet âgé", src:["depresc"],
+ tree:{q:"Révision de l'ordonnance", o:[
+  ["Méthode", {r:["Lister tous les médicaments (automédication incluse) et l'indication de chacun.", "Rechercher : absence d'indication, durée excessive, doublon, interaction, dose inadaptée au DFG, médicament inapproprié chez le sujet âgé (STOPP/START, liste de Laroche).", "Cibles fréquentes : benzodiazépines et hypnotiques, anticholinergiques (oxybutynine, hydroxyzine, antihistaminiques de 1re génération, tricycliques), IPP au long cours, AINS, sulfamides hypoglycémiants, statine en fin de vie.", "Déprescrire un médicament à la fois, progressivement, en décision partagée, puis réévaluer."]}]]},
+ note:["Toute nouvelle plainte chez le sujet âgé : penser d'abord à un effet indésirable."]},
+
+{id:"vaccins-adulte", sp:"prev", t:"Vaccins de l'adulte (calendrier 2026)", k:"vaccins adulte dTcaP grippe pneumocoque zona VRS HPV méningocoque rappel", src:["vacc26","pneumo"],
+ tree:{q:"Profil ?", o:[
+  ["Tout adulte", {r:["dTcaP à 25 ans, puis dTcaP à 45 ans, 65 ans, puis tous les 10 ans.", "ROR : 2 doses au total pour toute personne née depuis 1980.", "HPV : rattrapage jusqu'au 26e anniversaire (femmes et hommes).", "Méningocoques ACWY : rattrapage de 15 à 24 ans ; méningocoque B pouvant être proposé dans cette tranche d'âge."]}],
+  ["65 ans et plus", {r:["Grippe chaque année (vaccin fortement dosé ou adjuvanté de préférence).", "COVID-19 selon la campagne en cours.", "Pneumocoque : une dose de vaccin conjugué, Capvaxive (VPC21) de préférence au VPC20 (HAS juillet 2026).", "Zona : Shingrix, 2 doses à 2 mois d'intervalle.", "VRS : recommandé à partir de 75 ans (65 ans avec facteur de risque)."]}],
+  ["Grossesse", {r:["Coqueluche (dTcaP) à chaque grossesse dès 20 SA ; grippe ; VRS (32-36 SA) ou nirsévimab au bébé ; COVID."]}],
+  ["Facteur de risque (maladie chronique, immunodépression)", {r:["Grippe annuelle, pneumocoque (18-64 ans à risque : VPC21), COVID ; zona (Shingrix) dès 18 ans si immunodépression.", "Pas de vaccin vivant chez l'immunodéprimé (ROR, fièvre jaune, varicelle…)."]}]]},
+ note:["Entourage d'un nourrisson : rappel coqueluche si le dernier date de plus de 5 ans.", "Vérifier le carnet ou mesvaccins.net ; le calendrier évolue chaque année."]},
+
+{id:"tabac", sp:"prev", t:"Sevrage tabagique", k:"tabac arrêt substituts nicotiniques varénicline cigarette électronique", src:["tabac"],
+ tree:{q:"Étape ?", o:[
+  ["Repérage", {r:["Demander systématiquement le statut tabagique ; conseil minimal d'arrêt.", "Évaluer la dépendance (test de Fagerström) et la motivation."]}],
+  ["Traitement", {r:["Substituts nicotiniques en 1re intention, remboursés : patch adapté à la dépendance (≈ 1 mg de nicotine par cigarette) + forme orale à la demande ; ne pas sous-doser.", "Varénicline en alternative.", "Accompagnement (TCC, entretien motivationnel, Tabac info service 39 89).", "Cigarette électronique : aide possible chez le fumeur qui souhaite l'utiliser, en vue d'un arrêt complet."]}]]},
+ note:["Surdosage nicotinique (nausées, palpitations, céphalées) : réduire ; sous-dosage (envie de fumer, irritabilité) : augmenter.", "Grossesse : substituts nicotiniques autorisés."]},
+
+{id:"depistages-adulte", sp:"prev", t:"Dépistages et prévention de l'adulte", k:"dépistage cancer colorectal sein col HTA diabète dyslipidémie hépatite VIH", src:["prevad"],
+ tree:{q:"Âge ?", o:[
+  ["18-49 ans", {r:["PA au moins tous les 3 ans (1 fois/an si facteur de risque).", "Col de l'utérus : cytologie dès 25 ans puis test HPV à partir de 30 ans.", "VIH, VHB, VHC : au moins une fois dans la vie.", "Bilan lipidique au moins une fois (homme > 40 ans, femme > 50 ans ou avant si facteur de risque), Lp(a) une fois.", "Glycémie si facteur de risque (FINDRISC)."]}],
+  ["50-74 ans", {r:["Cancer colorectal : test immunologique tous les 2 ans.", "Cancer du sein : mammographie tous les 2 ans.", "Col jusqu'à 65 ans.", "Risque CV : SCORE2 ; glycémie à jeun ; consommation d'alcool et de tabac."]}],
+  ["≥ 75 ans", {r:["Arrêt des dépistages organisés ; décision individuelle selon l'état de santé.", "Repérage de la fragilité, des chutes, de la dénutrition, des troubles cognitifs et sensoriels."]}]]},
+ note:["Fumeurs ou ex-fumeurs : programme expérimental de dépistage du cancer du poumon par scanner faible dose (essai IMPULSION), selon disponibilité."]},
+
+{id:"suivi-enfant", sp:"prev", t:"Suivi de l'enfant de 2 à 16 ans", k:"examens obligatoires courbes croissance vision audition développement IMC enfant", src:["enf"],
+ tree:{q:"Étape ?", o:[
+  ["Examens obligatoires", {r:["2 fois/an de 2 à 6 ans, puis 1 fois/an (ou tous les 2 ans selon le carnet) jusqu'à 16 ans : 20 examens de 0 à 16 ans.", "À chaque fois : poids, taille, IMC reportés sur les courbes du carnet (rebond d'adiposité précoce < 6 ans = risque d'obésité).", "Développement psychomoteur et langage, vision, audition, dents (M'T dents), puberté, vaccins, sommeil, écrans."]}],
+  ["Signes d'alerte", {r:["Cassure de la courbe de taille ou de poids : avis spécialisé.", "Retard de langage, trouble des interactions (dépistage TSA : M-CHAT à 18-24 mois).", "Puberté précoce (fille < 8 ans, garçon < 9 ans) ou retardée (fille > 13 ans, garçon > 14 ans)."]}]]},
+ note:["Vitamine D 400 à 800 UI/j jusqu'à 18 ans (SFP 2022).", "Fluor : selon le bilan des apports."]},
+
+{id:"douleur-opioides", sp:"palli", t:"Douleur : antalgiques et opioïdes", k:"douleur morphine oxycodone tramadol palier titration constipation", src:["doul"],
+ tree:{q:"Douleur ?", o:[
+  ["Faible à modérée", {r:["Paracétamol 1 g × 3 à 4/j (max 3 g/j si < 50 kg, hépatopathie, alcool) ± AINS courte durée.", "Palier 2 si insuffisant : tramadol ou codéine en association (durée la plus courte possible)."]}],
+  ["Intense ou cancéreuse", {r:["Morphine orale : débuter à 30 mg/j en LP (ou 5 à 10 mg de LI toutes les 4 h) ; 10-20 mg/j chez le sujet âgé ou insuffisant rénal.", "Interdoses de LI = 1/10 à 1/6 de la dose totale journalière, toutes les heures si besoin ; réadapter la dose de fond chaque jour.", "Insuffisance rénale (DFG < 30) : préférer oxycodone ou fentanyl, à dose réduite.", "Laxatif systématique dès le début (macrogol) ; antiémétique les premiers jours."], w:["Somnolence, bradypnée < 10/min, myosis serré : surdosage, naloxone."]}]]},
+ note:["Équivalences dans l'onglet Scores (calcul des équivalents morphine).", "Rotation d'opioïde : réduire de 25 à 50 % la dose équianalgésique calculée."]},
+
+{id:"palliatif", sp:"palli", t:"Soins palliatifs : symptômes fréquents", k:"fin de vie dyspnée encombrement nausées sédation directives anticipées", src:["palli"],
+ tree:{q:"Symptôme ?", o:[
+  ["Dyspnée", {r:["Traiter la cause si possible ; position, air frais (ventilateur).", "Morphine à faible dose (2,5 à 5 mg per os ou 1 à 2,5 mg SC) ; oxygène seulement si hypoxémie.", "Anxiété associée : midazolam ou benzodiazépine à faible dose."]}],
+  ["Encombrement des derniers jours (râles)", {r:["Arrêter ou réduire les apports hydriques parentéraux ; position latérale.", "Scopolamine (butylbromure SC ou patch de scopolamine) ; expliquer aux proches."]}],
+  ["Nausées et vomissements", {r:["Chercher la cause (opioïdes, constipation, occlusion, hypercalcémie, hypertension intracrânienne).", "Halopéridol à faible dose, métoclopramide (sauf occlusion complète), ou selon la cause."]}],
+  ["Détresse réfractaire en fin de vie", {r:["Sédation proportionnée ou profonde et continue (loi Claeys-Leonetti) : décision collégiale, midazolam, équipe de soins palliatifs ou HAD."]}]]},
+ note:["Directives anticipées et personne de confiance à rechercher tôt.", "Contacter l'équipe mobile ou le réseau de soins palliatifs, l'HAD ; anticiper les prescriptions."]},
+
+{id:"certificats", sp:"palli", t:"Certificats, arrêts de travail et démarches", k:"certificat arrêt de travail ALD décès sport accident du travail MDPH", src:["certif"],
+ tree:{q:"Type ?", o:[
+  ["Arrêt de travail", {r:["Avis d'arrêt dématérialisé (amelipro) ou formulaire sécurisé ; envoi sous 48 h par le patient si papier.", "Téléconsultation : arrêt limité à 3 jours sauf médecin traitant, renouvelable en présentiel.", "Durées indicatives : référentiels de l'Assurance maladie."]}],
+  ["Accident du travail / maladie professionnelle", {r:["Certificat médical initial descriptif (lésions constatées, sans jugement sur les causes), puis de prolongation et final (guérison ou consolidation)."]}],
+  ["Certificat de décès", {r:["Électronique de préférence (CertDc) ; cocher l'obstacle médico-légal si mort violente ou suspecte.", "Mise en bière immédiate et soins de conservation selon la maladie (liste réglementaire)."]}],
+  ["Sport", {r:["Mineur : plus de certificat obligatoire, questionnaire de santé (sauf réponse positive).", "Adulte : selon la fédération ; certificat obligatoire pour les disciplines à contraintes particulières."]}],
+  ["ALD, MDPH, protocole", {r:["ALD : protocole de soins électronique rédigé par le médecin traitant.", "MDPH : certificat médical Cerfa (validité 1 an)."]}]]},
+ note:["Un certificat ne doit attester que de ce qui a été constaté ; jamais de certificat de complaisance."]}
 
 ];
 
 // Fiches relues le 20/12/2026 contre le texte de la source (posologies et durées comparées).
-const VERIF_FULL = ["cystite","cystite-grossesse","pna","ium","angine","sinusite","pac","bpco-exac","dhb","morsure","lyme","ist","oma","angine-enfant","pac-enfant","bronchiolite","fievre-nrs","lombalgie","goutte","dyslip","hypothyroidie","tag","insomnie","dt2","hta","depression","bzd","mrc","asthme-adulte","asthme-enfant","ic","fa","entorse-cheville","epaule","sciatique","gea","hpylori","diverticulite","mtev","vppb","epilepsie","anaphylaxie","migraine","suicide","nvg","ivg","mastite","bpco"];
+const VERIF_FULL = ["cystite","cystite-grossesse","pna","ium","angine","sinusite","pac","bpco-exac","dhb","morsure","lyme","ist","oma","angine-enfant","pac-enfant","bronchiolite","fievre-nrs","lombalgie","goutte","dyslip","hypothyroidie","tag","insomnie","dt2","hta","depression","bzd","mrc","asthme-adulte","asthme-enfant","ic","fa","entorse-cheville","epaule","sciatique","gea","hpylori","diverticulite","mtev","vppb","epilepsie","anaphylaxie","migraine","suicide","nvg","ivg","mastite","bpco","impetigo","avk-inr","denutrition","nodule-thyroide","conjonctivite","vaccins-adulte","vaccins-nn"];
 
 // Fiche clinique par pathologie : s = signes, b = biologie, i = imagerie / explorations, f = suivi
 const CLIN = {
@@ -1062,6 +1390,51 @@ ivg:{s:["Datation de la grossesse"],b:["Groupe sanguin et Rhésus ; hCG","Dépis
 "dermato-nn":{s:["Muguet : dépôts blancs adhérents","Érythème fessier : convexités ; candidose : plis et lésions satellites"],b:["Aucun"],i:["Aucune"],f:["Revoir si absence d'amélioration en 7 jours"]},
 "hanche-nn":{s:["Manœuvres d'Ortolani et de Barlow, limitation de l'abduction, asymétrie des plis"],b:["Aucun"],i:["Échographie des hanches vers 1 mois si facteur de risque ou anomalie ; radiographie du bassin après 4 mois"],f:["Examen à chaque visite jusqu'à la marche"]},
 "vaccins-nn":{s:["Vérifier le carnet et les contre-indications (immunodépression pour les vaccins vivants)"],b:["Aucun"],i:["Aucune"],f:["Rattrapage selon le calendrier en vigueur"]},
+});
+
+Object.assign(CLIN, {
+impetigo:{s:["Vésicules ou bulles fugaces puis croûtes jaunâtres (mélicériques), péri-orificielles","Ecthyma : ulcération creusante nécrotique"],b:["Prélèvement bactériologique si forme grave, récidive ou échec (pas pour une forme localisée de 1re poussée)"],i:["Aucune"],f:["Revoir à 48-72 h si forme grave ; rechercher une dermatose sous-jacente","Glomérulonéphrite post-streptococcique (rare) : BU si œdèmes"]},
+gale:{s:["Prurit à recrudescence nocturne, familial ou collectif","Sillons (espaces interdigitaux, poignets), vésicules perlées, nodules (organes génitaux)"],b:["Diagnostic clinique ; dermoscopie ou prélèvement parasitologique si doute"],i:["Aucune"],f:["Revoir à 4 semaines si prurit persistant ; traiter les contacts simultanément"]},
+zona:{s:["Douleur ou brûlure précédant une éruption vésiculeuse unilatérale en bande métamérique","Zona ophtalmique : atteinte du nerf nasal (vésicules de l'aile du nez : signe de Hutchinson)"],b:["Diagnostic clinique ; PCR VZV si forme atypique","Zona étendu ou récidivant : sérologie VIH"],i:["Aucune"],f:["Évaluer la douleur à 1 mois (douleurs post-zostériennes)","Proposer la vaccination à partir de 65 ans"]},
+acne:{s:["Comédons ouverts et fermés, papules, pustules, nodules (visage, dos, thorax)","Acné tardive de la femme avec hirsutisme ou troubles des règles : bilan hormonal (SOPK)"],b:["Aucun ; sous isotrétinoïne : bilan lipidique et transaminases, test de grossesse mensuel"],i:["Aucune"],f:["Réévaluer à 3 mois ; traitement d'entretien local après amélioration"]},
+"dermatite-atopique":{s:["Prurit, lésions eczémateuses (joues et convexités chez le nourrisson ; plis chez l'enfant), xérose","ATCD personnels ou familiaux d'atopie"],b:["Aucun bilan allergologique systématique ; à discuter si eczéma sévère ou suspicion d'allergie alimentaire associée"],i:["Aucune"],f:["Contrôle de la quantité de dermocorticoïde utilisée (tubes/mois)","Éducation thérapeutique"]},
+psoriasis:{s:["Plaques érythémato-squameuses bien limitées (coudes, genoux, cuir chevelu, région lombosacrée)","Atteinte unguéale, articulaire"],b:["Avant traitement systémique : NFS, bilan hépatique et rénal, sérologies"],i:["Radiographies si douleurs articulaires (rhumatisme psoriasique)"],f:["Dépistage du syndrome métabolique et des facteurs de risque CV","Retentissement psychologique"]},
+urticaire:{s:["Papules œdémateuses prurigineuses, fugaces (< 24 h chacune), migratrices","Angio-œdème : gonflement profond (lèvres, paupières)"],b:["Urticaire aiguë : aucun","Chronique : NFS, CRP ± TSH et anti-TPO"],i:["Aucune"],f:["Chronique : réévaluer tous les 3 mois, décroissance des antihistaminiques après rémission"]},
+"mycose-cutanee":{s:["Lésions annulaires à bordure active, intertrigo fissuraire, onychopathie jaunâtre","Pityriasis versicolor : macules chamois ou hypopigmentées du tronc"],b:["Prélèvement mycologique avant tout traitement systémique (ongles, cuir chevelu)","Terbinafine : bilan hépatique"],i:["Lampe de Wood si teigne"],f:["Onychomycose : guérison jugée sur la repousse (6-12 mois)"]},
+"lesion-pigmentee":{s:["ABCDE : asymétrie, bords irréguliers, couleurs multiples, diamètre > 6 mm, évolution","Lésion « vilain petit canard »"],b:["Aucun"],i:["Dermoscopie (dermatologue)"],f:["Examen cutané annuel si sujet à risque ; auto-examen"]},
+"oeil-rouge":{s:["Rechercher douleur, baisse d'acuité, photophobie, cercle périkératique, pupille anormale, sécrétions"],b:["Aucun"],i:["Mesure de l'acuité visuelle ; examen à la lampe à fente (ophtalmologiste)"],f:["Selon la cause"]},
+conjonctivite:{s:["Rougeur diffuse, sécrétions, sensation de sable, acuité normale, pas de douleur vraie"],b:["Prélèvement si conjonctivite néonatale, sévère ou récidivante"],i:["Aucune"],f:["Revoir si persistance > 6 jours ou aggravation"]},
+"otite-externe":{s:["Otalgie intense augmentée par la traction du pavillon ou la pression du tragus","Conduit œdématié, sécrétions"],b:["Prélèvement si échec ou forme grave"],i:["Scanner si suspicion d'otite externe nécrosante"],f:["Contrôle si persistance à 1 semaine"]},
+"rhinite-allergique":{s:["Rhinorrhée claire, éternuements en salves, prurit nasal et oculaire, obstruction","Caractère saisonnier (pollens) ou perannuel (acariens, animaux)"],b:["Tests cutanés (prick-tests) chez l'allergologue ; IgE spécifiques selon contexte"],i:["Aucune"],f:["Réévaluer chaque saison ; dépister l'asthme"]},
+"surdite-brutale":{s:["Baisse d'audition unilatérale brutale (< 72 h), acouphène, plénitude d'oreille","Rinne positif, Weber latéralisé du côté sain"],b:["Selon contexte (glycémie, sérologies)"],i:["Audiogramme en urgence","IRM des conduits auditifs internes"],f:["Audiogrammes de contrôle (ORL)"]},
+epistaxis:{s:["Saignement antérieur (tache vasculaire) ou postérieur (écoulement pharyngé)","Retentissement : pâleur, tachycardie, hypotension"],b:["NFS, hémostase si abondante ou récidivante ; INR si AVK"],i:["Aucune ; endoscopie nasale (ORL) si récidives"],f:["Rechercher HTA, trouble de l'hémostase, cause locale"]},
+hyperthyroidie:{s:["Tachycardie, amaigrissement, tremblements, thermophobie, diarrhée, nervosité","Basedow : goitre diffus, exophtalmie"],b:["TSH, T4L (± T3L)","TRAb ; NFS et transaminases avant antithyroïdien"],i:["Échographie thyroïdienne","Scintigraphie si nodule ou étiologie incertaine"],f:["T4L et TSH toutes les 4-6 semaines au début (la TSH reste basse longtemps)","NFS en cas de fièvre sous antithyroïdien"]},
+"nodule-thyroide":{s:["Nodule palpable ou découverte d'imagerie","Alerte : croissance rapide, dysphonie, adénopathie cervicale, nodule dur"],b:["TSH en 1re intention ; calcitonine selon contexte"],i:["Échographie avec score EU-TIRADS","Scintigraphie si TSH basse"],f:["Échographie à 2 et 5 ans si non ponctionné ; selon Bethesda si ponctionné"]},
+obesite:{s:["IMC ≥ 30 ; tour de taille (H > 94 cm, F > 80 cm : risque accru)","Complications : DT2, HTA, SAOS, MASLD, arthrose, dépression"],b:["Glycémie à jeun ou HbA1c, bilan lipidique, ASAT/ALAT (FIB-4), créatinine ; TSH si signes"],i:["Selon complications (polygraphie si SAOS suspecté)"],f:["Consultation au moins tous les 3 mois au début ; poids, tour de taille, PA"]},
+corticotherapie:{s:["Effets indésirables : prise de poids, HTA, diabète, ostéoporose, myopathie, troubles de l'humeur, infections","Insuffisance surrénale à l'arrêt : asthénie, hypotension, troubles digestifs"],b:["Glycémie, kaliémie, bilan lipidique ; cortisol à 8 h lors du sevrage"],i:["Densitométrie si corticothérapie ≥ 3 mois"],f:["PA, poids, glycémie à chaque consultation","Fond d'œil si traitement prolongé (cataracte, glaucome)"]},
+polyarthrite:{s:["Polyarthrite bilatérale et symétrique des petites articulations (MCP, IPP, poignets, MTP), raideur matinale > 30 min","Squeeze test positif"],b:["VS, CRP, facteur rhumatoïde, anti-CCP, NFS, transaminases, créatinine, anticorps antinucléaires","Sérologies VHB, VHC (± VIH) avant traitement"],i:["Radiographies des mains, poignets et pieds (érosions)","Échographie articulaire (synovites) selon le rhumatologue"],f:["Activité de la maladie (DAS28) par le rhumatologue","Sous méthotrexate : NFS, transaminases, créatinine tous les mois puis tous les 3 mois"]},
+spondyloarthrite:{s:["Lombalgie ou fessalgie inflammatoire, enthésites, dactylite, uvéite, psoriasis, MICI"],b:["CRP, HLA-B27"],i:["Radiographie du bassin (sacro-iliaques)","IRM des sacro-iliaques si radiographie normale"],f:["Rhumatologue ; activité physique régulière","Évaluer la réponse aux AINS à 2-4 semaines"]},
+"ppr-horton":{s:["PPR : douleurs inflammatoires bilatérales des épaules et des hanches, raideur matinale > 45 min, > 50 ans","Horton : céphalée temporale, claudication de la mâchoire, troubles visuels, pouls temporal aboli"],b:["CRP, VS, NFS (anémie inflammatoire), électrophorèse des protéines","Avant corticoïdes : glycémie, kaliémie"],i:["Horton : écho-Doppler des artères temporales (signe du halo) ou biopsie ; TEP-scanner selon avis"],f:["CRP et clinique à chaque palier de décroissance","Ostéoporose cortisonique : calcium, vitamine D, bisphosphonate"]},
+osteoporose:{s:["Fracture de fragilité, perte de taille > 4 cm, cyphose","Facteurs de risque : âge, ménopause précoce, corticoïdes, IMC < 19, ATCD familial"],b:["NFS, CRP, calcium, phosphore, albumine, créatinine, 25-OH vitamine D, électrophorèse ; PTH, testostérone (homme) selon contexte"],i:["Densitométrie (rachis lombaire, hanche)","Radiographies du rachis si douleur ou perte de taille (fractures vertébrales)"],f:["Densitométrie de contrôle selon le traitement (2 à 5 ans)","Réévaluation des bisphosphonates après 5 ans (3 ans pour le zolédronate)"]},
+hbp:{s:["Dysurie, faiblesse du jet, pollakiurie nocturne, urgenturies, gouttes retardataires","Score IPSS"],b:["BU ± ECBU, créatinine, PSA après information"],i:["Échographie réno-vésico-prostatique avec résidu post-mictionnel"],f:["Réévaluer à 1-3 mois puis annuellement (IPSS, résidu)"]},
+psa:{s:["Asymptomatique ; toucher rectal (nodule, induration)"],b:["PSA total ; contrôle à > 3 semaines si élevé ; densité du PSA (urologue)"],i:["IRM prostatique avant toute biopsie"],f:["PSA tous les 2 à 4 ans si normal (1 à 2 ans si risque accru)"]},
+"dysfonction-erectile":{s:["Difficulté à obtenir ou maintenir une érection ≥ 3 mois","Évaluer libido, contexte psychologique, facteurs de risque CV"],b:["Glycémie à jeun ou HbA1c, bilan lipidique ; testostérone totale le matin si baisse de libido"],i:["Aucune en 1re intention"],f:["Réévaluer l'efficacité après 4 à 8 prises d'IPDE5"]},
+incontinence:{s:["Fuites à l'effort ou avec urgenturie ; calendrier mictionnel","Prolapsus, atrophie vulvo-vaginale"],b:["BU ± ECBU, glycémie"],i:["Résidu post-mictionnel (échographie) ; bilan urodynamique avant chirurgie"],f:["Réévaluer après 3 mois de rééducation"]},
+anemie:{s:["Pâleur, asthénie, dyspnée d'effort, tachycardie","Signes de gravité : angor, malaise, décompensation"],b:["NFS, réticulocytes, ferritine, CRP","Selon VGM : B12, folates, TSH, bilan hépatique, électrophorèse de l'hémoglobine, bilan d'hémolyse"],i:["Carence martiale chez l'homme ou la femme ménopausée : endoscopies digestives"],f:["Hb à 4 semaines sous fer (hausse attendue ≥ 1-2 g/dl), ferritine à 3 mois"]},
+"nfs-anomalies":{s:["Rechercher syndrome hémorragique, infections, adénopathies, splénomégalie, altération de l'état général"],b:["Contrôle de la NFS avec frottis ; tube citraté si thrombopénie"],i:["Échographie abdominale si splénomégalie"],f:["Contrôle à 4-6 semaines si anomalie isolée modérée"]},
+adenopathie:{s:["Taille, siège, consistance, sensibilité, mobilité, durée, signes généraux, splénomégalie"],b:["NFS, frottis, CRP, LDH, sérologies (VIH, EBV, CMV, toxoplasmose, syphilis)"],i:["Échographie ganglionnaire ; scanner thoraco-abdomino-pelvien selon contexte"],f:["Contrôle clinique à 4-6 semaines ; biopsie si persistance ou signes de gravité"]},
+"avk-inr":{s:["Signes de saignement : gingivorragies, hématomes, hématurie, méléna","Rechercher la cause du déséquilibre"],b:["INR (contrôle le lendemain d'un surdosage), NFS si saignement"],i:["Selon saignement (scanner cérébral si céphalée ou chute)"],f:["INR rapprochés jusqu'à stabilisation ; carnet de suivi AVK"]},
+chutes:{s:["Circonstances, station au sol, malaise, nombre de chutes dans l'année","Tests : Timed Up and Go, appui unipodal"],b:["Selon contexte : NFS, ionogramme, glycémie, créatinine, CPK, 25-OH vitamine D"],i:["Radiographies si douleur ; ECG si malaise ; imagerie cérébrale si traumatisme crânien sous anticoagulant"],f:["Réévaluation à chaque consultation ; kinésithérapie ; adaptation du domicile"]},
+denutrition:{s:["Perte de poids, IMC < 22, baisse de la force (handgrip, lever de chaise)","Apports alimentaires, état bucco-dentaire, troubles de déglutition"],b:["Albumine (sévérité) ; CRP pour l'interprétation"],i:["Aucune"],f:["Pesée mensuelle (hebdomadaire si événement aigu)","Réévaluer les apports et les compléments à 1 mois"]},
+confusion:{s:["Début brutal, fluctuation, inattention, désorganisation de la pensée (CAM)","Formes hypoactives souvent méconnues"],b:["Glycémie, ionogramme, calcémie, créatinine, NFS, CRP, BU-ECBU ; ECG"],i:["Scanner cérébral si chute, déficit focal, anticoagulant ou absence de cause"],f:["Régression souvent lente ; dépister un trouble neurocognitif sous-jacent à distance"]},
+deprescription:{s:["Effets indésirables fréquents : chutes, confusion, hypotension orthostatique, troubles digestifs"],b:["Créatinine + DFG pour l'adaptation des doses ; ionogramme (diurétiques, ISRS)"],i:["Aucune"],f:["Révision complète de l'ordonnance au moins 1 fois/an et après chaque hospitalisation"]},
+"vaccins-adulte":{s:["Vérifier le carnet de vaccination ou mesvaccins.net ; terrain (âge, grossesse, immunodépression, profession)"],b:["Sérologies seulement dans certaines situations (anti-HBs chez le professionnel de santé)"],i:["Aucune"],f:["Calendrier vaccinal mis à jour chaque année"]},
+tabac:{s:["Consommation (paquets-années), dépendance (Fagerström), motivation","Co-addictions (alcool, cannabis), troubles anxio-dépressifs"],b:["Aucun ; CO expiré possible pour la motivation"],i:["Spirométrie si ≥ 40 ans ou symptômes respiratoires"],f:["Consultations rapprochées les premières semaines ; adapter les substituts"]},
+"depistages-adulte":{s:["Repérer les facteurs de risque CV, le tabac, l'alcool, l'activité physique, l'alimentation"],b:["Selon l'âge (voir la conduite)"],i:["Mammographie (50-74 ans)"],f:["Bilan de prévention aux âges clés (« Mon bilan prévention » : 18-25, 45-50, 60-65, 70-75 ans)"]},
+"suivi-enfant":{s:["Croissance, IMC, développement, langage, vision, audition, puberté, scolarité, écrans, sommeil"],b:["Aucun systématique"],i:["Aucune systématique"],f:["Examens obligatoires du carnet de santé ; bilan bucco-dentaire (M'T dents)"]},
+"douleur-opioides":{s:["Évaluer l'intensité (EVA, EN ; Algoplus ou Doloplus si communication difficile), le type (nociceptif, neuropathique : DN4)"],b:["Créatinine + DFG avant opioïde"],i:["Selon la cause"],f:["Réévaluer la douleur, la somnolence et la constipation à chaque palier"]},
+palliatif:{s:["Évaluer douleur, dyspnée, nausées, anxiété, confusion, souffrance des proches"],b:["Limités à ceux qui changent la prise en charge (calcémie, glycémie)"],i:["Limitées à ceux qui changent la prise en charge"],f:["Réévaluation fréquente, anticipation des prescriptions, coordination avec l'HAD ou l'équipe mobile"]},
+certificats:{s:["Rédiger uniquement ce qui a été constaté personnellement"],b:["Aucun"],i:["Aucune"],f:["Conserver un double dans le dossier"]},
 });
 
 // ===== SCORES ET CALCULATEURS =====
@@ -1278,10 +1651,62 @@ const SCORES = [
  calc:v=>v.c>0&&v.a>0?(x=>({v:r1(x)+" PA",t:"1 PA = 20 cigarettes par jour pendant 1 an."+(x>=20?" ≥ 20 PA : spirométrie ; dépistage du cancer du poumon à discuter selon l'âge.":""),lv:x>=20?1:0}))(v.c/20*v.a):null},
 ];
 
+// Statut de validation de chaque score (vérifié le 20/12/2026).
+// fr = recommandé ou cité par la HAS ou une société savante française ; eu = recommandation européenne ou internationale appliquée en France ; ou = outil validé dans la littérature, sans recommandation française qui le cite.
+const SVAL = {
+ mcisaac:["fr","HAS 2024, angine de l'adulte : TDR si score de McIsaac ≥ 2."],
+ crb65:["fr","Afssaps-SPILF 2010 (PAC). La fiche HAS 2024 retient des critères proches (FR ≥ 30, hypotension, confusion, comorbidités) sans nommer de score."],
+ qsofa:["eu","Sepsis-3 (2016). La Surviving Sepsis Campaign 2021 déconseille le qSOFA comme outil de dépistage seul : un score < 2 n'exclut pas un sepsis."],
+ glasgow:["fr","Échelle de référence, utilisée dans les recommandations SFMU (traumatisme crânien) et de réanimation."],
+ score2:["fr","HAS nov. 2026, risque cardiovasculaire en premier recours (SCORE2 et SCORE2-OP, ESC 2021)."],
+ cha2ds2va:["eu","ESC 2024 (fibrillation atriale), appliquée en France par la SFC."],
+ hasbled:["eu","ESC 2024 : score de risque hémorragique possible, à ne pas utiliser pour récuser une anticoagulation."],
+ "wells-tvp":["fr","SPLF-SFMV 2019 (MTEV) : probabilité clinique par score validé ou jugement clinique (le Wells TVP est le score validé de référence)."],
+ "wells-ep":["fr","SPLF-SFMV 2019 (MTEV), recommandation R1.4."],
+ geneve:["fr","SPLF-SFMV 2019 (MTEV), recommandations R1.4 et R1.5."],
+ perc:["fr","SPLF-SFMV 2019 (MTEV), recommandation R1.3 : exclut l'EP si probabilité faible (hors grossesse et post-partum)."],
+ spesi:["fr","SPLF-SFMV 2019 (MTEV) : pronostic et traitement ambulatoire de l'EP (avec HESTIA)."],
+ ldl:["fr","Formule de Friedewald utilisée par les laboratoires français ; dosage direct si TG ≥ 3,4 g/L."],
+ ips:["fr","HAS (AOMI) et ESC 2024 : examen de 1re intention."],
+ gold:["eu","GOLD 2026-2027 (international). La SPLF (2021) utilise la classification spirométrique GOLD et un algorithme proche fondé sur la dyspnée et les exacerbations."],
+ mmrc:["fr","HAS (parcours BPCO) et SPLF : échelle de dyspnée recommandée."],
+ cat:["fr","HAS (parcours BPCO) et SPLF : évaluation de l'impact des symptômes."],
+ gina:["fr","SPLF 2021 (asthme), qui reprend les critères de contrôle GINA."],
+ stopbang:["ou","Questionnaire validé (dont en français) pour le repérage du SAOS ; non cité par une recommandation française de premier recours."],
+ epworth:["fr","SPLF-SFRMS (SAOS) et HAS : évaluation de la somnolence diurne."],
+ ckdepi:["fr","HAS 2021 (MRC) : CKD-EPI recommandée. Version 2021 sans coefficient ethnique (KDIGO 2024) ; certains laboratoires rendent encore la version 2009, avec des écarts faibles."],
+ cockcroft:["fr","Formule exigée par de nombreux RCP pour adapter les doses (AOD, antibiotiques)."],
+ calcium:["ou","Formule d'usage courant ; le calcium ionisé est plus fiable (pas de recommandation française dédiée)."],
+ natremie:["ou","Correction classique (≈ 1,6 mmol/L par 5,5 mmol/L de glucose) ; pas de recommandation française dédiée."],
+ fib4:["fr","AFEF et EASL 2024 (MASLD) : test non invasif de 1re intention en soins primaires."],
+ childpugh:["fr","Score de référence de la cirrhose (HAS, AFEF)."],
+ meld:["fr","Score pronostique de référence de la cirrhose ; base du score d'attribution des greffons de l'Agence de la biomédecine."],
+ alvarado:["ou","Score validé, cité par les recommandations internationales (WSES 2020) ; pas de recommandation française spécifique."],
+ abcd2:["fr","SFNV et HAS : tout AIT doit être exploré en urgence quel que soit le score ; l'ABCD2 ne sert pas au tri."],
+ "ottawa-hsa":["ou","Règle validée (Perry, 2013), utilisée en médecine d'urgence ; pas de recommandation française qui la cite."],
+ dn4:["fr","Questionnaire français (Bouhassira, 2005), recommandé par la SFETD (douleur neuropathique)."],
+ phq9:["fr","HAS 2017 (dépression) : « peut être utilisé pour évaluer la sévérité et réadapter le traitement »."],
+ gad7:["ou","Questionnaire validé en français ; non cité dans la recommandation HAS sur les troubles anxieux (2007)."],
+ auditc:["fr","HAS 2021-2023 (repérage du risque alcool) : seuils ≥ 3 chez la femme, ≥ 4 chez l'homme."],
+ fagerstrom:["fr","HAS 2014 (arrêt du tabac) : évaluation de la dépendance."],
+ "ottawa-cheville":["fr","HAS mai 2025 (entorse de cheville) : radiographie seulement si critère d'Ottawa positif."],
+ "ottawa-genou":["ou","Règle validée (Stiell), utilisée en médecine d'urgence ; pas de recommandation française qui la cite."],
+ startback:["fr","HAS 2019 (lombalgie commune) : repérage du risque de chronicité."],
+ terme:["fr","Terme à 41 SA (pratique française, CNGOF) ; datation définitive par l'échographie du 1er trimestre."],
+ puqe:["fr","CNGOF 2022 (nausées et vomissements gravidiques)."],
+ epds:["fr","Utilisée en France pour le repérage de la dépression périnatale (entretien postnatal, carnet de maternité) ; seuil de la validation française ≈ 11-12."],
+ findrisc:["ou","Questionnaire validé (Finlande), utilisé dans des programmes de prévention français ; pas de recommandation HAS qui le cite."],
+ cds:["ou","Score validé (ESPGHAN 2014) ; les recommandations françaises de pédiatrie utilisent des critères cliniques de déshydratation équivalents."],
+ imc:["fr","HAS (obésité, dénutrition) : seuils OMS ; < 22 après 70 ans pour la dénutrition (HAS 2021)."],
+ qtc:["eu","Formules de Bazett et Fridericia ; seuils d'alerte de l'ESC et de l'ANSM (médicaments allongeant le QT)."],
+ hba1c:["ou","Formule ADAG (Nathan, 2008), reprise par l'ADA ; information complémentaire, pas d'usage diagnostique."],
+ pa:["fr","Unité utilisée par la HAS et l'INCa (repérage BPCO, dépistage du cancer du poumon)."]
+};
+
 </script>
 <script>
 {
-const SP={urgences:["Urgences","#c92a2a"],infectio:["Infectiologie","#1864ab"],cardio:["Cardiovasculaire","#e8590c"],chronique:["Diabète, thyroïde, pneumologie","#7048e8"],nephro:["Néphrologie","#1098ad"],hepato:["Hépato-gastro-entérologie","#5c940d"],neuro:["Neurologie","#862e9c"],ortho:["Orthopédie et rhumatologie","#5b6b7d"],gyneco:["Gynécologie-obstétrique","#d6336c"],nn:["Nouveau-né","#4dabf7"],pedia:["Pédiatrie","#e67700"],psy:["Psychiatrie","#a61e4d"]};
+const SP={urgences:["Urgences","#c92a2a"],infectio:["Infectiologie","#1864ab"],cardio:["Cardiovasculaire","#e8590c"],chronique:["Diabète, thyroïde, pneumologie","#7048e8"],endoc:["Endocrinologie","#9c36b5"],nephro:["Néphrologie","#1098ad"],uro:["Urologie","#0b7285"],hepato:["Hépato-gastro-entérologie","#5c940d"],neuro:["Neurologie","#862e9c"],ortho:["Orthopédie et rhumatologie","#5b6b7d"],dermato:["Dermatologie","#c2255c"],orlo:["ORL et ophtalmologie","#3b5bdb"],hemato:["Hématologie","#a61e1e"],gyneco:["Gynécologie-obstétrique","#d6336c"],nn:["Nouveau-né","#4dabf7"],pedia:["Pédiatrie","#e67700"],psy:["Psychiatrie","#a61e4d"],geria:["Gériatrie","#795548"],prev:["Prévention et vaccins","#2b8a3e"],palli:["Douleur, palliatif, certificats","#495057"]};
 const $=s=>document.querySelector(s), app=$("#app"), q=$("#q");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -1318,7 +1743,9 @@ function list(){
   <p class="warnbox">${FICHES.length} fiches et ${SCORES.length} scores. Aide à la décision destinée aux professionnels de santé : elle ne remplace pas le jugement clinique. Vérifiez la source, les contre-indications, les interactions et l'adaptation à la fonction rénale. Contenu vérifié le 20 décembre 2026 ; chaque fiche indique son niveau de relecture.</p>`;
 }
 const row=f=>{const v=SP[f.sp];return `<li><div class="rw"><button class="item" data-id="${f.id}"><span class="dot" style="background:${v[1]}"></span><span class="tt">${esc(f.t)}${filt==="all"||filt==="fav"?`<span class="sp">${esc(v[0])}</span>`:""}</span></button><button class="star" data-star="${f.id}" aria-pressed="${favs.includes(f.id)}" aria-label="Favori : ${esc(f.t)}">★</button></div></li>`;};
-const srow=s=>`<li><div class="rw"><button class="item" data-sc="${s.id}"><span class="dot sq"></span><span class="tt">${esc(s.t)}<span class="sp">${esc(SCAT[s.cat])}</span></span></button><button class="star" data-star="${"s:"+s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori : ${esc(s.t)}">★</button></div></li>`;
+const VL={fr:["Recommandé en France","HAS ou société savante française"],eu:["Reco. européenne","Recommandation européenne ou internationale"],ou:["Outil validé","Validé dans la littérature, sans recommandation française qui le cite"]};
+const badge=s=>SVAL[s.id]?`<span class="vb ${SVAL[s.id][0]}">${VL[SVAL[s.id][0]][0]}</span>`:"";
+const srow=s=>`<li><div class="rw"><button class="item" data-sc="${s.id}"><span class="dot sq"></span><span class="tt">${esc(s.t)}<span class="sp">${badge(s)} ${esc(SCAT[s.cat])}</span></span></button><button class="star" data-star="${"s:"+s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori : ${esc(s.t)}">★</button></div></li>`;
 
 /* ---------- Fiche ---------- */
 function line(l){
@@ -1372,7 +1799,7 @@ function scores(){
   let body="";
   if(!ss.length) body=`<p class="empty">Aucun score ne correspond.</p>`;
   for(const [k,l] of Object.entries(SCAT)){ const g=ss.filter(s=>s.cat===k); if(g.length) body+=`<h2>${esc(l)} · ${g.length}</h2><ul class="list">${g.map(srow).join("")}</ul>`; }
-  app.innerHTML=`<div class="chips" role="toolbar" aria-label="Catégories">${chips}</div>${body}<p class="warnbox">Les scores aident à estimer une probabilité ou une gravité : ils ne remplacent pas l'examen clinique. Les valeurs saisies ne sont ni enregistrées ni transmises.</p>`;
+  app.innerHTML=`<div class="chips" role="toolbar" aria-label="Catégories">${chips}</div>${body}<p class="warnbox">Chaque score indique son statut : <b>Recommandé en France</b> (HAS ou société savante française), <b>Reco. européenne</b> ou <b>Outil validé</b> (littérature, sans recommandation française). Les scores aident à estimer une probabilité ou une gravité : ils ne remplacent pas l'examen clinique. Les valeurs saisies ne sont ni enregistrées ni transmises.</p>`;
 }
 function fieldHtml(s,fd){
   const val=sv[s.id]||{}, v=val[fd.id], fid=`f-${s.id}-${fd.id}`;
@@ -1389,6 +1816,7 @@ function score(id){
   const s=scById[id]; if(!s) return scores();
   view="score"; setTabs("scores"); chrome(true);
   let h=`<div class="fh"><div style="flex:1"><span class="tag"><span class="dot sq"></span>${esc(SCAT[s.cat])}</span><h3>${esc(s.t)}</h3></div><button class="star" data-star="s:${s.id}" aria-pressed="${favs.includes("s:"+s.id)}" aria-label="Favori">★</button></div>`;
+  if(SVAL[s.id]) h+=`<p class="val ${SVAL[s.id][0]}"><b>${VL[SVAL[s.id][0]][1]}</b> · ${esc(SVAL[s.id][1])}</p>`;
   if(s.note) h+=`<p class="snote">${esc(s.note)}</p>`;
   h+=`<form class="sform" id="sform" onsubmit="return false">${s.f.map(fd=>fieldHtml(s,fd)).join("")}</form><div id="sres">${scoreRes(s)}</div>`;
   h+=`<button class="again ghost" data-sreset>Effacer</button>`;
