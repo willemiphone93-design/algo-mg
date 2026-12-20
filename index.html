@@ -1335,6 +1335,9 @@ const FICHES = [
 // Fiches relues le 20/12/2026 contre le texte de la source (posologies et durées comparées).
 const VERIF_FULL = ["cystite","cystite-grossesse","pna","ium","angine","sinusite","pac","bpco-exac","dhb","morsure","lyme","ist","oma","angine-enfant","pac-enfant","bronchiolite","fievre-nrs","lombalgie","goutte","dyslip","hypothyroidie","tag","insomnie","dt2","hta","depression","bzd","mrc","asthme-adulte","asthme-enfant","ic","fa","entorse-cheville","epaule","sciatique","gea","hpylori","diverticulite","mtev","vppb","epilepsie","anaphylaxie","migraine","suicide","nvg","ivg","mastite","bpco","impetigo","avk-inr","denutrition","nodule-thyroide","conjonctivite","vaccins-adulte","vaccins-nn"];
 
+// Fiches d'autres spécialités qui apparaissent aussi dans Urgences (demande de Wi).
+const URG_ALSO=["ait-avc","cephalee-alarme","epilepsie","mtev","asthme-enfant","bpco-exac","bronchiolite","fievre-nrs","colique-nephretique","hyperkaliemie","avk-inr","metrorragies-t1","hta-grossesse","suicide","alcool","confusion","ppr-horton","oeil-rouge","surdite-brutale","epistaxis","morsure"];
+
 // Fiche clinique par pathologie : s = signes, b = biologie, i = imagerie / explorations, f = suivi
 const CLIN = {
 cystite:{s:["Brûlures mictionnelles, pollakiurie, impériosités","Hématurie possible, pas de fièvre ni de douleur lombaire"],b:["Bandelette urinaire (leucocytes + nitrites) : suffit pour la cystite simple","ECBU si cystite à risque de complication, récidivante ou échec"],i:["Aucune pour la cystite simple","Récidivante avec facteur de risque : échographie réno-vésicale ± post-mictionnelle"],f:["Pas de contrôle si évolution favorable","ECBU si persistance à 72 h"]},
@@ -2357,6 +2360,7 @@ const byId=Object.fromEntries(FICHES.map(f=>[f.id,f])), scById=Object.fromEntrie
 const sgById=Object.fromEntries(SIGNES.map(s=>[s.id,s])), syById=Object.fromEntries(SYND.map(y=>[y.id,y]));
 let sel=[], semMode=store.get("algo-sem","ori"), semAll=false;
 const otTxt=o=>o.t+" "+o.k+" "+o.blocks.map(b=>(b.h||"")+" "+(b.rows||[]).flat().join(" ")+" "+(b.items||[]).join(" ")).join(" ");
+const inSp=(f,k)=>f.sp===k||(k==="urgences"&&URG_ALSO.includes(f.id));
 const words=s=>norm(s).split(/\s+/).filter(Boolean);
 const match=(txt,ws)=>{const t=norm(txt);return ws.every(w=>t.includes(w));};
 const linkSrc=k=>SRC[k]?`<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])} ↗</a>`:"";
@@ -2369,7 +2373,7 @@ function chrome(back,ph){ $("#back").hidden=!back; q.hidden=back; if(ph) q.place
 function list(){
   view="fiches"; setTabs("fiches"); chrome(false,"Rechercher : cystite, HTA, grossesse, score…");
   const ws=words(q.value.trim());
-  let fs=FICHES.filter(f=>(filt==="all"||(filt==="fav"?favs.includes(f.id):f.sp===filt)) && (!ws.length||match(f.t+" "+f.k+" "+SP[f.sp][0]+" "+Object.values(CLIN[f.id]||{}).flat().join(" "),ws)));
+  let fs=FICHES.filter(f=>(filt==="all"||(filt==="fav"?favs.includes(f.id):inSp(f,filt))) && (!ws.length||match(f.t+" "+f.k+" "+SP[f.sp][0]+" "+Object.values(CLIN[f.id]||{}).flat().join(" "),ws)));
   // priorité au titre
   if(ws.length) fs.sort((a,b)=>(match(b.t,ws)-match(a.t,ws)));
   const chips=[["all","Tout"],["fav","★ Favoris"],...Object.entries(SP).map(([k,v])=>[k,v[0]])]
@@ -2381,7 +2385,7 @@ function list(){
   if(!fs.length&&!scs.length&&!ots.length&&!sgs.length) body=`<p class="empty">${filt==="fav"&&!ws.length?"Aucun favori pour l'instant. Touchez l'étoile d'une fiche pour l'ajouter.":"Aucun résultat."+(filt!=="all"?' <button class="lnk" data-f="all">Chercher dans toutes les spécialités</button>':"")}</p>`;
   if(ws.length&&fs.length){ body+=`<h2>Fiches · ${fs.length}</h2><ul class="list">${fs.map(row).join("")}</ul>`; }
   else for(const [k,v] of Object.entries(SP)){
-    const g=fs.filter(f=>f.sp===k); if(!g.length) continue;
+    const g=fs.filter(f=>inSp(f,k)&&(filt==="all"||filt==="fav"||k===filt)).sort((x,y)=>(x.sp!==k)-(y.sp!==k)||(k==="urgences"?URG_ALSO.indexOf(x.id)-URG_ALSO.indexOf(y.id):0)); if(!g.length) continue;
     body+=`<h2>${esc(v[0])} · ${g.length}</h2><ul class="list">${g.map(row).join("")}</ul>`;
   }
   if(scs.length) body+=`<h2>Scores · ${scs.length}</h2><ul class="list">${scs.map(srow).join("")}</ul>`;
@@ -2390,7 +2394,7 @@ function list(){
   app.innerHTML=`<div class="chips" role="toolbar" aria-label="Spécialités">${chips}</div>${body}
   <p class="warnbox">${FICHES.length} fiches et ${SCORES.length} scores. Aide à la décision destinée aux professionnels de santé : elle ne remplace pas le jugement clinique. Vérifiez la source, les contre-indications, les interactions et l'adaptation à la fonction rénale. Contenu vérifié le 20 décembre 2026 ; chaque fiche indique son niveau de relecture.</p>`;
 }
-const row=f=>{const v=SP[f.sp];return `<li><div class="rw"><button class="item" data-id="${f.id}"><span class="dot" style="background:${v[1]}"></span><span class="tt">${esc(f.t)}${filt==="all"||filt==="fav"?`<span class="sp">${esc(v[0])}</span>`:""}</span></button><button class="star" data-star="${f.id}" aria-pressed="${favs.includes(f.id)}" aria-label="Favori : ${esc(f.t)}">★</button></div></li>`;};
+const row=f=>{const v=SP[f.sp];return `<li><div class="rw"><button class="item" data-id="${f.id}"><span class="dot" style="background:${v[1]}"></span><span class="tt">${esc(f.t)}${filt==="all"||filt==="fav"||f.sp!==filt?`<span class="sp">${esc(v[0])}</span>`:""}</span></button><button class="star" data-star="${f.id}" aria-pressed="${favs.includes(f.id)}" aria-label="Favori : ${esc(f.t)}">★</button></div></li>`;};
 const VL={fr:["Recommandé en France","HAS ou société savante française"],eu:["Reco. européenne","Recommandation européenne ou internationale"],ou:["Outil validé","Validé dans la littérature, sans recommandation française qui le cite"]};
 const badge=s=>SVAL[s.id]?`<span class="vb ${SVAL[s.id][0]}">${VL[SVAL[s.id][0]][0]}</span>`:"";
 const sgrow=s=>`<li><div class="rw"><button class="item" data-sg="${s.id}"><span class="dot circ"></span><span class="tt">${esc(s.t)}<span class="sp">${esc(SSYS[s.sys])}</span></span></button></div></li>`;
